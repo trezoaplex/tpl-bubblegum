@@ -2,7 +2,7 @@
   Trezoaplex Bubblegum SDK
 </h1>
 <p>
-  Rust library for interacting with <a href="https://github.com/metaplex-foundation/tpl-bubblegum">Trezoaplex Bublegum</a> program.
+  Rust library for interacting with <a href="https://github.com/trezoaplex-foundation/tpl-bubblegum">Trezoaplex Bublegum</a> program.
 </p>
 
 ## Getting started
