@@ -18,7 +18,7 @@ import {
   deserializeAccount,
   gpaBuilder,
   publicKey as toPublicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
@@ -29,7 +29,7 @@ import {
   u32,
   u64,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { LeafSchema, LeafSchemaArgs, getLeafSchemaSerializer } from '../types';
 
 export type Voucher = Account<VoucherAccountData>;
@@ -130,7 +130,7 @@ export function getVoucherGpaBuilder(
   context: Pick<Context, 'rpc' | 'programs'>
 ) {
   const programId = context.programs.getPublicKey(
-    'mplBubblegum',
+    'tplBubblegum',
     'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY'
   );
   return gpaBuilder(context, programId)
@@ -158,7 +158,7 @@ export function findVoucherPda(
   }
 ): Pda {
   const programId = context.programs.getPublicKey(
-    'mplBubblegum',
+    'tplBubblegum',
     'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY'
   );
   return context.eddsa.findPda(programId, [

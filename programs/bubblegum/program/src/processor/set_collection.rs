@@ -1,15 +1,15 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
-use mpl_core::types::UpdateType;
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_core::types::UpdateType;
 
 use crate::{
     error::BubblegumError,
-    processor::process_collection_verification_mpl_core_only,
+    processor::process_collection_verification_tpl_core_only,
     state::{
         leaf_schema::{LeafSchema, Version},
         metaplex_adapter::MetadataArgsV2,
         metaplex_anchor::MplCore,
-        TreeConfig, MPL_CORE_CPI_SIGNER_PREFIX,
+        TreeConfig, TPL_CORE_CPI_SIGNER_PREFIX,
     },
     utils::{
         get_asset_id, hash_collection_option, hash_creators, hash_metadata, replace_leaf,
@@ -43,20 +43,20 @@ pub struct SetCollectionV2<'info> {
     #[account(mut)]
     pub merkle_tree: UncheckedAccount<'info>,
     /// CHECK: This account is checked in the instruction
-    #[account(mut, owner = mpl_core_program.key())]
+    #[account(mut, owner = tpl_core_program.key())]
     pub core_collection: Option<UncheckedAccount<'info>>,
     /// CHECK: This account is checked in the instruction
-    #[account(mut, owner = mpl_core_program.key())]
+    #[account(mut, owner = tpl_core_program.key())]
     pub new_core_collection: Option<UncheckedAccount<'info>>,
     /// CHECK: This is just used as a signing PDA.
     #[account(
-        seeds = [MPL_CORE_CPI_SIGNER_PREFIX.as_ref()],
+        seeds = [TPL_CORE_CPI_SIGNER_PREFIX.as_ref()],
         bump,
     )]
-    pub mpl_core_cpi_signer: UncheckedAccount<'info>,
+    pub tpl_core_cpi_signer: UncheckedAccount<'info>,
     pub log_wrapper: Program<'info, MplNoop>,
     pub compression_program: Program<'info, MplAccountCompression>,
-    pub mpl_core_program: Program<'info, MplCore>,
+    pub tpl_core_program: Program<'info, MplCore>,
     pub system_program: Program<'info, System>,
 }
 
@@ -98,13 +98,13 @@ pub(crate) fn set_collection_v2<'info>(
 
     // If there is an existing collection, it must authorize removing it from the collection.
     if let Some(existing_core_collection_account) = &ctx.accounts.core_collection {
-        process_collection_verification_mpl_core_only(
+        process_collection_verification_tpl_core_only(
             UpdateType::Remove,
             existing_core_collection_account,
             &authority,
-            &ctx.accounts.mpl_core_cpi_signer,
-            ctx.bumps.mpl_core_cpi_signer,
-            &ctx.accounts.mpl_core_program,
+            &ctx.accounts.tpl_core_cpi_signer,
+            ctx.bumps.tpl_core_cpi_signer,
+            &ctx.accounts.tpl_core_program,
             &message,
         )?;
     } else {
@@ -134,13 +134,13 @@ pub(crate) fn set_collection_v2<'info>(
 
             updated_message.collection = Some(new_core_collection_account.key());
 
-            process_collection_verification_mpl_core_only(
+            process_collection_verification_tpl_core_only(
                 UpdateType::Add,
                 new_core_collection_account,
                 &new_collection_authority,
-                &ctx.accounts.mpl_core_cpi_signer,
-                ctx.bumps.mpl_core_cpi_signer,
-                &ctx.accounts.mpl_core_program,
+                &ctx.accounts.tpl_core_cpi_signer,
+                ctx.bumps.tpl_core_cpi_signer,
+                &ctx.accounts.tpl_core_program,
                 &updated_message,
             )?;
         } else {

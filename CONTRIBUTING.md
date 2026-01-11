@@ -1,6 +1,6 @@
-# Contributing to Metaplex Bubblegum
+# Contributing to Trezoaplex Bubblegum
 
-This is a quick guide to help you contribute to Metaplex Bubblegum.
+This is a quick guide to help you contribute to Trezoaplex Bubblegum.
 
 ## Getting started
 

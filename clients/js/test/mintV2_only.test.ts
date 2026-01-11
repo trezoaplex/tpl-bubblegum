@@ -4,10 +4,10 @@ import {
   publicKey,
   sol,
   none,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 
-import { fetchMerkleTree } from '@metaplex-foundation/mpl-account-compression';
+import { fetchMerkleTree } from '@trezoaplex-foundation/tpl-account-compression';
 import {
   AssetDataSchema,
   hashLeafV2,
@@ -64,7 +64,7 @@ test('it can mint a compressed NFT with a separate payer', async (t) => {
 
 test('it cannot mint a compressed NFT with asset data using V2 instructions', async (t) => {
   // NOTE: This test verifies the current behavior where asset data is not yet supported.
-  // In a future update, this functionality is expected to be implemented and this test
+  // In a future update, this functionality is expected to be itplemented and this test
   // will need to be updated accordingly.
 
   // Given a tree with a minted NFT owned by leafOwnerA.
@@ -99,7 +99,7 @@ test('it cannot mint a compressed NFT with too long name', async (t) => {
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT with a name that is over 32 characters',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],

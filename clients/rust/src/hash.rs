@@ -1,4 +1,4 @@
-use solana_program::{keccak, pubkey::Pubkey};
+use trezoa_program::{keccak, pubkey::Pubkey};
 use std::io::Result;
 
 use crate::{traits::MetadataArgsCommon, types::Creator};

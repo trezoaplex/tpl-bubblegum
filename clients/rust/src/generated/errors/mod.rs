@@ -5,6 +5,6 @@
 //! [https://github.com/metaplex-foundation/kinobi]
 //!
 
-pub(crate) mod mpl_bubblegum;
+pub(crate) mod tpl_bubblegum;
 
-pub use self::mpl_bubblegum::MplBubblegumError;
+pub use self::tpl_bubblegum::MplBubblegumError;

@@ -12,7 +12,7 @@ pub const VOUCHER_SIZE: usize = 8 + 1 + 32 + 32 + 32 + 8 + 32 + 32 + 4 + 32;
 pub const VOUCHER_PREFIX: &str = "voucher";
 pub const ASSET_PREFIX: &str = "asset";
 pub const COLLECTION_CPI_PREFIX: &str = "collection_cpi";
-pub const MPL_CORE_CPI_SIGNER_PREFIX: &str = "mpl_core_cpi_signer";
+pub const TPL_CORE_CPI_SIGNER_PREFIX: &str = "tpl_core_cpi_signer";
 
 #[account]
 #[derive(Copy, Debug, PartialEq, Eq)]
@@ -26,7 +26,7 @@ pub struct TreeConfig {
     pub version: Version,
 }
 
-impl TreeConfig {
+itpl TreeConfig {
     pub fn increment_mint_count(&mut self) {
         self.num_minted = self.num_minted.saturating_add(1);
     }
@@ -45,7 +45,7 @@ pub struct Voucher {
     pub merkle_tree: Pubkey,
 }
 
-impl Voucher {
+itpl Voucher {
     pub fn new(leaf_schema: LeafSchema, index: u32, merkle_tree: Pubkey) -> Self {
         Self {
             leaf_schema,

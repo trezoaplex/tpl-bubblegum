@@ -5,18 +5,18 @@ import {
   defaultPublicKey,
   sol,
   publicKeyBytes,
-} from '@metaplex-foundation/umi';
-import { generateSignerWithSol } from '@metaplex-foundation/umi-bundle-tests';
+} from '@trezoaplex-foundation/umi';
+import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
 import test from 'ava';
 import {
   DasApiAsset,
   GetAssetProofRpcResponse,
-} from '@metaplex-foundation/digital-asset-standard-api';
+} from '@trezoaplex-foundation/digital-asset-standard-api';
 import {
   fetchMerkleTree,
   getCurrentRoot,
   verifyLeaf,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   delegateV2,
   findLeafAssetIdPda,

@@ -1,10 +1,10 @@
 #![cfg(feature = "test-sbf")]
 pub mod utils;
 
-use anchor_lang::solana_program::instruction::InstructionError;
+use anchor_lang::trezoa_program::instruction::InstructionError;
 
-use solana_program_test::{tokio, BanksClientError};
-use solana_sdk::{
+use trezoa_program_test::{tokio, BanksClientError};
+use trezoa_sdk::{
     signature::{Keypair, Signer},
     transaction::TransactionError,
 };
@@ -24,7 +24,7 @@ const MAX_BUF_SIZE: usize = 64;
 const DEFAULT_NUM_MINTS: u64 = 10;
 
 // TODO: test signer conditions on mint_authority and other stuff that's manually checked
-// and not by anchor (what else is there?)
+// and not by trezoa (what else is there?)
 
 // TODO: will add some exta checks to the tests below (i.e. read accounts and
 // assert on values therein).
@@ -46,7 +46,7 @@ pub async fn context_tree_and_leaves() -> Result<(
 
 #[tokio::test]
 async fn test_create_tree_and_mint_passes() {
-    // The mint operation implicitly called below also verifies that the on-chain tree
+    // The mint operation itplicitly called below also verifies that the on-chain tree
     // root matches the expected value as leaves are added.
     let (context, mut tree, _) = context_tree_and_leaves().await.unwrap();
 
@@ -188,7 +188,7 @@ async fn test_redeem_and_cancel_passes() {
 
 #[tokio::test]
 async fn test_create_public_tree_and_mint_passes() {
-    // The mint operation implicitly called below also verifies that the on-chain tree
+    // The mint operation itplicitly called below also verifies that the on-chain tree
     // root matches the expected value as leaves are added.
     let mut context = BubblegumTestContext::new().await.unwrap();
     let mut tree = context

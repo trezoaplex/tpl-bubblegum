@@ -1,4 +1,4 @@
-import { generateSigner } from '@metaplex-foundation/umi';
+import { generateSigner } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import { TreeConfig, fetchTreeConfigFromSeeds, setTreeDelegate } from '../src';
 import { createTree, createUmi, createTreeV2 } from './_setup';

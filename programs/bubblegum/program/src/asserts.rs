@@ -4,22 +4,22 @@ use crate::{
     utils::cmp_pubkeys,
 };
 use anchor_lang::prelude::*;
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::{CollectionAuthorityRecord, Metadata, MetadataDelegateRecord},
     types::{Collection, MetadataDelegateRole, TokenStandard},
 };
 
-/// Assert that the provided MetadataArgs are compatible with MPL `Data`
-pub fn assert_metadata_is_mpl_compatible<T: MetadataArgsCommon>(metadata: &T) -> Result<()> {
-    if metadata.name().len() > mpl_token_metadata::MAX_NAME_LENGTH {
+/// Assert that the provided MetadataArgs are compatible with TPL `Data`
+pub fn assert_metadata_is_tpl_compatible<T: MetadataArgsCommon>(metadata: &T) -> Result<()> {
+    if metadata.name().len() > tpl_token_metadata::MAX_NAME_LENGTH {
         return Err(BubblegumError::MetadataNameTooLong.into());
     }
 
-    if metadata.symbol().len() > mpl_token_metadata::MAX_SYMBOL_LENGTH {
+    if metadata.symbol().len() > tpl_token_metadata::MAX_SYMBOL_LENGTH {
         return Err(BubblegumError::MetadataSymbolTooLong.into());
     }
 
-    if metadata.uri().len() > mpl_token_metadata::MAX_URI_LENGTH {
+    if metadata.uri().len() > tpl_token_metadata::MAX_URI_LENGTH {
         return Err(BubblegumError::MetadataUriTooLong.into());
     }
 
@@ -29,7 +29,7 @@ pub fn assert_metadata_is_mpl_compatible<T: MetadataArgsCommon>(metadata: &T) ->
 
     let creators = metadata.creators();
     if !creators.is_empty() {
-        if creators.len() > mpl_token_metadata::MAX_CREATOR_LIMIT {
+        if creators.len() > tpl_token_metadata::MAX_CREATOR_LIMIT {
             return Err(BubblegumError::CreatorsTooLong.into());
         }
 
@@ -175,13 +175,13 @@ pub fn assert_collection_membership(
         }
     }
 
-    let (expected, _) = mpl_token_metadata::accounts::MasterEdition::find_pda(collection_mint);
+    let (expected, _) = tpl_token_metadata::accounts::MasterEdition::find_pda(collection_mint);
 
     if collection_edition.key != &expected {
         return Err(BubblegumError::CollectionMasterEditionAccountInvalid.into());
     }
 
-    let edition = mpl_token_metadata::accounts::MasterEdition::try_from(collection_edition)
+    let edition = tpl_token_metadata::accounts::MasterEdition::try_from(collection_edition)
         .map_err(|_err| BubblegumError::CollectionMustBeAUniqueMasterEdition)?;
 
     match collection_metadata.token_standard {

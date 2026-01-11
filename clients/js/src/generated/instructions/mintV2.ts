@@ -17,7 +17,7 @@ import {
   none,
   publicKey,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
@@ -27,7 +27,7 @@ import {
   struct,
   u32,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { findTreeConfigPda } from '../accounts';
 import {
   PickPartial,
@@ -57,10 +57,10 @@ export type MintV2InstructionAccounts = {
   leafDelegate?: PublicKey | Pda;
   merkleTree: PublicKey | Pda;
   coreCollection?: PublicKey | Pda;
-  mplCoreCpiSigner?: PublicKey | Pda;
+  tplCoreCpiSigner?: PublicKey | Pda;
   logWrapper?: PublicKey | Pda;
   compressionProgram?: PublicKey | Pda;
-  mplCoreProgram?: PublicKey | Pda;
+  tplCoreProgram?: PublicKey | Pda;
   systemProgram?: PublicKey | Pda;
 };
 
@@ -112,7 +112,7 @@ export function mintV2(
 ): TransactionBuilder {
   // Program ID.
   const programId = context.programs.getPublicKey(
-    'mplBubblegum',
+    'tplBubblegum',
     'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY'
   );
 
@@ -142,10 +142,10 @@ export function mintV2(
       isWritable: true,
       value: input.coreCollection ?? null,
     },
-    mplCoreCpiSigner: {
+    tplCoreCpiSigner: {
       index: 8,
       isWritable: false,
-      value: input.mplCoreCpiSigner ?? null,
+      value: input.tplCoreCpiSigner ?? null,
     },
     logWrapper: {
       index: 9,
@@ -157,10 +157,10 @@ export function mintV2(
       isWritable: false,
       value: input.compressionProgram ?? null,
     },
-    mplCoreProgram: {
+    tplCoreProgram: {
       index: 11,
       isWritable: false,
-      value: input.mplCoreProgram ?? null,
+      value: input.tplCoreProgram ?? null,
     },
     systemProgram: {
       index: 12,
@@ -181,33 +181,33 @@ export function mintV2(
   if (!resolvedAccounts.payer.value) {
     resolvedAccounts.payer.value = context.payer;
   }
-  if (!resolvedAccounts.mplCoreCpiSigner.value) {
+  if (!resolvedAccounts.tplCoreCpiSigner.value) {
     if (resolvedAccounts.coreCollection.value) {
-      resolvedAccounts.mplCoreCpiSigner.value = publicKey(
+      resolvedAccounts.tplCoreCpiSigner.value = publicKey(
         'CbNY3JiXdXNE9tPNEk1aRZVEkWdj2v7kfJLNQwZZgpXk'
       );
     }
   }
   if (!resolvedAccounts.logWrapper.value) {
     resolvedAccounts.logWrapper.value = context.programs.getPublicKey(
-      'mplNoop',
+      'tplNoop',
       'mnoopTCrg4p8ry25e4bcWA9XZjbNjMTfgYVGGEdRsf3'
     );
     resolvedAccounts.logWrapper.isWritable = false;
   }
   if (!resolvedAccounts.compressionProgram.value) {
     resolvedAccounts.compressionProgram.value = context.programs.getPublicKey(
-      'mplAccountCompression',
+      'tplAccountCompression',
       'mcmt6YrQEMKw8Mw43FmpRLmf7BqRnFMKmAcbxE3xkAW'
     );
     resolvedAccounts.compressionProgram.isWritable = false;
   }
-  if (!resolvedAccounts.mplCoreProgram.value) {
-    resolvedAccounts.mplCoreProgram.value = context.programs.getPublicKey(
-      'mplCore',
+  if (!resolvedAccounts.tplCoreProgram.value) {
+    resolvedAccounts.tplCoreProgram.value = context.programs.getPublicKey(
+      'tplCore',
       'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d'
     );
-    resolvedAccounts.mplCoreProgram.isWritable = false;
+    resolvedAccounts.tplCoreProgram.isWritable = false;
   }
   if (!resolvedAccounts.systemProgram.value) {
     resolvedAccounts.systemProgram.value = context.programs.getPublicKey(

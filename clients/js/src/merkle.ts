@@ -1,4 +1,4 @@
-import { PublicKey, publicKey, publicKeyBytes } from '@metaplex-foundation/umi';
+import { PublicKey, publicKey, publicKeyBytes } from '@trezoaplex-foundation/umi';
 import { keccak_256 } from '@noble/hashes/sha3';
 import { MerkleTree } from 'merkletreejs';
 

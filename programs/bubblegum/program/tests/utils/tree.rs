@@ -16,16 +16,16 @@ use bubblegum::{
     utils::get_asset_id,
 };
 use bytemuck::try_from_bytes;
-use mpl_token_metadata::accounts::{MasterEdition, Metadata};
-use solana_program::{
+use tpl_token_metadata::accounts::{MasterEdition, Metadata};
+use trezoa_program::{
     instruction::{AccountMeta, Instruction},
     pubkey,
     pubkey::Pubkey,
     rent::Rent,
     system_instruction, system_program, sysvar,
 };
-use solana_program_test::BanksClient;
-use solana_sdk::{
+use trezoa_program_test::BanksClient;
+use trezoa_sdk::{
     account::Account,
     signature::{Keypair, Signer},
     signer::signers::Signers,
@@ -44,7 +44,7 @@ pub fn decompress_mint_auth_pda(mint_key: Pubkey) -> Pubkey {
 // A convenience object that records some of the parameters for compressed
 // trees and generates TX builders with the default configuration for each
 // operation.
-// TODO: finish implementing all operations.
+// TODO: finish itplementing all operations.
 pub struct Tree<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> {
     pub tree_creator: Keypair,
     pub tree_delegate: Keypair,
@@ -61,7 +61,7 @@ pub struct Tree<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> {
     num_minted: u64,
 }
 
-impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Tree<MAX_DEPTH, MAX_BUFFER_SIZE> {
+itpl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Tree<MAX_DEPTH, MAX_BUFFER_SIZE> {
     // This and `with_creator` use a bunch of defaults; things can be
     // customized some more via the public access, or we can add extra
     // methods to make things even easier.
@@ -359,7 +359,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Tree<MAX_DEPTH, MAX_B
             bubblegum_signer: pubkey!("4ewWZC5gT6TGpm5LZNDs9wVonfUT2q5PP5sc9kVbwMAK"),
             log_wrapper: spl_noop::id(),
             compression_program: spl_account_compression::id(),
-            token_metadata_program: mpl_token_metadata::ID,
+            token_metadata_program: tpl_token_metadata::ID,
             system_program: system_program::id(),
         };
 
@@ -591,7 +591,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Tree<MAX_DEPTH, MAX_B
             bubblegum_signer: pubkey!("4ewWZC5gT6TGpm5LZNDs9wVonfUT2q5PP5sc9kVbwMAK"),
             log_wrapper: spl_noop::id(),
             compression_program: spl_account_compression::id(),
-            token_metadata_program: mpl_token_metadata::ID,
+            token_metadata_program: tpl_token_metadata::ID,
             system_program: system_program::id(),
         };
 
@@ -844,8 +844,8 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Tree<MAX_DEPTH, MAX_B
             master_edition,
             system_program: system_program::id(),
             sysvar_rent: sysvar::rent::id(),
-            token_metadata_program: mpl_token_metadata::ID,
-            token_program: spl_token::id(),
+            token_metadata_program: tpl_token_metadata::ID,
+            token_program: tpl_token::id(),
             associated_token_program: spl_associated_token_account::id(),
             log_wrapper: spl_noop::id(),
         };
@@ -913,7 +913,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Tree<MAX_DEPTH, MAX_B
         T: AccountDeserialize,
     {
         self.read_account(key).await.and_then(|acc| {
-            T::try_deserialize(&mut acc.data.as_slice()).map_err(|err| Box::new(Error::Anchor(err)))
+            T::try_deserialize(&mut acc.data.as_slice()).map_err(|err| Box::new(Error::Trezoa(err)))
         })
     }
 

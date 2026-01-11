@@ -1,6 +1,6 @@
 #![allow(clippy::too_many_arguments)]
 
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::{
         EditionMarker, HolderDelegateRecord, MasterEdition, Metadata, MetadataDelegateRecord,
         TokenRecord,
@@ -19,9 +19,9 @@ use mpl_token_metadata::{
     },
     EDITION_MARKER_BIT_SIZE,
 };
-use solana_program::{program_option::COption, program_pack::Pack, pubkey::Pubkey, system_program};
-use solana_program_test::{BanksClientError, ProgramTestContext};
-use solana_sdk::{
+use trezoa_program::{program_option::COption, program_pack::Pack, pubkey::Pubkey, system_program};
+use trezoa_program_test::{BanksClientError, ProgramTestContext};
+use trezoa_sdk::{
     account::AccountSharedData,
     compute_budget::ComputeBudgetInstruction,
     signature::{Keypair, Signer},
@@ -38,7 +38,7 @@ pub const DEFAULT_NAME: &str = "Digital Asset";
 pub const DEFAULT_SYMBOL: &str = "DA";
 pub const DEFAULT_URI: &str = "https://digital.asset.org";
 
-// This represents a generic Metaplex Digital asset of various Token Standards.
+// This represents a generic Trezoaplex Digital asset of various Token Standards.
 // It is used to abstract away the various accounts that are created for a given
 // Digital Asset. Since different asset types have different accounts, care
 // should be taken that appropriate handlers update appropriate accounts, such as when
@@ -54,7 +54,7 @@ pub struct DigitalAsset {
     pub edition_num: Option<u64>,
 }
 
-impl DirtyClone for DigitalAsset {
+itpl DirtyClone for DigitalAsset {
     fn dirty_clone(&self) -> Self {
         Self {
             metadata: self.metadata,
@@ -68,13 +68,13 @@ impl DirtyClone for DigitalAsset {
     }
 }
 
-impl Default for DigitalAsset {
+itpl Default for DigitalAsset {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl DigitalAsset {
+itpl DigitalAsset {
     pub fn new() -> Self {
         let mint = Keypair::new();
         let mint_pubkey = mint.pubkey();
@@ -302,7 +302,7 @@ impl DigitalAsset {
             .authority(payer_pubkey)
             .payer(payer_pubkey)
             .update_authority(payer_pubkey, true)
-            .spl_token_program(Some(spl_token::id()));
+            .tpl_token_program(Some(tpl_token::id()));
 
         let edition = match &token_standard {
             TokenStandard::NonFungible | TokenStandard::ProgrammableNonFungible => {
@@ -359,7 +359,7 @@ impl DigitalAsset {
         let (token, _) = Pubkey::find_program_address(
             &[
                 &payer_pubkey.to_bytes(),
-                &spl_token::id().to_bytes(),
+                &tpl_token::id().to_bytes(),
                 &self.mint.pubkey().to_bytes(),
             ],
             &spl_associated_token_account::id(),
@@ -556,7 +556,7 @@ impl DigitalAsset {
             .authority(payer.pubkey())
             .master_edition(self.edition)
             .token(self.token)
-            .spl_token_program(Some(spl_token::ID));
+            .tpl_token_program(Some(tpl_token::ID));
 
         let mut delegate_or_token_record = None;
 
@@ -666,7 +666,7 @@ impl DigitalAsset {
         }) = metadata.programmable_config
         {
             builder.authorization_rules(Some(rule_set));
-            builder.authorization_rules_program(Some(mpl_token_auth_rules::ID));
+            builder.authorization_rules_program(Some(tpl_token_auth_rules::ID));
         }
 
         let compute_ix = ComputeBudgetInstruction::set_compute_unit_limit(400_000);
@@ -736,7 +736,7 @@ impl DigitalAsset {
             )
             .0,
             system_program: system_program::ID,
-            token_program: spl_token::ID,
+            token_program: tpl_token::ID,
             rent: None,
         }
         .instruction(MintNewEditionFromMasterEditionViaTokenInstructionArgs {
@@ -757,7 +757,7 @@ impl DigitalAsset {
             .banks_client
             .process_transaction_with_commitment(
                 tx,
-                solana_sdk::commitment_config::CommitmentLevel::Confirmed,
+                trezoa_sdk::commitment_config::CommitmentLevel::Confirmed,
             )
             .await
             .unwrap();
@@ -790,7 +790,7 @@ impl DigitalAsset {
             .authority(approver.pubkey())
             .master_edition(self.edition)
             .token(self.token)
-            .spl_token_program(Some(spl_token::ID));
+            .tpl_token_program(Some(tpl_token::ID));
 
         match args {
             // Token delegates.
@@ -919,7 +919,7 @@ impl DigitalAsset {
                 &authority.pubkey(),
                 &destination_owner,
                 &self.mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
             ));
 
             get_associated_token_address(&destination_owner, &self.mint.pubkey())
@@ -950,7 +950,7 @@ impl DigitalAsset {
 
         if let Some(authorization_rules) = authorization_rules {
             builder.authorization_rules(Some(authorization_rules));
-            builder.authorization_rules_program(Some(mpl_token_auth_rules::ID));
+            builder.authorization_rules_program(Some(tpl_token_auth_rules::ID));
         }
 
         let transfer_ix = builder.transfer_args(args).instruction();
@@ -986,7 +986,7 @@ impl DigitalAsset {
             .payer(payer.pubkey())
             .token_record(token_record)
             .edition(self.edition)
-            .spl_token_program(Some(spl_token::ID));
+            .tpl_token_program(Some(tpl_token::ID));
 
         if let Some(token) = self.token {
             builder.token(token);
@@ -1023,7 +1023,7 @@ impl DigitalAsset {
             .payer(payer.pubkey())
             .token_record(token_record)
             .edition(self.edition)
-            .spl_token_program(Some(spl_token::ID));
+            .tpl_token_program(Some(tpl_token::ID));
 
         if let Some(token) = self.token {
             builder.token(token);
@@ -1121,11 +1121,11 @@ impl DigitalAsset {
         // To simulate the state where the close authority is set delegate instead of
         // the asset's master edition account, we need to inject modified token account state.
         let mut token_account = get_account(context, &self.token.unwrap()).await;
-        let mut token = spl_token::state::Account::unpack(&token_account.data).unwrap();
+        let mut token = tpl_token::state::Account::unpack(&token_account.data).unwrap();
 
         token.close_authority = COption::Some(*close_authority);
-        let mut data = vec![0u8; spl_token::state::Account::LEN];
-        spl_token::state::Account::pack(token, &mut data).unwrap();
+        let mut data = vec![0u8; tpl_token::state::Account::LEN];
+        tpl_token::state::Account::pack(token, &mut data).unwrap();
         token_account.data = data;
 
         let token_account_shared_data: AccountSharedData = token_account.into();
@@ -1174,7 +1174,7 @@ impl DigitalAsset {
                 self.programmable_non_fungigble_accounts_closed(context)
                     .await?;
             }
-            _ => unimplemented!(),
+            _ => unitplemented!(),
         }
 
         Ok(())
@@ -1263,7 +1263,7 @@ pub async fn mint_tokens(
 
     let tx = Transaction::new_signed_with_payer(
         &[
-            spl_token::instruction::mint_to(&spl_token::id(), mint, account, owner, &[], amount)
+            tpl_token::instruction::mint_to(&tpl_token::id(), mint, account, owner, &[], amount)
                 .unwrap(),
         ],
         Some(&context.payer.pubkey()),
@@ -1287,12 +1287,12 @@ pub async fn create_token_account(
             system_instruction::create_account(
                 &context.payer.pubkey(),
                 &account.pubkey(),
-                rent.minimum_balance(spl_token::state::Account::LEN),
-                spl_token::state::Account::LEN as u64,
-                &spl_token::id(),
+                rent.minimum_balance(tpl_token::state::Account::LEN),
+                tpl_token::state::Account::LEN as u64,
+                &tpl_token::id(),
             ),
-            spl_token::instruction::initialize_account(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_account(
+                &tpl_token::id(),
                 &account.pubkey(),
                 mint,
                 manager,
@@ -1321,12 +1321,12 @@ pub async fn create_mint(
             system_instruction::create_account(
                 &context.payer.pubkey(),
                 &mint.pubkey(),
-                rent.minimum_balance(spl_token::state::Mint::LEN),
-                spl_token::state::Mint::LEN as u64,
-                &spl_token::id(),
+                rent.minimum_balance(tpl_token::state::Mint::LEN),
+                tpl_token::state::Mint::LEN as u64,
+                &tpl_token::id(),
             ),
-            spl_token::instruction::initialize_mint(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_mint(
+                &tpl_token::id(),
                 &mint.pubkey(),
                 manager,
                 freeze_authority,
@@ -1345,7 +1345,7 @@ pub async fn create_mint(
 pub async fn get_account(
     context: &mut ProgramTestContext,
     pubkey: &Pubkey,
-) -> solana_sdk::account::Account {
+) -> trezoa_sdk::account::Account {
     context
         .banks_client
         .get_account(*pubkey)

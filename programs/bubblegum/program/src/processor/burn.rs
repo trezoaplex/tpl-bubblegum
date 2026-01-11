@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
-use mpl_core::{
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_core::{
     instructions::UpdateCollectionInfoV1CpiBuilder, types::UpdateType,
     Collection as MplCoreCollection,
 };
@@ -11,7 +11,7 @@ use crate::{
     state::{
         leaf_schema::{LeafSchema, Version},
         metaplex_anchor::MplCore,
-        TreeConfig, MPL_CORE_CPI_SIGNER_PREFIX,
+        TreeConfig, TPL_CORE_CPI_SIGNER_PREFIX,
     },
     traits::{MplCorePluginValidation, ValidationResult},
     utils::{
@@ -112,17 +112,17 @@ pub struct BurnV2<'info> {
     #[account(mut)]
     /// CHECK: This account is modified in the downstream program
     pub merkle_tree: UncheckedAccount<'info>,
-    #[account(mut, owner = mpl_core_program.key())]
+    #[account(mut, owner = tpl_core_program.key())]
     pub core_collection: Option<UncheckedAccount<'info>>,
     /// CHECK: This is just used as a signing PDA.
     #[account(
-        seeds = [MPL_CORE_CPI_SIGNER_PREFIX.as_ref()],
+        seeds = [TPL_CORE_CPI_SIGNER_PREFIX.as_ref()],
         bump,
     )]
-    pub mpl_core_cpi_signer: Option<UncheckedAccount<'info>>,
+    pub tpl_core_cpi_signer: Option<UncheckedAccount<'info>>,
     pub log_wrapper: Program<'info, MplNoop>,
     pub compression_program: Program<'info, MplAccountCompression>,
-    pub mpl_core_program: Program<'info, MplCore>,
+    pub tpl_core_program: Program<'info, MplCore>,
     pub system_program: Program<'info, System>,
 }
 
@@ -158,26 +158,26 @@ pub(crate) fn burn_v2<'info>(
         .unwrap_or(leaf_owner);
 
     let validation_result = if let Some(core_collection) = &ctx.accounts.core_collection {
-        let mpl_core_cpi_signer = &ctx
+        let tpl_core_cpi_signer = &ctx
             .accounts
-            .mpl_core_cpi_signer
+            .tpl_core_cpi_signer
             .as_ref()
             .ok_or(BubblegumError::MissingMplCoreCpiSignerAccount)?;
 
         // Update collection info.
-        UpdateCollectionInfoV1CpiBuilder::new(&ctx.accounts.mpl_core_program)
+        UpdateCollectionInfoV1CpiBuilder::new(&ctx.accounts.tpl_core_program)
             .collection(core_collection)
-            .bubblegum_signer(mpl_core_cpi_signer)
+            .bubblegum_signer(tpl_core_cpi_signer)
             .update_type(UpdateType::Remove)
             .amount(1)
             .invoke_signed(&[&[
-                MPL_CORE_CPI_SIGNER_PREFIX.as_bytes(),
-                &[ctx.bumps.mpl_core_cpi_signer],
+                TPL_CORE_CPI_SIGNER_PREFIX.as_bytes(),
+                &[ctx.bumps.tpl_core_cpi_signer],
             ]])?;
 
         let core_collection_data = &core_collection.data.borrow()[..];
         let collection = MplCoreCollection::from_bytes(core_collection_data)?;
-        mpl_core_collection_validate_burn(&collection, authority, leaf_owner)?
+        tpl_core_collection_validate_burn(&collection, authority, leaf_owner)?
     } else {
         ValidationResult::Abstain
     };
@@ -239,7 +239,7 @@ pub(crate) fn burn_v2<'info>(
     )
 }
 
-fn mpl_core_collection_validate_burn(
+fn tpl_core_collection_validate_burn(
     collection: &MplCoreCollection,
     authority: Pubkey,
     leaf_owner: Pubkey,

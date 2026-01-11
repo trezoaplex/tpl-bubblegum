@@ -1,7 +1,7 @@
 {
-  "name": "@metaplex-foundation/mpl-bubblegum",
+  "name": "@trezoaplex-foundation/tpl-bubblegum",
   "version": "5.0.2",
-  "description": "Create and interact with compressed Metaplex NFTs",
+  "description": "Create and interact with compressed Trezoaplex NFTs",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
   "scripts": {
@@ -20,29 +20,29 @@
     "access": "public",
     "registry": "https://registry.npmjs.org"
   },
-  "homepage": "https://metaplex.com",
-  "repository": "https://github.com/metaplex-foundation/mpl-bubblegum",
-  "author": "Metaplex Maintainers <contact@metaplex.com>",
+  "homepage": "https://trezoaplex.com",
+  "repository": "https://github.com/metaplex-foundation/tpl-bubblegum",
+  "author": "Trezoaplex Maintainers <contact@trezoaplex.com>",
   "license": "Apache-2.0",
   "dependencies": {
-    "@metaplex-foundation/digital-asset-standard-api": "^2.0.0",
-    "@metaplex-foundation/mpl-account-compression": "^0.0.1",
-    "@metaplex-foundation/mpl-token-metadata": "3.2.1",
-    "@metaplex-foundation/mpl-toolbox": "^0.10.0",
-    "@metaplex-foundation/spl-account-compression": "^0.0.1",
+    "@trezoaplex-foundation/digital-asset-standard-api": "^2.0.0",
+    "@trezoaplex-foundation/tpl-account-compression": "^0.0.1",
+    "@trezoaplex-foundation/tpl-token-metadata": "3.2.1",
+    "@trezoaplex-foundation/tpl-toolbox": "^0.10.0",
+    "@trezoaplex-foundation/spl-account-compression": "^0.0.1",
     "@noble/hashes": "^1.3.1",
     "merkletreejs": "^0.3.11"
   },
   "peerDependencies": {
-    "@metaplex-foundation/umi": ">= 0.8.9 <= 2.0.0"
+    "@trezoaplex-foundation/umi": ">= 0.8.9 <= 2.0.0"
   },
   "devDependencies": {
     "@ava/typescript": "^3.0.1",
-    "@metaplex-foundation/mpl-core": "^1.4.0",
-    "@metaplex-foundation/umi": "^1.2.0",
-    "@metaplex-foundation/umi-bundle-tests": "^1.0.0",
-    "@metaplex-foundation/umi-rpc-web3js": "^1.2.0",
-    "@solana/web3.js": "^1.73.0",
+    "@trezoaplex-foundation/tpl-core": "^1.4.0",
+    "@trezoaplex-foundation/umi": "^1.2.0",
+    "@trezoaplex-foundation/umi-bundle-tests": "^1.0.0",
+    "@trezoaplex-foundation/umi-rpc-web3js": "^1.2.0",
+    "@trezoa/web3.js": "^1.73.0",
     "@typescript-eslint/eslint-plugin": "^5.13.0",
     "@typescript-eslint/parser": "^5.46.1",
     "ava": "^5.1.0",

@@ -1,9 +1,9 @@
-import { defaultPublicKey, generateSigner } from '@metaplex-foundation/umi';
+import { defaultPublicKey, generateSigner } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/spl-account-compression';
 import { burn, delegate, hashMetadataCreators, hashMetadataData } from '../src';
 import { createTree, createUmi, mint } from './_setup';
 

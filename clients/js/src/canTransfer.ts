@@ -1,4 +1,4 @@
-import { DasApiAsset } from '@metaplex-foundation/digital-asset-standard-api';
+import { DasApiAsset } from '@trezoaplex-foundation/digital-asset-standard-api';
 import { AssetWithProof } from './getAssetWithProof';
 
 function isAssetWithProof(

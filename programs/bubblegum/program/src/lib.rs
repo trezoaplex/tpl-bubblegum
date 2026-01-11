@@ -285,17 +285,17 @@ pub mod bubblegum {
         processor::mint_v1(ctx, message)
     }
 
-    /// Mints a new asset using `LeafSchema` V2 and optionally adds it to an MPL Core collection.
+    /// Mints a new asset using `LeafSchema` V2 and optionally adds it to an TPL Core collection.
     /// Requires a tree created with `createTreeV2`.
     ///
     /// 'LeafSchema' V2 enables new functionality:
-    ///   1. Uses MPL Core collections instead of Token Metadata collections.
+    ///   1. Uses TPL Core collections instead of Token Metadata collections.
     ///   2. Uses the streamlined `MetadataV2` arguments, which eliminate the collection verified
     ///      flag.  In `MetadataV2`, any collection included is automatically considered verified.
     ///   3. Allows for use of plugins such as Royalties, Permanent Burn Delegate, etc. on the
-    ///      MPL Core collection to authorize operations on the Bubblegum asset.  Note the
-    ///      `BubblegumV2` plugin must also be present on the MPL Core collection for it to be
-    ///      used for Bubblegum.  See MPL Core `BubblegumV2` plugin for list of compatible
+    ///      TPL Core collection to authorize operations on the Bubblegum asset.  Note the
+    ///      `BubblegumV2` plugin must also be present on the TPL Core collection for it to be
+    ///      used for Bubblegum.  See TPL Core `BubblegumV2` plugin for list of compatible
     ///      collection-level plugins.
     ///   4. Allows for freezing/thawing of the asset, as well as setting an asset to be
     ///      permanently non-transferable (soulbound).  Non-transferable is similar to freezing

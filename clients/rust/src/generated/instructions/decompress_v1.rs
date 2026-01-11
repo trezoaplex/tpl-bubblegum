@@ -11,95 +11,95 @@ use borsh::BorshSerialize;
 
 /// Accounts.
 pub struct DecompressV1 {
-    pub voucher: solana_program::pubkey::Pubkey,
+    pub voucher: trezoa_program::pubkey::Pubkey,
 
-    pub leaf_owner: solana_program::pubkey::Pubkey,
+    pub leaf_owner: trezoa_program::pubkey::Pubkey,
 
-    pub token_account: solana_program::pubkey::Pubkey,
+    pub token_account: trezoa_program::pubkey::Pubkey,
 
-    pub mint: solana_program::pubkey::Pubkey,
+    pub mint: trezoa_program::pubkey::Pubkey,
 
-    pub mint_authority: solana_program::pubkey::Pubkey,
+    pub mint_authority: trezoa_program::pubkey::Pubkey,
 
-    pub metadata_account: solana_program::pubkey::Pubkey,
+    pub metadata_account: trezoa_program::pubkey::Pubkey,
 
-    pub master_edition: solana_program::pubkey::Pubkey,
+    pub master_edition: trezoa_program::pubkey::Pubkey,
 
-    pub system_program: solana_program::pubkey::Pubkey,
+    pub system_program: trezoa_program::pubkey::Pubkey,
 
-    pub sysvar_rent: solana_program::pubkey::Pubkey,
+    pub sysvar_rent: trezoa_program::pubkey::Pubkey,
 
-    pub token_metadata_program: solana_program::pubkey::Pubkey,
+    pub token_metadata_program: trezoa_program::pubkey::Pubkey,
 
-    pub token_program: solana_program::pubkey::Pubkey,
+    pub token_program: trezoa_program::pubkey::Pubkey,
 
-    pub associated_token_program: solana_program::pubkey::Pubkey,
+    pub associated_token_program: trezoa_program::pubkey::Pubkey,
 
-    pub log_wrapper: solana_program::pubkey::Pubkey,
+    pub log_wrapper: trezoa_program::pubkey::Pubkey,
 }
 
-impl DecompressV1 {
+itpl DecompressV1 {
     pub fn instruction(
         &self,
         args: DecompressV1InstructionArgs,
-    ) -> solana_program::instruction::Instruction {
+    ) -> trezoa_program::instruction::Instruction {
         self.instruction_with_remaining_accounts(args, &[])
     }
     #[allow(clippy::vec_init_then_push)]
     pub fn instruction_with_remaining_accounts(
         &self,
         args: DecompressV1InstructionArgs,
-        remaining_accounts: &[solana_program::instruction::AccountMeta],
-    ) -> solana_program::instruction::Instruction {
+        remaining_accounts: &[trezoa_program::instruction::AccountMeta],
+    ) -> trezoa_program::instruction::Instruction {
         let mut accounts = Vec::with_capacity(13 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.voucher,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.leaf_owner,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.token_account,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.mint, false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.mint_authority,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.metadata_account,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.master_edition,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.system_program,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.sysvar_rent,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.token_metadata_program,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.token_program,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.associated_token_program,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.log_wrapper,
             false,
         ));
@@ -108,8 +108,8 @@ impl DecompressV1 {
         let mut args = args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        solana_program::instruction::Instruction {
-            program_id: crate::MPL_BUBBLEGUM_ID,
+        trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_BUBBLEGUM_ID,
             accounts,
             data,
         }
@@ -121,7 +121,7 @@ struct DecompressV1InstructionData {
     discriminator: [u8; 8],
 }
 
-impl DecompressV1InstructionData {
+itpl DecompressV1InstructionData {
     fn new() -> Self {
         Self {
             discriminator: [54, 85, 76, 70, 228, 250, 164, 81],
@@ -138,74 +138,74 @@ pub struct DecompressV1InstructionArgs {
 /// Instruction builder.
 #[derive(Default)]
 pub struct DecompressV1Builder {
-    voucher: Option<solana_program::pubkey::Pubkey>,
-    leaf_owner: Option<solana_program::pubkey::Pubkey>,
-    token_account: Option<solana_program::pubkey::Pubkey>,
-    mint: Option<solana_program::pubkey::Pubkey>,
-    mint_authority: Option<solana_program::pubkey::Pubkey>,
-    metadata_account: Option<solana_program::pubkey::Pubkey>,
-    master_edition: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
-    sysvar_rent: Option<solana_program::pubkey::Pubkey>,
-    token_metadata_program: Option<solana_program::pubkey::Pubkey>,
-    token_program: Option<solana_program::pubkey::Pubkey>,
-    associated_token_program: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
+    voucher: Option<trezoa_program::pubkey::Pubkey>,
+    leaf_owner: Option<trezoa_program::pubkey::Pubkey>,
+    token_account: Option<trezoa_program::pubkey::Pubkey>,
+    mint: Option<trezoa_program::pubkey::Pubkey>,
+    mint_authority: Option<trezoa_program::pubkey::Pubkey>,
+    metadata_account: Option<trezoa_program::pubkey::Pubkey>,
+    master_edition: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
+    sysvar_rent: Option<trezoa_program::pubkey::Pubkey>,
+    token_metadata_program: Option<trezoa_program::pubkey::Pubkey>,
+    token_program: Option<trezoa_program::pubkey::Pubkey>,
+    associated_token_program: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
     metadata: Option<MetadataArgs>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
-impl DecompressV1Builder {
+itpl DecompressV1Builder {
     pub fn new() -> Self {
         Self::default()
     }
     #[inline(always)]
-    pub fn voucher(&mut self, voucher: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn voucher(&mut self, voucher: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.voucher = Some(voucher);
         self
     }
     #[inline(always)]
-    pub fn leaf_owner(&mut self, leaf_owner: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn leaf_owner(&mut self, leaf_owner: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.leaf_owner = Some(leaf_owner);
         self
     }
     #[inline(always)]
-    pub fn token_account(&mut self, token_account: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn token_account(&mut self, token_account: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.token_account = Some(token_account);
         self
     }
     #[inline(always)]
-    pub fn mint(&mut self, mint: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn mint(&mut self, mint: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.mint = Some(mint);
         self
     }
     #[inline(always)]
-    pub fn mint_authority(&mut self, mint_authority: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn mint_authority(&mut self, mint_authority: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.mint_authority = Some(mint_authority);
         self
     }
     #[inline(always)]
     pub fn metadata_account(
         &mut self,
-        metadata_account: solana_program::pubkey::Pubkey,
+        metadata_account: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.metadata_account = Some(metadata_account);
         self
     }
     #[inline(always)]
-    pub fn master_edition(&mut self, master_edition: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn master_edition(&mut self, master_edition: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.master_edition = Some(master_edition);
         self
     }
     /// `[optional account, default to '11111111111111111111111111111111']`
     #[inline(always)]
-    pub fn system_program(&mut self, system_program: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn system_program(&mut self, system_program: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.system_program = Some(system_program);
         self
     }
     /// `[optional account, default to 'SysvarRent111111111111111111111111111111111']`
     #[inline(always)]
-    pub fn sysvar_rent(&mut self, sysvar_rent: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn sysvar_rent(&mut self, sysvar_rent: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.sysvar_rent = Some(sysvar_rent);
         self
     }
@@ -213,14 +213,14 @@ impl DecompressV1Builder {
     #[inline(always)]
     pub fn token_metadata_program(
         &mut self,
-        token_metadata_program: solana_program::pubkey::Pubkey,
+        token_metadata_program: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.token_metadata_program = Some(token_metadata_program);
         self
     }
     /// `[optional account, default to 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA']`
     #[inline(always)]
-    pub fn token_program(&mut self, token_program: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn token_program(&mut self, token_program: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.token_program = Some(token_program);
         self
     }
@@ -228,14 +228,14 @@ impl DecompressV1Builder {
     #[inline(always)]
     pub fn associated_token_program(
         &mut self,
-        associated_token_program: solana_program::pubkey::Pubkey,
+        associated_token_program: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.associated_token_program = Some(associated_token_program);
         self
     }
     /// `[optional account, default to 'noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV']`
     #[inline(always)]
-    pub fn log_wrapper(&mut self, log_wrapper: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn log_wrapper(&mut self, log_wrapper: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.log_wrapper = Some(log_wrapper);
         self
     }
@@ -248,7 +248,7 @@ impl DecompressV1Builder {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: solana_program::instruction::AccountMeta,
+        account: trezoa_program::instruction::AccountMeta,
     ) -> &mut Self {
         self.__remaining_accounts.push(account);
         self
@@ -257,13 +257,13 @@ impl DecompressV1Builder {
     #[inline(always)]
     pub fn add_remaining_accounts(
         &mut self,
-        accounts: &[solana_program::instruction::AccountMeta],
+        accounts: &[trezoa_program::instruction::AccountMeta],
     ) -> &mut Self {
         self.__remaining_accounts.extend_from_slice(accounts);
         self
     }
     #[allow(clippy::clone_on_copy)]
-    pub fn instruction(&self) -> solana_program::instruction::Instruction {
+    pub fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts =
             DecompressV1 {
                 voucher: self.voucher.expect("voucher is not set"),
@@ -275,20 +275,20 @@ impl DecompressV1Builder {
                 master_edition: self.master_edition.expect("master_edition is not set"),
                 system_program: self
                     .system_program
-                    .unwrap_or(solana_program::pubkey!("11111111111111111111111111111111")),
-                sysvar_rent: self.sysvar_rent.unwrap_or(solana_program::pubkey!(
+                    .unwrap_or(trezoa_program::pubkey!("11111111111111111111111111111111")),
+                sysvar_rent: self.sysvar_rent.unwrap_or(trezoa_program::pubkey!(
                     "SysvarRent111111111111111111111111111111111"
                 )),
                 token_metadata_program: self.token_metadata_program.unwrap_or(
-                    solana_program::pubkey!("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"),
+                    trezoa_program::pubkey!("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"),
                 ),
-                token_program: self.token_program.unwrap_or(solana_program::pubkey!(
+                token_program: self.token_program.unwrap_or(trezoa_program::pubkey!(
                     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
                 )),
                 associated_token_program: self.associated_token_program.unwrap_or(
-                    solana_program::pubkey!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),
+                    trezoa_program::pubkey!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"),
                 ),
-                log_wrapper: self.log_wrapper.unwrap_or(solana_program::pubkey!(
+                log_wrapper: self.log_wrapper.unwrap_or(trezoa_program::pubkey!(
                     "noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV"
                 )),
             };
@@ -302,70 +302,70 @@ impl DecompressV1Builder {
 
 /// `decompress_v1` CPI accounts.
 pub struct DecompressV1CpiAccounts<'a, 'b> {
-    pub voucher: &'b solana_program::account_info::AccountInfo<'a>,
+    pub voucher: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub token_account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub token_account: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub mint: &'b solana_program::account_info::AccountInfo<'a>,
+    pub mint: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub mint_authority: &'b solana_program::account_info::AccountInfo<'a>,
+    pub mint_authority: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub metadata_account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub metadata_account: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub master_edition: &'b solana_program::account_info::AccountInfo<'a>,
+    pub master_edition: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub sysvar_rent: &'b solana_program::account_info::AccountInfo<'a>,
+    pub sysvar_rent: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub token_metadata_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub token_metadata_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub token_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub token_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub associated_token_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub associated_token_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
 }
 
 /// `decompress_v1` CPI instruction.
 pub struct DecompressV1Cpi<'a, 'b> {
     /// The program to invoke.
-    pub __program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub __program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub voucher: &'b solana_program::account_info::AccountInfo<'a>,
+    pub voucher: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub token_account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub token_account: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub mint: &'b solana_program::account_info::AccountInfo<'a>,
+    pub mint: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub mint_authority: &'b solana_program::account_info::AccountInfo<'a>,
+    pub mint_authority: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub metadata_account: &'b solana_program::account_info::AccountInfo<'a>,
+    pub metadata_account: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub master_edition: &'b solana_program::account_info::AccountInfo<'a>,
+    pub master_edition: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub sysvar_rent: &'b solana_program::account_info::AccountInfo<'a>,
+    pub sysvar_rent: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub token_metadata_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub token_metadata_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub token_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub token_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub associated_token_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub associated_token_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The arguments for the instruction.
     pub __args: DecompressV1InstructionArgs,
 }
 
-impl<'a, 'b> DecompressV1Cpi<'a, 'b> {
+itpl<'a, 'b> DecompressV1Cpi<'a, 'b> {
     pub fn new(
-        program: &'b solana_program::account_info::AccountInfo<'a>,
+        program: &'b trezoa_program::account_info::AccountInfo<'a>,
         accounts: DecompressV1CpiAccounts<'a, 'b>,
         args: DecompressV1InstructionArgs,
     ) -> Self {
@@ -388,25 +388,25 @@ impl<'a, 'b> DecompressV1Cpi<'a, 'b> {
         }
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], &[])
     }
     #[inline(always)]
     pub fn invoke_with_remaining_accounts(
         &self,
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], remaining_accounts)
     }
     #[inline(always)]
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(signers_seeds, &[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -415,66 +415,66 @@ impl<'a, 'b> DecompressV1Cpi<'a, 'b> {
         &self,
         signers_seeds: &[&[&[u8]]],
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let mut accounts = Vec::with_capacity(13 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.voucher.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.leaf_owner.key,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.token_account.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.mint.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.mint_authority.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.metadata_account.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.master_edition.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.system_program.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.sysvar_rent.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.token_metadata_program.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.token_program.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.associated_token_program.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.log_wrapper.key,
             false,
         ));
         remaining_accounts.iter().for_each(|remaining_account| {
-            accounts.push(solana_program::instruction::AccountMeta {
+            accounts.push(trezoa_program::instruction::AccountMeta {
                 pubkey: *remaining_account.0.key,
                 is_signer: remaining_account.1,
                 is_writable: remaining_account.2,
@@ -484,8 +484,8 @@ impl<'a, 'b> DecompressV1Cpi<'a, 'b> {
         let mut args = self.__args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        let instruction = solana_program::instruction::Instruction {
-            program_id: crate::MPL_BUBBLEGUM_ID,
+        let instruction = trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_BUBBLEGUM_ID,
             accounts,
             data,
         };
@@ -509,9 +509,9 @@ impl<'a, 'b> DecompressV1Cpi<'a, 'b> {
             .for_each(|remaining_account| account_infos.push(remaining_account.0.clone()));
 
         if signers_seeds.is_empty() {
-            solana_program::program::invoke(&instruction, &account_infos)
+            trezoa_program::program::invoke(&instruction, &account_infos)
         } else {
-            solana_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
+            trezoa_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
         }
     }
 }
@@ -521,8 +521,8 @@ pub struct DecompressV1CpiBuilder<'a, 'b> {
     instruction: Box<DecompressV1CpiBuilderInstruction<'a, 'b>>,
 }
 
-impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
-    pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+itpl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
+    pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(DecompressV1CpiBuilderInstruction {
             __program: program,
             voucher: None,
@@ -546,7 +546,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn voucher(
         &mut self,
-        voucher: &'b solana_program::account_info::AccountInfo<'a>,
+        voucher: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.voucher = Some(voucher);
         self
@@ -554,7 +554,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn leaf_owner(
         &mut self,
-        leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+        leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.leaf_owner = Some(leaf_owner);
         self
@@ -562,20 +562,20 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn token_account(
         &mut self,
-        token_account: &'b solana_program::account_info::AccountInfo<'a>,
+        token_account: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.token_account = Some(token_account);
         self
     }
     #[inline(always)]
-    pub fn mint(&mut self, mint: &'b solana_program::account_info::AccountInfo<'a>) -> &mut Self {
+    pub fn mint(&mut self, mint: &'b trezoa_program::account_info::AccountInfo<'a>) -> &mut Self {
         self.instruction.mint = Some(mint);
         self
     }
     #[inline(always)]
     pub fn mint_authority(
         &mut self,
-        mint_authority: &'b solana_program::account_info::AccountInfo<'a>,
+        mint_authority: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.mint_authority = Some(mint_authority);
         self
@@ -583,7 +583,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn metadata_account(
         &mut self,
-        metadata_account: &'b solana_program::account_info::AccountInfo<'a>,
+        metadata_account: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.metadata_account = Some(metadata_account);
         self
@@ -591,7 +591,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn master_edition(
         &mut self,
-        master_edition: &'b solana_program::account_info::AccountInfo<'a>,
+        master_edition: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.master_edition = Some(master_edition);
         self
@@ -599,7 +599,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn system_program(
         &mut self,
-        system_program: &'b solana_program::account_info::AccountInfo<'a>,
+        system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.system_program = Some(system_program);
         self
@@ -607,7 +607,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn sysvar_rent(
         &mut self,
-        sysvar_rent: &'b solana_program::account_info::AccountInfo<'a>,
+        sysvar_rent: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.sysvar_rent = Some(sysvar_rent);
         self
@@ -615,7 +615,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn token_metadata_program(
         &mut self,
-        token_metadata_program: &'b solana_program::account_info::AccountInfo<'a>,
+        token_metadata_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.token_metadata_program = Some(token_metadata_program);
         self
@@ -623,7 +623,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn token_program(
         &mut self,
-        token_program: &'b solana_program::account_info::AccountInfo<'a>,
+        token_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.token_program = Some(token_program);
         self
@@ -631,7 +631,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn associated_token_program(
         &mut self,
-        associated_token_program: &'b solana_program::account_info::AccountInfo<'a>,
+        associated_token_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.associated_token_program = Some(associated_token_program);
         self
@@ -639,7 +639,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn log_wrapper(
         &mut self,
-        log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+        log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.log_wrapper = Some(log_wrapper);
         self
@@ -653,7 +653,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: &'b solana_program::account_info::AccountInfo<'a>,
+        account: &'b trezoa_program::account_info::AccountInfo<'a>,
         is_writable: bool,
         is_signer: bool,
     ) -> &mut Self {
@@ -670,7 +670,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     pub fn add_remaining_accounts(
         &mut self,
         accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
@@ -681,7 +681,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
         self
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed(&[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -689,7 +689,7 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let args = DecompressV1InstructionArgs {
             metadata: self
                 .instruction
@@ -765,24 +765,24 @@ impl<'a, 'b> DecompressV1CpiBuilder<'a, 'b> {
 }
 
 struct DecompressV1CpiBuilderInstruction<'a, 'b> {
-    __program: &'b solana_program::account_info::AccountInfo<'a>,
-    voucher: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    leaf_owner: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    token_account: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    mint: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    mint_authority: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    metadata_account: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    master_edition: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    system_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    sysvar_rent: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    token_metadata_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    token_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    associated_token_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    log_wrapper: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    __program: &'b trezoa_program::account_info::AccountInfo<'a>,
+    voucher: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    leaf_owner: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    token_account: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    mint: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    mint_authority: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    metadata_account: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    master_edition: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    system_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    sysvar_rent: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    token_metadata_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    token_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    associated_token_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    log_wrapper: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     metadata: Option<MetadataArgs>,
     /// Additional instruction accounts `(AccountInfo, is_writable, is_signer)`.
     __remaining_accounts: Vec<(
-        &'b solana_program::account_info::AccountInfo<'a>,
+        &'b trezoa_program::account_info::AccountInfo<'a>,
         bool,
         bool,
     )>,

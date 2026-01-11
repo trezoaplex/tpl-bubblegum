@@ -1,14 +1,14 @@
-import { PublicKey, generateSigner, publicKey } from '@metaplex-foundation/umi';
+import { PublicKey, generateSigner, publicKey } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   DasApiAsset,
   GetAssetProofRpcResponse,
-} from '@metaplex-foundation/digital-asset-standard-api';
+} from '@trezoaplex-foundation/digital-asset-standard-api';
 import {
   fetchMerkleTree,
   getCurrentRoot,
   verifyLeaf,
-} from '@metaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/spl-account-compression';
 import {
   delegate,
   findLeafAssetIdPda,

@@ -1,10 +1,10 @@
-import { createCollection } from '@metaplex-foundation/mpl-core';
-import { generateSigner, publicKey, some } from '@metaplex-foundation/umi';
+import { createCollection } from '@trezoaplex-foundation/tpl-core';
+import { generateSigner, publicKey, some } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   hashLeafV2,
   hashMetadataCreators,
@@ -34,7 +34,7 @@ test('permanent freeze delegate on collection can set a compressed NFT to non-tr
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -53,7 +53,7 @@ test('permanent freeze delegate on collection can set a compressed NFT to non-tr
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -121,7 +121,7 @@ test('owner as authority of Perm Freeze Delegate cannot set a compressed NFT to 
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -139,7 +139,7 @@ test('owner as authority of Perm Freeze Delegate cannot set a compressed NFT to 
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -204,7 +204,7 @@ test('owner cannot set a compressed NFT to non-transferrable - no permanent free
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -215,7 +215,7 @@ test('owner cannot set a compressed NFT to non-transferrable - no permanent free
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -281,7 +281,7 @@ test('asset set to non-transferrable cannot be transferred by owner', async (t) 
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -300,7 +300,7 @@ test('asset set to non-transferrable cannot be transferred by owner', async (t) 
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -395,7 +395,7 @@ test('asset set to non-transferrable cannot be transferred by permanent transfer
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -421,7 +421,7 @@ test('asset set to non-transferrable cannot be transferred by permanent transfer
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],

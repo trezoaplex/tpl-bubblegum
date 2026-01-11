@@ -1,6 +1,6 @@
 {
   "version": "0.4.2",
-  "name": "mpl_account_compression",
+  "name": "tpl_account_compression",
   "instructions": [
     {
       "name": "initEmptyMerkleTree",
@@ -9,12 +9,12 @@
         "and a minimum concurrency limit of `max_buffer_size`.",
         "",
         "Concurrency limit represents the # of replace instructions that can be successfully",
-        "executed with proofs dated for the same root. For example, a maximum buffer size of 1024",
+        "executed with proofs dated for the same root. For exatple, a maximum buffer size of 1024",
         "means that a minimum of 1024 replaces can be executed before a new proof must be",
         "generated for the next replace instruction.",
         "",
         "Concurrency limit should be determined by empirically testing the demand for",
-        "state built on top of SPL Compression.",
+        "state built on top of TPL Compression.",
         "",
         "For instructions on enabling the canopy, see [canopy]."
       ],
@@ -177,7 +177,7 @@
         "nodes with `append_canopy_nodes` (if the canopy is used). This method should be used for",
         "batch creation of trees. The indexing of such batches should be done off-chain. The",
         "programs calling this instruction should take care of ensuring the indexing is possible.",
-        "For example, staking may be required to ensure the tree creator has some responsibility",
+        "For exatple, staking may be required to ensure the tree creator has some responsibility",
         "for what is being indexed. If indexing is not possible, there should be a mechanism to",
         "penalize the tree creator."
       ],
@@ -368,9 +368,9 @@
         "This instruction allows the tree's `authority` to append a new leaf to the tree",
         "without having to supply a proof.",
         "",
-        "Learn more about SPL",
+        "Learn more about TPL",
         "ConcurrentMerkleTree",
-        "[here](https://github.com/solana-labs/solana-program-library/tree/master/libraries/concurrent-merkle-tree)"
+        "[here](https://github.com/trezoa-labs/trezoa-program-library/tree/master/libraries/concurrent-merkle-tree)"
       ],
       "accounts": [
         {
@@ -547,7 +547,7 @@
     {
       "name": "ConcurrentMerkleTreeHeader",
       "docs": [
-        "Initialization parameters for an SPL ConcurrentMerkleTree.",
+        "Initialization parameters for an TPL ConcurrentMerkleTree.",
         "",
         "Only the following permutations are valid:",
         "",
@@ -600,7 +600,7 @@
           {
             "name": "maxDepth",
             "docs": [
-              "Depth of the SPL ConcurrentMerkleTree to store.",
+              "Depth of the TPL ConcurrentMerkleTree to store.",
               "Tree capacity can be calculated as power(2, max_depth).",
               "See above table for valid options."
             ],
@@ -635,7 +635,7 @@
             "name": "padding",
             "docs": [
               "Needs padding for the account to be 8-byte aligned",
-              "8-byte alignment is necessary to zero-copy the SPL ConcurrentMerkleTree"
+              "8-byte alignment is necessary to zero-copy the TPL ConcurrentMerkleTree"
             ],
             "type": {
               "array": [
@@ -829,7 +829,7 @@
   ],
   "metadata": {
     "address": "mcmt6YrQEMKw8Mw43FmpRLmf7BqRnFMKmAcbxE3xkAW",
-    "origin": "anchor",
+    "origin": "trezoa",
     "binaryVersion": "0.29.0",
     "libVersion": "0.29.0"
   }

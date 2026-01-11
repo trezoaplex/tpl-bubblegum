@@ -31,12 +31,12 @@ module.exports = {
         deployPath: getProgram("mpl_token_metadata.so"),
       },
       {
-        label: "SPL Account Compression",
+        label: "TPL Account Compression",
         programId: "cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK",
         deployPath: getProgram("spl_account_compression.so"),
       },
       {
-        label: "SPL Noop",
+        label: "TPL Noop",
         programId: "noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV",
         deployPath: getProgram("spl_noop.so"),
       },

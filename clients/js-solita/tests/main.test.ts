@@ -1,13 +1,13 @@
 import {
   Connection,
   Keypair,
-  LAMPORTS_PER_SOL,
+  LAMPORTS_PER_TRZ,
   PublicKey,
   sendAndConfirmTransaction,
   SystemProgram,
   Transaction,
   SYSVAR_RENT_PUBKEY,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 import {
   getConcurrentMerkleTreeAccountSize,
@@ -16,7 +16,7 @@ import {
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   SPL_NOOP_PROGRAM_ID,
   ValidDepthSizePair,
-} from '@solana/spl-account-compression';
+} from '@trezoa/tpl-account-compression';
 
 import {
   createCreateTreeInstruction,
@@ -41,12 +41,12 @@ import {
   computeDataHash,
   computeCreatorHash,
   computeCompressedNFTHash,
-} from '../src/mpl-bubblegum';
+} from '../src/tpl-bubblegum';
 import { BN } from 'bn.js';
-import { PROGRAM_ID as TOKEN_METADATA_PROGRAM_ID } from '@metaplex-foundation/mpl-token-metadata';
-import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from '@solana/spl-token';
+import { PROGRAM_ID as TOKEN_METADATA_PROGRAM_ID } from '@trezoaplex-foundation/tpl-token-metadata';
+import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from '@trezoa/tpl-token';
 import { assert } from 'chai';
-import { Metaplex, keypairIdentity, CreateCompressedNftOutput } from '@metaplex-foundation/js';
+import { Trezoaplex, keypairIdentity, CreateCompressedNftOutput } from '@trezoaplex-foundation/js';
 
 function keypairFromSeed(seed: string) {
   const expandedSeed = Uint8Array.from(Buffer.from(`${seed}`));
@@ -57,7 +57,7 @@ function makeCompressedNFT(name: string, symbol: string, creators: Creator[] = [
   return {
     name: name,
     symbol: symbol,
-    uri: 'https://metaplex.com',
+    uri: 'https://trezoaplex.com',
     creators,
     editionNonce: 0,
     tokenProgramVersion: TokenProgramVersion.Original,
@@ -77,8 +77,8 @@ async function setupCertifiedCollection(
   uri: string,
   updateAuthority: Keypair,
 ): Promise<CreateCompressedNftOutput> {
-  const metaplex = Metaplex.make(connection).use(keypairIdentity(updateAuthority));
-  const collectionInfo = await metaplex.nfts().create({
+  const trezoaplex = Trezoaplex.make(connection).use(keypairIdentity(updateAuthority));
+  const collectionInfo = await trezoaplex.nfts().create({
     uri,
     name,
     sellerFeeBasisPoints: 500,
@@ -241,11 +241,11 @@ async function verifyLeaf(
 
 describe('Bubblegum tests', () => {
   const connection = new Connection('http://127.0.0.1:8899');
-  const payerKeypair = keypairFromSeed('metaplex-test09870987098709870987009709870987098709870987');
+  const payerKeypair = keypairFromSeed('trezoaplex-test09870987098709870987009709870987098709870987');
   const payer = payerKeypair.publicKey;
 
   beforeEach(async () => {
-    const airdropSig = await connection.requestAirdrop(payer, 10 * LAMPORTS_PER_SOL);
+    const airdropSig = await connection.requestAirdrop(payer, 10 * LAMPORTS_PER_TRZ);
     const latestBlockhash = await connection.getLatestBlockhash();
     await connection.confirmTransaction({
       blockhash: latestBlockhash.blockhash,
@@ -257,7 +257,7 @@ describe('Bubblegum tests', () => {
     const compressedNFT: MetadataArgs = {
       name: 'Test Compressed NFT',
       symbol: 'TST',
-      uri: 'https://metaplex.com',
+      uri: 'https://trezoaplex.com',
       creators: [],
       editionNonce: 0,
       tokenProgramVersion: TokenProgramVersion.Original,
@@ -332,7 +332,7 @@ describe('Bubblegum tests', () => {
           });
           merkleAccount = ConcurrentMerkleTreeAccount.fromBuffer(merkleAccountInfo!.data!);
         });
-        it('Simple update', async () => {
+        it('Sitple update', async () => {
           const updateArgs = {
             name: 'NewName',
             symbol: 'NewSymbol',
@@ -399,7 +399,7 @@ describe('Bubblegum tests', () => {
           const collectionAuthority = new Keypair();
           const airdropSig = await connection.requestAirdrop(
             collectionAuthority.publicKey,
-            LAMPORTS_PER_SOL,
+            LAMPORTS_PER_TRZ,
           );
           const latestBlockhash = await connection.getLatestBlockhash();
           await connection.confirmTransaction({
@@ -588,7 +588,7 @@ describe('Bubblegum tests', () => {
           // Verify second creator.
           const airdropSig = await connection.requestAirdrop(
             secondCreator.publicKey,
-            LAMPORTS_PER_SOL,
+            LAMPORTS_PER_TRZ,
           );
           const latestBlockhash = await connection.getLatestBlockhash();
           await connection.confirmTransaction({
@@ -827,7 +827,7 @@ describe('Bubblegum tests', () => {
           const collectionAuthority = new Keypair();
           const airdropSig = await connection.requestAirdrop(
             collectionAuthority.publicKey,
-            LAMPORTS_PER_SOL,
+            LAMPORTS_PER_TRZ,
           );
           const latestBlockhash = await connection.getLatestBlockhash();
           await connection.confirmTransaction({
@@ -965,7 +965,7 @@ describe('Bubblegum tests', () => {
           const collectionAuthority = new Keypair();
           const airdropSig = await connection.requestAirdrop(
             collectionAuthority.publicKey,
-            LAMPORTS_PER_SOL,
+            LAMPORTS_PER_TRZ,
           );
           const latestBlockhash = await connection.getLatestBlockhash();
           await connection.confirmTransaction({

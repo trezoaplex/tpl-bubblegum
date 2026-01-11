@@ -1,18 +1,18 @@
 import {
   createCollection,
   updateCollectionPlugin,
-} from '@metaplex-foundation/mpl-core';
+} from '@trezoaplex-foundation/tpl-core';
 import {
   generateSigner,
   publicKey,
   some,
   defaultPublicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   hashLeafV2,
   hashMetadataCreators,
@@ -43,7 +43,7 @@ test('permanent burn delegate on collection can burn a compressed NFT', async (t
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -61,7 +61,7 @@ test('permanent burn delegate on collection can burn a compressed NFT', async (t
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -123,7 +123,7 @@ test('permanent burn delegate can burn a compressed NFT even if asset is frozen 
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -141,7 +141,7 @@ test('permanent burn delegate can burn a compressed NFT even if asset is frozen 
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -231,7 +231,7 @@ test('permanent burn delegate can burn a compressed NFT even if asset is frozen 
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -257,7 +257,7 @@ test('permanent burn delegate can burn a compressed NFT even if asset is frozen 
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -346,7 +346,7 @@ test('permanent burn delegate can burn a compressed NFT even if collection is fr
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -368,7 +368,7 @@ test('permanent burn delegate can burn a compressed NFT even if collection is fr
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -441,7 +441,7 @@ test('item set to non-transferrable can be burnt by permanent burn delegate', as
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -467,7 +467,7 @@ test('item set to non-transferrable can be burnt by permanent burn delegate', as
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],

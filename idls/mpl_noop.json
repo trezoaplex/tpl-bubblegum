@@ -1,6 +1,6 @@
 {
   "version": "0.2.1",
-  "name": "mpl_noop",
+  "name": "tpl_noop",
   "instructions": [
     {
       "name": "noopInstruction",

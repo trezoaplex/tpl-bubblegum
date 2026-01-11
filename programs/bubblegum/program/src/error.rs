@@ -1,5 +1,5 @@
 use anchor_lang::prelude::*;
-use mpl_token_metadata::errors::MplTokenMetadataError;
+use tpl_token_metadata::errors::MplTokenMetadataError;
 use num_traits::FromPrimitive;
 
 #[error_code]
@@ -114,7 +114,7 @@ pub enum BubblegumError {
     AlreadyInCollection,
     #[msg("Item is already not in a collection")]
     AlreadyNotInCollection,
-    #[msg("Missing mpl-core CPI signer account")]
+    #[msg("Missing tpl-core CPI signer account")]
     MissingMplCoreCpiSignerAccount,
     #[msg("Asset is not frozen")]
     AssetIsNotFrozen,

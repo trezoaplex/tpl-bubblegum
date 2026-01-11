@@ -6,7 +6,7 @@ const sdkDir = path.join(__dirname, 'src', 'generated');
 const binaryInstallDir = path.join(__dirname, '.crates');
 
 module.exports = {
-  idlGenerator: 'anchor',
+  idlGenerator: 'trezoa',
   programName: 'bubblegum',
   programId: 'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY',
   idlDir,

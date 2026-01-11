@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
-use mpl_core::Collection;
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_core::Collection;
 
 use crate::{
     error::BubblegumError,
@@ -92,10 +92,10 @@ pub(crate) fn process_freeze<'info>(
     let leaf_owner = ctx.accounts.leaf_owner.key();
     let leaf_delegate = ctx.accounts.leaf_delegate.key();
 
-    // See if the mpl-core collection plugins approve or reject the transfer.
+    // See if the tpl-core collection plugins approve or reject the transfer.
     let validation_result = if let Some(core_collection) = &ctx.accounts.core_collection {
         require!(
-            *core_collection.owner == mpl_core::ID,
+            *core_collection.owner == tpl_core::ID,
             BubblegumError::IncorrectOwner
         );
 

@@ -1,27 +1,27 @@
-use anchor_lang::{prelude::*, solana_program::pubkey::Pubkey};
+use anchor_lang::{prelude::*, trezoa_program::pubkey::Pubkey};
 use std::ops::Deref;
 
 #[derive(Clone, AnchorDeserialize, AnchorSerialize)]
-pub struct MasterEdition(mpl_token_metadata::accounts::MasterEdition);
+pub struct MasterEdition(tpl_token_metadata::accounts::MasterEdition);
 
-impl anchor_lang::AccountDeserialize for MasterEdition {
+itpl anchor_lang::AccountDeserialize for MasterEdition {
     fn try_deserialize_unchecked(buf: &mut &[u8]) -> Result<Self> {
-        mpl_token_metadata::accounts::MasterEdition::safe_deserialize(buf)
+        tpl_token_metadata::accounts::MasterEdition::safe_deserialize(buf)
             .map(MasterEdition)
             .map_err(Into::into)
     }
 }
 
-impl anchor_lang::AccountSerialize for MasterEdition {}
+itpl anchor_lang::AccountSerialize for MasterEdition {}
 
-impl anchor_lang::Owner for MasterEdition {
+itpl anchor_lang::Owner for MasterEdition {
     fn owner() -> Pubkey {
-        mpl_token_metadata::ID
+        tpl_token_metadata::ID
     }
 }
 
-impl Deref for MasterEdition {
-    type Target = mpl_token_metadata::accounts::MasterEdition;
+itpl Deref for MasterEdition {
+    type Target = tpl_token_metadata::accounts::MasterEdition;
 
     fn deref(&self) -> &Self::Target {
         &self.0
@@ -29,26 +29,26 @@ impl Deref for MasterEdition {
 }
 
 #[derive(Clone, AnchorDeserialize, AnchorSerialize)]
-pub struct TokenMetadata(mpl_token_metadata::accounts::Metadata);
+pub struct TokenMetadata(tpl_token_metadata::accounts::Metadata);
 
-impl anchor_lang::AccountDeserialize for TokenMetadata {
+itpl anchor_lang::AccountDeserialize for TokenMetadata {
     fn try_deserialize_unchecked(buf: &mut &[u8]) -> Result<Self> {
-        mpl_token_metadata::accounts::Metadata::safe_deserialize(buf)
+        tpl_token_metadata::accounts::Metadata::safe_deserialize(buf)
             .map(TokenMetadata)
             .map_err(Into::into)
     }
 }
 
-impl anchor_lang::AccountSerialize for TokenMetadata {}
+itpl anchor_lang::AccountSerialize for TokenMetadata {}
 
-impl anchor_lang::Owner for TokenMetadata {
+itpl anchor_lang::Owner for TokenMetadata {
     fn owner() -> Pubkey {
-        mpl_token_metadata::ID
+        tpl_token_metadata::ID
     }
 }
 
-impl Deref for TokenMetadata {
-    type Target = mpl_token_metadata::accounts::Metadata;
+itpl Deref for TokenMetadata {
+    type Target = tpl_token_metadata::accounts::Metadata;
 
     fn deref(&self) -> &Self::Target {
         &self.0
@@ -58,17 +58,17 @@ impl Deref for TokenMetadata {
 #[derive(Clone)]
 pub struct MplTokenMetadata;
 
-impl anchor_lang::Id for MplTokenMetadata {
+itpl anchor_lang::Id for MplTokenMetadata {
     fn id() -> Pubkey {
-        mpl_token_metadata::ID
+        tpl_token_metadata::ID
     }
 }
 
 #[derive(Clone)]
 pub struct MplCore;
 
-impl anchor_lang::Id for MplCore {
+itpl anchor_lang::Id for MplCore {
     fn id() -> Pubkey {
-        mpl_core::ID
+        tpl_core::ID
     }
 }

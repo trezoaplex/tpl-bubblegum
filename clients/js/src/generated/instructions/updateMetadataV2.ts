@@ -16,7 +16,7 @@ import {
   TransactionBuilder,
   none,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
@@ -27,7 +27,7 @@ import {
   u32,
   u64,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { findTreeConfigPda } from '../accounts';
 import {
   PickPartial,
@@ -135,7 +135,7 @@ export function updateMetadataV2(
 ): TransactionBuilder {
   // Program ID.
   const programId = context.programs.getPublicKey(
-    'mplBubblegum',
+    'tplBubblegum',
     'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY'
   );
 
@@ -187,14 +187,14 @@ export function updateMetadataV2(
   }
   if (!resolvedAccounts.logWrapper.value) {
     resolvedAccounts.logWrapper.value = context.programs.getPublicKey(
-      'mplNoop',
+      'tplNoop',
       'mnoopTCrg4p8ry25e4bcWA9XZjbNjMTfgYVGGEdRsf3'
     );
     resolvedAccounts.logWrapper.isWritable = false;
   }
   if (!resolvedAccounts.compressionProgram.value) {
     resolvedAccounts.compressionProgram.value = context.programs.getPublicKey(
-      'mplAccountCompression',
+      'tplAccountCompression',
       'mcmt6YrQEMKw8Mw43FmpRLmf7BqRnFMKmAcbxE3xkAW'
     );
     resolvedAccounts.compressionProgram.isWritable = false;

@@ -175,16 +175,16 @@ pub enum MplBubblegumError {
     /// 6054 (0x17A6) - Item is already not in a collection
     #[error("Item is already not in a collection")]
     AlreadyNotInCollection,
-    /// 6055 (0x17A7) - Missing mpl-core CPI signer account
-    #[error("Missing mpl-core CPI signer account")]
+    /// 6055 (0x17A7) - Missing tpl-core CPI signer account
+    #[error("Missing tpl-core CPI signer account")]
     MissingMplCoreCpiSignerAccount,
     /// 6056 (0x17A8) - Asset is not frozen
     #[error("Asset is not frozen")]
     AssetIsNotFrozen,
 }
 
-impl solana_program::program_error::PrintProgramError for MplBubblegumError {
+itpl trezoa_program::program_error::PrintProgramError for MplBubblegumError {
     fn print<E>(&self) {
-        solana_program::msg!(&self.to_string());
+        trezoa_program::msg!(&self.to_string());
     }
 }

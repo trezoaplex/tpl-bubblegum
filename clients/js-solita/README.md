@@ -1,6 +1,6 @@
-# mpl-bubblegum
+# tpl-bubblegum
 
-This package contains the Metaplex Bubblegum program JS SDK code.
+This package contains the Trezoaplex Bubblegum program JS SDK code.
 
 ## HOW IT WORKS
 [Program Overview](https://github.com/metaplex-foundation/metaplex-program-library/blob/master/bubblegum/program/README.md)
@@ -12,7 +12,7 @@ Find the [bubblegum API docs published here](https://metaplex-foundation.github.
 ## Installation
 
 ```shell
-npm install @metaplex-foundation/mpl-bubblegum --save
+npm install @trezoaplex-foundation/tpl-bubblegum --save
 ```
 
 ## Developing

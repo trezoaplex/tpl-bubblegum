@@ -1,5 +1,5 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
 
 use crate::{
     processor::{freeze::set_asset_lvl_freeze_flag, BubblegumError},

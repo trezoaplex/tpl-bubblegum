@@ -6,16 +6,16 @@ import {
   delegateCollectionV1,
   findCollectionAuthorityRecordPda,
   findMetadataDelegateRecordPda,
-} from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   defaultPublicKey,
   generateSigner,
   percentAmount,
   publicKey,
   some,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
-import { fetchMerkleTree } from '@metaplex-foundation/spl-account-compression';
+import { fetchMerkleTree } from '@trezoaplex-foundation/spl-account-compression';
 import {
   MetadataArgsArgs,
   findLeafAssetIdPda,
@@ -42,7 +42,7 @@ test('it can mint an NFT from a collection (collection unverified in passed-in m
   await createNft(umi, {
     mint: collectionMint,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   }).sendAndConfirm(umi);
@@ -50,7 +50,7 @@ test('it can mint an NFT from a collection (collection unverified in passed-in m
   // When we mint a new NFT from the tree using the following metadata, with collection unverified.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: {
       key: collectionMint.publicKey,
@@ -102,7 +102,7 @@ test('it can mint an NFT from a collection (collection verified in passed-in met
   await createNft(umi, {
     mint: collectionMint,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   }).sendAndConfirm(umi);
@@ -110,7 +110,7 @@ test('it can mint an NFT from a collection (collection verified in passed-in met
   // When we mint a new NFT from the tree using the following metadata, with collection verified.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: {
       key: collectionMint.publicKey,
@@ -159,7 +159,7 @@ test('it can mint an NFT from a collection using a collection delegate', async (
   await createNft(umi, {
     mint: collectionMint,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   })
@@ -175,7 +175,7 @@ test('it can mint an NFT from a collection using a collection delegate', async (
   // When we mint a new NFT from the tree using the collection delegate.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: {
       key: collectionMint.publicKey,
@@ -232,7 +232,7 @@ test('it can mint an NFT from a collection using a legacy collection delegate', 
   await createNft(umi, {
     mint: collectionMint,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   })
@@ -248,7 +248,7 @@ test('it can mint an NFT from a collection using a legacy collection delegate', 
   // When we mint a new NFT from the tree using the collection delegate.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: {
       key: collectionMint.publicKey,
@@ -293,7 +293,7 @@ test('it can mint an NFT from a collection (collection verified in passed-in met
   await createNft(umi, {
     mint: collectionMint,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   }).sendAndConfirm(umi);
@@ -301,7 +301,7 @@ test('it can mint an NFT from a collection (collection verified in passed-in met
   // When we mint a new NFT from the tree using the following metadata, with collection verified.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: {
       key: collectionMint.publicKey,

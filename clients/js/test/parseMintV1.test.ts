@@ -4,10 +4,10 @@ import {
   generateSigner,
   none,
   percentAmount,
-} from '@metaplex-foundation/umi';
-import { createNft } from '@metaplex-foundation/mpl-token-metadata';
+} from '@trezoaplex-foundation/umi';
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata';
 import test from 'ava';
-import { fetchMerkleTree } from '@metaplex-foundation/spl-account-compression';
+import { fetchMerkleTree } from '@trezoaplex-foundation/spl-account-compression';
 import {
   MetadataArgsArgs,
   findLeafAssetIdPda,
@@ -17,7 +17,7 @@ import {
   parseLeafFromMintV1Transaction,
 } from '../src';
 import { createTree, createUmi } from './_setup';
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 
 test('it can parse the leaf from mint instructions', async (t) => {
   // Given an empty Bubblegum tree.
@@ -34,7 +34,7 @@ test('it can parse the leaf from mint instructions', async (t) => {
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -73,7 +73,7 @@ test('it can parse the leaf from mintToCollection instructions', async (t) => {
   await createNft(umi, {
     mint: collectionMint,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   }).sendAndConfirm(umi);
@@ -81,7 +81,7 @@ test('it can parse the leaf from mintToCollection instructions', async (t) => {
   // When we mint a new NFT from the tree using the following metadata, with collection unverified.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: {
       key: collectionMint.publicKey,
@@ -120,14 +120,14 @@ test('it can parse the leaf schema from mintToCollection when Bubblegum instruct
   await createNft(umi, {
     mint: collectionMint,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5),
     isCollection: true,
   }).sendAndConfirm(umi);
 
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550,
     collection: {
       key: collectionMint.publicKey,

@@ -1,15 +1,15 @@
-import { createNft } from '@metaplex-foundation/mpl-token-metadata';
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   generateSigner,
   percentAmount,
   publicKey,
   some,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/spl-account-compression';
 import {
   MetadataArgsArgs,
   hashLeaf,
@@ -34,7 +34,7 @@ test('it can mint an NFT from a collection and then transfer it', async (t) => {
   await createNft(umi, {
     mint: collectionMint,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   }).sendAndConfirm(umi);
@@ -42,7 +42,7 @@ test('it can mint an NFT from a collection and then transfer it', async (t) => {
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: {
       key: collectionMint.publicKey,

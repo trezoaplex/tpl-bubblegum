@@ -1,6 +1,6 @@
 use anchor_lang::{prelude::*, system_program::System};
 use bytemuck::cast_slice;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
 use spl_account_compression::{
     program::SplAccountCompression,
     state::{
@@ -141,14 +141,14 @@ pub(crate) fn create_tree_v2(
     let authority_pda_signer = &[&seeds[..]];
     let cpi_ctx = CpiContext::new_with_signer(
         ctx.accounts.compression_program.to_account_info(),
-        mpl_account_compression::cpi::accounts::Initialize {
+        tpl_account_compression::cpi::accounts::Initialize {
             authority: ctx.accounts.tree_authority.to_account_info(),
             merkle_tree,
             noop: ctx.accounts.log_wrapper.to_account_info(),
         },
         authority_pda_signer,
     );
-    mpl_account_compression::cpi::init_empty_merkle_tree(cpi_ctx, max_depth, max_buffer_size)
+    tpl_account_compression::cpi::init_empty_merkle_tree(cpi_ctx, max_depth, max_buffer_size)
 }
 
 fn check_canopy_size(
@@ -185,7 +185,7 @@ fn check_canopy_size(
     Ok(())
 }
 
-// Method is taken from account-compression Solana program
+// Method is taken from account-compression Trezoa program
 #[inline(always)]
 fn get_cached_path_length(canopy: &[Node], max_depth: u32) -> Result<u32> {
     // The offset of 2 is applied because the canopy is a full binary tree without the root node

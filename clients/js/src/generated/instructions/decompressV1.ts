@@ -9,8 +9,8 @@
 import {
   findMasterEditionPda,
   findMetadataPda,
-} from '@metaplex-foundation/mpl-token-metadata';
-import { findAssociatedTokenPda } from '@metaplex-foundation/mpl-toolbox';
+} from '@trezoaplex-foundation/tpl-token-metadata';
+import { findAssociatedTokenPda } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   Context,
   Pda,
@@ -19,14 +19,14 @@ import {
   TransactionBuilder,
   publicKey,
   transactionBuilder,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
   mapSerializer,
   struct,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { findMintAuthorityPda } from '../../hooked';
 import {
   ResolvedAccount,
@@ -98,7 +98,7 @@ export function decompressV1(
 ): TransactionBuilder {
   // Program ID.
   const programId = context.programs.getPublicKey(
-    'mplBubblegum',
+    'tplBubblegum',
     'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY'
   );
 
@@ -198,7 +198,7 @@ export function decompressV1(
   }
   if (!resolvedAccounts.tokenMetadataProgram.value) {
     resolvedAccounts.tokenMetadataProgram.value = context.programs.getPublicKey(
-      'mplTokenMetadata',
+      'tplTokenMetadata',
       'metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s'
     );
     resolvedAccounts.tokenMetadataProgram.isWritable = false;

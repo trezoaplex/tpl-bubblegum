@@ -1,20 +1,20 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
-use mpl_core::Collection as MplCoreCollection;
-use mpl_token_metadata::types::MetadataDelegateRole;
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_core::Collection as MplCoreCollection;
+use tpl_token_metadata::types::MetadataDelegateRole;
 use spl_account_compression::{program::SplAccountCompression, Noop as SplNoop};
 
 use crate::{
-    asserts::{assert_has_collection_authority, assert_metadata_is_mpl_compatible},
+    asserts::{assert_has_collection_authority, assert_metadata_is_tpl_compatible},
     error::BubblegumError,
-    processor::mpl_core_collection_validate_update,
+    processor::tpl_core_collection_validate_update,
     state::{
         leaf_schema::{LeafSchema, Version},
-        metaplex_adapter::{
-            Collection as MetaplexAdapterCollection, Creator, MetadataArgs, MetadataArgsCommon,
+        trezoaplex_adapter::{
+            Collection as TrezoaplexAdapterCollection, Creator, MetadataArgs, MetadataArgsCommon,
             MetadataArgsV2, UpdateArgs,
         },
-        metaplex_anchor::TokenMetadata,
+        trezoaplex_anchor::TokenMetadata,
         TreeConfig,
     },
     traits::ValidationResult,
@@ -193,7 +193,7 @@ pub fn update_metadata_v2<'info>(
     // Validate authority.
     if let Some(core_collection) = &ctx.accounts.core_collection {
         require!(
-            *core_collection.owner == mpl_core::ID,
+            *core_collection.owner == tpl_core::ID,
             BubblegumError::IncorrectOwner
         );
 
@@ -203,7 +203,7 @@ pub fn update_metadata_v2<'info>(
 
         // If there's a collection, the update authority or update delegate must be the
         // authority.
-        if mpl_core_collection_validate_update(&collection, authority)?
+        if tpl_core_collection_validate_update(&collection, authority)?
             != ValidationResult::Approved
         {
             return Err(BubblegumError::InvalidCollectionAuthority.into());
@@ -267,7 +267,7 @@ pub fn update_metadata_v2<'info>(
 }
 
 fn assert_authority_matches_collection<'info>(
-    collection: &MetaplexAdapterCollection,
+    collection: &TrezoaplexAdapterCollection,
     collection_authority: &AccountInfo<'info>,
     collection_authority_record_pda: &Option<UncheckedAccount<'info>>,
     collection_mint: &AccountInfo<'info>,
@@ -286,12 +286,12 @@ fn assert_authority_matches_collection<'info>(
     );
     // Verify correct account ownerships.
     require!(
-        *collection_metadata_account_info.owner == mpl_token_metadata::ID,
+        *collection_metadata_account_info.owner == tpl_token_metadata::ID,
         BubblegumError::IncorrectOwner
     );
-    // Collection mint must be owned by SPL token
+    // Collection mint must be owned by TPL token
     require!(
-        *collection_mint.owner == spl_token::id(),
+        *collection_mint.owner == tpl_token::id(),
         BubblegumError::IncorrectOwner
     );
 
@@ -380,7 +380,7 @@ fn process_update_metadata<T: MetadataArgsCommon>(
         updated_metadata.set_is_mutable(is_mutable);
     };
 
-    assert_metadata_is_mpl_compatible(&updated_metadata)?;
+    assert_metadata_is_tpl_compatible(&updated_metadata)?;
     let updated_data_hash = hash_metadata(&updated_metadata)?;
     let updated_creator_hash = hash_creators(updated_metadata.creators())?;
 

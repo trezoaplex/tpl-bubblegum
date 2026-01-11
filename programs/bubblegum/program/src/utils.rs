@@ -5,10 +5,10 @@ use crate::state::{
 };
 use anchor_lang::{
     prelude::*,
-    solana_program::{program_memory::sol_memcmp, pubkey::PUBKEY_BYTES},
+    trezoa_program::{program_memory::sol_memcmp, pubkey::PUBKEY_BYTES},
 };
 use modular_bitfield::{bitfield, specifiers::B5};
-use solana_program::{keccak, program::invoke};
+use trezoa_program::{keccak, program::invoke};
 use spl_account_compression::Node;
 
 pub fn hash_creators(creators: &[Creator]) -> Result<[u8; 32]> {
@@ -102,7 +102,7 @@ pub fn replace_leaf<'info>(
         Version::V2 => {
             let cpi_ctx = CpiContext::new_with_signer(
                 compression_program.clone(),
-                mpl_account_compression::cpi::accounts::Modify {
+                tpl_account_compression::cpi::accounts::Modify {
                     authority: authority.clone(),
                     merkle_tree: merkle_tree.clone(),
                     noop: log_wrapper.clone(),
@@ -110,7 +110,7 @@ pub fn replace_leaf<'info>(
                 authority_pda_signer,
             )
             .with_remaining_accounts(remaining_accounts.to_vec());
-            mpl_account_compression::cpi::replace_leaf(
+            tpl_account_compression::cpi::replace_leaf(
                 cpi_ctx,
                 root_node,
                 previous_leaf,
@@ -151,14 +151,14 @@ pub fn append_leaf<'info>(
         Version::V2 => {
             let cpi_ctx = CpiContext::new_with_signer(
                 compression_program.clone(),
-                mpl_account_compression::cpi::accounts::Modify {
+                tpl_account_compression::cpi::accounts::Modify {
                     authority: authority.clone(),
                     merkle_tree: merkle_tree.clone(),
                     noop: log_wrapper.clone(),
                 },
                 authority_pda_signer,
             );
-            mpl_account_compression::cpi::append(cpi_ctx, leaf_node)
+            tpl_account_compression::cpi::append(cpi_ctx, leaf_node)
         }
     }
 }
@@ -189,7 +189,7 @@ pub fn get_asset_id(tree_id: &Pubkey, nonce: u64) -> Pubkey {
 pub struct Flags {
     /// Frozen at the asset level by the leaf delegate.
     pub asset_lvl_frozen: bool,
-    /// Frozen by the mpl-core collection permanent freeze delegate.
+    /// Frozen by the tpl-core collection permanent freeze delegate.
     pub permanent_lvl_frozen: bool,
     /// Set to permanently non-transferable (soulbound).
     pub non_transferable: bool,
@@ -220,15 +220,15 @@ pub(crate) fn wrap_application_data_v1(
             )?;
         }
         Version::V2 => {
-            let versioned_data = mpl_account_compression::events::ApplicationDataEventV1 {
+            let versioned_data = tpl_account_compression::events::ApplicationDataEventV1 {
                 application_data: custom_data,
             };
-            let event = mpl_account_compression::events::AccountCompressionEvent::ApplicationData(
-                mpl_account_compression::events::ApplicationDataEvent::V1(versioned_data),
+            let event = tpl_account_compression::events::AccountCompressionEvent::ApplicationData(
+                tpl_account_compression::events::ApplicationDataEvent::V1(versioned_data),
             );
 
             invoke(
-                &mpl_noop::instruction(event.try_to_vec()?),
+                &tpl_noop::instruction(event.try_to_vec()?),
                 &[noop_program.to_account_info()],
             )?;
         }

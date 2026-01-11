@@ -5,7 +5,7 @@ use spl_account_compression::{program::SplAccountCompression, Noop};
 
 use crate::{
     error::BubblegumError,
-    processor::{mint::process_mint, process_collection_verification_mpl_only},
+    processor::{mint::process_mint, process_collection_verification_tpl_only},
     state::{
         leaf_schema::{LeafSchema, Version},
         metaplex_adapter::MetadataArgs,
@@ -110,7 +110,7 @@ pub(crate) fn mint_to_collection_v1(
 
     collection.verified = true;
 
-    process_collection_verification_mpl_only(
+    process_collection_verification_tpl_only(
         collection_metadata,
         &collection_mint,
         &collection_authority,

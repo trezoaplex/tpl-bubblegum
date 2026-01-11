@@ -2,18 +2,18 @@
 pub mod utils;
 
 use bubblegum::error::BubblegumError;
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::{MasterEdition, Metadata},
     types::TokenStandard,
     MAX_NAME_LENGTH, MAX_SYMBOL_LENGTH, MAX_URI_LENGTH,
 };
-use solana_program::{account_info::AccountInfo, program_option::COption, program_pack::Pack};
-use solana_program_test::{tokio, BanksClientError};
+use trezoa_program::{account_info::AccountInfo, program_option::COption, program_pack::Pack};
+use trezoa_program_test::{tokio, BanksClientError};
 
-use anchor_lang::solana_program::instruction::InstructionError;
-use solana_sdk::{signer::Signer, transaction::TransactionError};
+use anchor_lang::trezoa_program::instruction::InstructionError;
+use trezoa_sdk::{signer::Signer, transaction::TransactionError};
 use spl_associated_token_account::get_associated_token_address;
-use spl_token::state::Mint;
+use tpl_token::state::Mint;
 use utils::context::BubblegumTestContext;
 
 use crate::utils::{puffed_out_string, tree::decompress_mint_auth_pda, Error::BanksClient};
@@ -74,13 +74,13 @@ async fn test_decompress_passes() {
 
         let token_account_key = get_associated_token_address(&leaf.owner.pubkey(), &mint_key);
         let token_account = tree.read_account(token_account_key).await.unwrap();
-        let t = spl_token::state::Account::unpack(token_account.data.as_slice()).unwrap();
+        let t = tpl_token::state::Account::unpack(token_account.data.as_slice()).unwrap();
 
-        let expected_t = spl_token::state::Account {
+        let expected_t = tpl_token::state::Account {
             mint: mint_key,
             owner: leaf.owner.pubkey(),
             amount: 1,
-            state: spl_token::state::AccountState::Initialized,
+            state: tpl_token::state::AccountState::Initialized,
             delegated_amount: 0,
             delegate: COption::None,
             is_native: COption::None,
@@ -92,8 +92,8 @@ async fn test_decompress_passes() {
         let metadata_key = Metadata::find_pda(&mint_key).0;
         let mut meta_account = tree.read_account(metadata_key).await.unwrap();
 
-        let meta: mpl_token_metadata::accounts::Metadata =
-            mpl_token_metadata::accounts::Metadata::try_from(&AccountInfo::from((
+        let meta: tpl_token_metadata::accounts::Metadata =
+            tpl_token_metadata::accounts::Metadata::try_from(&AccountInfo::from((
                 &metadata_key,
                 &mut meta_account,
             )))
@@ -103,7 +103,7 @@ async fn test_decompress_passes() {
 
         // Can't compare directly as they are different types for some reason.
         for c1 in leaf.metadata.creators.iter() {
-            expected_creators.push(mpl_token_metadata::types::Creator {
+            expected_creators.push(tpl_token_metadata::types::Creator {
                 address: c1.address,
                 verified: c1.verified,
                 share: c1.share,
@@ -112,8 +112,8 @@ async fn test_decompress_passes() {
 
         assert!(expected_creators[0].verified);
 
-        let expected_meta = mpl_token_metadata::accounts::Metadata {
-            key: mpl_token_metadata::types::Key::MetadataV1,
+        let expected_meta = tpl_token_metadata::accounts::Metadata {
+            key: tpl_token_metadata::types::Key::MetadataV1,
             update_authority: decompress_mint_auth_pda(mint_key),
             mint: mint_key,
             name: puffed_out_string(&leaf.metadata.name, MAX_NAME_LENGTH),
@@ -126,7 +126,7 @@ async fn test_decompress_passes() {
             collection: leaf.metadata.collection.as_mut().map(|c| c.adapt()),
             uses: None,
             collection_details: None,
-            // Simply copying this, since the expected value is not straightforward to predict.
+            // Sitply copying this, since the expected value is not straightforward to predict.
             edition_nonce: meta.edition_nonce,
             token_standard: Some(TokenStandard::NonFungible),
             programmable_config: None,
@@ -141,7 +141,7 @@ async fn test_decompress_passes() {
             MasterEdition::try_from(&AccountInfo::from((&me_key, &mut me_account))).unwrap();
 
         let expected_me = MasterEdition {
-            key: mpl_token_metadata::types::Key::MasterEditionV2,
+            key: tpl_token_metadata::types::Key::MasterEditionV2,
             supply: 0,
             max_supply: Some(0),
         };

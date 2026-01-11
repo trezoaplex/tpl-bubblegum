@@ -1,17 +1,17 @@
 /* eslint-disable no-bitwise */
-import { createAccount } from '@metaplex-foundation/mpl-toolbox';
+import { createAccount } from '@trezoaplex-foundation/tpl-toolbox';
 import {
   Context,
   Signer,
   TransactionBuilder,
   transactionBuilder,
   publicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   getMerkleTreeSize,
-} from '@metaplex-foundation/spl-account-compression';
-import { MPL_ACCOUNT_COMPRESSION_PROGRAM_ID } from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/spl-account-compression';
+import { TPL_ACCOUNT_COMPRESSION_PROGRAM_ID } from '@trezoaplex-foundation/tpl-account-compression';
 import { createTreeConfig, createTreeConfigV2 } from './generated';
 
 export const createTree = async (
@@ -83,8 +83,8 @@ export const createTreeV2 = async (
           lamports,
           space,
           programId: context.programs.getPublicKey(
-            'mplAccountCompression',
-            MPL_ACCOUNT_COMPRESSION_PROGRAM_ID
+            'tplAccountCompression',
+            TPL_ACCOUNT_COMPRESSION_PROGRAM_ID
           ),
         })
       )

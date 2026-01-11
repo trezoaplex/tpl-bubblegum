@@ -1,10 +1,10 @@
-import { createCollection } from '@metaplex-foundation/mpl-core';
-import { generateSigner, publicKey, some } from '@metaplex-foundation/umi';
+import { createCollection } from '@trezoaplex-foundation/tpl-core';
+import { generateSigner, publicKey, some } from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   MetadataArgsV2Args,
   hashLeafV2,
@@ -31,7 +31,7 @@ test('it can mint an NFT from a collection and then transfer it using V2 instruc
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -42,7 +42,7 @@ test('it can mint an NFT from a collection and then transfer it using V2 instruc
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],

@@ -1,14 +1,14 @@
-import { createNft } from '@metaplex-foundation/mpl-token-metadata';
+import { createNft } from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   generateSigner,
   percentAmount,
   publicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/spl-account-compression';
 import { hashLeaf, setAndVerifyCollection, unverifyCollection } from '../src';
 import { createTree, createUmi, mint } from './_setup';
 
@@ -21,7 +21,7 @@ test('it can unverify the collection of a minted compressed NFT', async (t) => {
     mint: collectionMint,
     authority: collectionAuthority,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   }).sendAndConfirm(umi);
@@ -90,7 +90,7 @@ test('it cannot unverify the collection if it is already unverified', async (t) 
     mint: collectionMint,
     authority: collectionAuthority,
     name: 'My Collection',
-    uri: 'https://example.com/my-collection.json',
+    uri: 'https://exatple.com/my-collection.json',
     sellerFeeBasisPoints: percentAmount(5.5), // 5.5%
     isCollection: true,
   }).sendAndConfirm(umi);

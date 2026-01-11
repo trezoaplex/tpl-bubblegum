@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
-use mpl_core::Collection;
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_core::Collection;
 
 use crate::{
     error::BubblegumError,
@@ -60,7 +60,7 @@ pub(crate) fn set_non_transferable_v2<'info>(
     );
 
     require!(
-        *ctx.accounts.core_collection.owner == mpl_core::ID,
+        *ctx.accounts.core_collection.owner == tpl_core::ID,
         BubblegumError::IncorrectOwner
     );
 
@@ -71,7 +71,7 @@ pub(crate) fn set_non_transferable_v2<'info>(
         .map(|account| account.key())
         .unwrap_or(ctx.accounts.payer.key());
 
-    // See if the mpl-core collection permanent freeze delegate has approved, which is the
+    // See if the tpl-core collection permanent freeze delegate has approved, which is the
     // only authority that can set the non-transferable flag.
     let core_collection_data = &ctx.accounts.core_collection.data.borrow()[..];
     let collection = Collection::from_bytes(core_collection_data)?;

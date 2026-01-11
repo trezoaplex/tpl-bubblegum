@@ -1,4 +1,4 @@
-use solana_program::pubkey::Pubkey;
+use trezoa_program::pubkey::Pubkey;
 
 /// Computes the asset id of an asset given its tree and nonce values.
 pub fn get_asset_id(tree: &Pubkey, nonce: u64) -> Pubkey {

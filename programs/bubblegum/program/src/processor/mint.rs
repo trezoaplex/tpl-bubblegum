@@ -1,20 +1,20 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
-use mpl_core::types::UpdateType;
-use solana_program::{keccak, program::invoke, system_instruction};
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_core::types::UpdateType;
+use trezoa_program::{keccak, program::invoke, system_instruction};
 use spl_account_compression::{program::SplAccountCompression, Noop as SplNoop};
 use std::collections::HashSet;
 
 use crate::{
-    asserts::{assert_metadata_is_mpl_compatible, assert_metadata_token_standard},
+    asserts::{assert_metadata_is_tpl_compatible, assert_metadata_token_standard},
     error::BubblegumError,
-    processor::process_collection_verification_mpl_core_only,
+    processor::process_collection_verification_tpl_core_only,
     state::{
         collect::MINT_V2_FEE_LAMPORTS,
         leaf_schema::{LeafSchema, Version},
         metaplex_adapter::{MetadataArgs, MetadataArgsCommon, MetadataArgsV2},
         metaplex_anchor::MplCore,
-        AssetDataSchema, TreeConfig, MPL_CORE_CPI_SIGNER_PREFIX,
+        AssetDataSchema, TreeConfig, TPL_CORE_CPI_SIGNER_PREFIX,
     },
     utils::{
         append_leaf, get_asset_id, hash_collection_option, DEFAULT_ASSET_DATA_HASH, DEFAULT_FLAGS,
@@ -122,17 +122,17 @@ pub struct MintV2<'info> {
     #[account(mut)]
     pub merkle_tree: UncheckedAccount<'info>,
     /// CHECK: This account is checked in the instruction
-    #[account(mut, owner = mpl_core_program.key())]
+    #[account(mut, owner = tpl_core_program.key())]
     pub core_collection: Option<UncheckedAccount<'info>>,
     /// CHECK: This is just used as a signing PDA.
     #[account(
-        seeds = [MPL_CORE_CPI_SIGNER_PREFIX.as_ref()],
+        seeds = [TPL_CORE_CPI_SIGNER_PREFIX.as_ref()],
         bump,
     )]
-    pub mpl_core_cpi_signer: Option<UncheckedAccount<'info>>,
+    pub tpl_core_cpi_signer: Option<UncheckedAccount<'info>>,
     pub log_wrapper: Program<'info, MplNoop>,
     pub compression_program: Program<'info, MplAccountCompression>,
-    pub mpl_core_program: Program<'info, MplCore>,
+    pub tpl_core_program: Program<'info, MplCore>,
     pub system_program: Program<'info, System>,
 }
 
@@ -198,19 +198,19 @@ pub(crate) fn mint_v2(
 
             metadata_auth.insert(collection_authority);
 
-            let mpl_core_cpi_signer = &ctx
+            let tpl_core_cpi_signer = &ctx
                 .accounts
-                .mpl_core_cpi_signer
+                .tpl_core_cpi_signer
                 .as_ref()
                 .ok_or(BubblegumError::MissingMplCoreCpiSignerAccount)?;
 
-            process_collection_verification_mpl_core_only(
+            process_collection_verification_tpl_core_only(
                 UpdateType::Mint,
                 core_collection_account,
                 &collection_authority,
-                mpl_core_cpi_signer,
-                ctx.bumps.mpl_core_cpi_signer,
-                &ctx.accounts.mpl_core_program,
+                tpl_core_cpi_signer,
+                ctx.bumps.tpl_core_cpi_signer,
+                &ctx.accounts.tpl_core_program,
                 &metadata_args,
             )?;
         }
@@ -263,7 +263,7 @@ pub(crate) fn process_mint<'info, T: MetadataArgsCommon>(
     compression_program: &AccountInfo<'info>,
     allow_verified_collection: bool,
 ) -> Result<LeafSchema> {
-    assert_metadata_is_mpl_compatible(&message)?;
+    assert_metadata_is_tpl_compatible(&message)?;
 
     if !allow_verified_collection && message.collection_verified() {
         return Err(BubblegumError::CollectionCannotBeVerifiedInThisInstruction.into());
@@ -303,7 +303,7 @@ pub(crate) fn process_mint<'info, T: MetadataArgsCommon>(
     );
 
     let asset_id = get_asset_id(&merkle_tree.key(), tree_authority.num_minted);
-    solana_program::msg!("Leaf asset ID: {}", asset_id);
+    trezoa_program::msg!("Leaf asset ID: {}", asset_id);
 
     let leaf_delegate = leaf_delegate.unwrap_or(leaf_owner);
     let version = message.version();

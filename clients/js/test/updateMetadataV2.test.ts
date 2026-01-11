@@ -1,4 +1,4 @@
-import { createCollection } from '@metaplex-foundation/mpl-core';
+import { createCollection } from '@trezoaplex-foundation/tpl-core';
 import {
   defaultPublicKey,
   generateSigner,
@@ -6,17 +6,17 @@ import {
   some,
   publicKey,
   PublicKey,
-} from '@metaplex-foundation/umi';
-import { generateSignerWithSol } from '@metaplex-foundation/umi-bundle-tests';
+} from '@trezoaplex-foundation/umi';
+import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
 import test from 'ava';
 import {
   DasApiAsset,
   GetAssetProofRpcResponse,
-} from '@metaplex-foundation/digital-asset-standard-api';
+} from '@trezoaplex-foundation/digital-asset-standard-api';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   UpdateArgsArgs,
   findLeafAssetIdPda,
@@ -50,7 +50,7 @@ test('tree owner can update the metadata of a minted compressed NFT using V2 ins
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -78,7 +78,7 @@ test('tree owner can update the metadata of a minted compressed NFT using V2 ins
   // And when metadata is updated.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
   await updateMetadataV2(umi, {
     leafOwner,
@@ -99,7 +99,7 @@ test('tree owner can update the metadata of a minted compressed NFT using V2 ins
     metadata: {
       ...metadata,
       name: 'New name',
-      uri: 'https://updated-example.com/my-nft.json',
+      uri: 'https://updated-exatple.com/my-nft.json',
     },
   });
   merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
@@ -115,7 +115,7 @@ test('asset owner cannot update the metadata of a minted compressed NFT using V2
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -139,7 +139,7 @@ test('asset owner cannot update the metadata of a minted compressed NFT using V2
   // And when metadata is updated.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
   const promise = updateMetadataV2(umi, {
     authority: leafOwner,
@@ -231,7 +231,7 @@ test('it can update metadata using the getAssetWithProof helper using V2 instruc
   // Then we can use it to update metadata for the NFT.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
   await updateMetadataV2(umi, {
     // Pass parameters from the asset with proof.
@@ -259,7 +259,7 @@ test('it can update metadata using collection update authority if NFT is in a co
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -270,7 +270,7 @@ test('it can update metadata using collection update authority if NFT is in a co
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -286,7 +286,7 @@ test('it can update metadata using collection update authority if NFT is in a co
   // And when metadata is updated.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
 
   let merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
@@ -311,7 +311,7 @@ test('it can update metadata using collection update authority if NFT is in a co
     metadata: {
       ...metadata,
       name: 'New name',
-      uri: 'https://updated-example.com/my-nft.json',
+      uri: 'https://updated-exatple.com/my-nft.json',
     },
   });
   merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
@@ -332,7 +332,7 @@ test('it can update metadata using collection update delegate when NFT is in a c
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -351,7 +351,7 @@ test('it can update metadata using collection update delegate when NFT is in a c
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -367,7 +367,7 @@ test('it can update metadata using collection update delegate when NFT is in a c
   // And when metadata is updated by the collection's update delegate.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
 
   let merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
@@ -392,7 +392,7 @@ test('it can update metadata using collection update delegate when NFT is in a c
     metadata: {
       ...metadata,
       name: 'New name',
-      uri: 'https://updated-example.com/my-nft.json',
+      uri: 'https://updated-exatple.com/my-nft.json',
     },
   });
   merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
@@ -413,7 +413,7 @@ test('it can update metadata using collection update delegate additional delegat
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -431,7 +431,7 @@ test('it can update metadata using collection update delegate additional delegat
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -447,7 +447,7 @@ test('it can update metadata using collection update delegate additional delegat
   // And when metadata is updated by the collection's update delegate.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
 
   let merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
@@ -472,7 +472,7 @@ test('it can update metadata using collection update delegate additional delegat
     metadata: {
       ...metadata,
       name: 'New name',
-      uri: 'https://updated-example.com/my-nft.json',
+      uri: 'https://updated-exatple.com/my-nft.json',
     },
   });
   merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
@@ -504,7 +504,7 @@ test('it can update metadata using the getAssetWithProof helper with collection'
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -515,7 +515,7 @@ test('it can update metadata using the getAssetWithProof helper with collection'
   // And a 9th minted NFT owned by leafOwner
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -582,7 +582,7 @@ test('it can update metadata using the getAssetWithProof helper with collection'
   // Then we can use it to update metadata for the NFT using collection authority.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
 
   await updateMetadataV2(umi, {
@@ -615,7 +615,7 @@ test('it cannot update metadata using tree owner when NFT is in collection', asy
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -626,7 +626,7 @@ test('it cannot update metadata using tree owner when NFT is in collection', asy
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -643,7 +643,7 @@ test('it cannot update metadata using tree owner when NFT is in collection', asy
   // Then we attempt to update metadata using the tree owner.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
 
   let merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
@@ -717,7 +717,7 @@ test('it cannot update immutable metadata using V2 instructions', async (t) => {
   // Then we attempt to update metadata.
   const updateArgs: UpdateArgsArgs = {
     name: some('New name'),
-    uri: some('https://updated-example.com/my-nft.json'),
+    uri: some('https://updated-exatple.com/my-nft.json'),
   };
   const promise = updateMetadataV2(umi, {
     leafOwner,

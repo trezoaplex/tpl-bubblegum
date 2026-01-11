@@ -11,7 +11,7 @@ import {
   OptionOrNullable,
   PublicKey,
   some,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
@@ -22,7 +22,7 @@ import {
   string,
   struct,
   u16,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import {
   Creator,
   CreatorArgs,

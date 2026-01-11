@@ -10,91 +10,91 @@ use borsh::BorshSerialize;
 
 /// Accounts.
 pub struct ThawV2 {
-    pub tree_config: solana_program::pubkey::Pubkey,
+    pub tree_config: trezoa_program::pubkey::Pubkey,
 
-    pub payer: solana_program::pubkey::Pubkey,
+    pub payer: trezoa_program::pubkey::Pubkey,
     /// Optional authority, defaults to `payer`.  Must be either
     /// the leaf delegate or collection permanent freeze delegate.
-    pub authority: Option<solana_program::pubkey::Pubkey>,
+    pub authority: Option<trezoa_program::pubkey::Pubkey>,
 
-    pub leaf_owner: solana_program::pubkey::Pubkey,
+    pub leaf_owner: trezoa_program::pubkey::Pubkey,
 
-    pub leaf_delegate: solana_program::pubkey::Pubkey,
+    pub leaf_delegate: trezoa_program::pubkey::Pubkey,
 
-    pub merkle_tree: solana_program::pubkey::Pubkey,
+    pub merkle_tree: trezoa_program::pubkey::Pubkey,
 
-    pub core_collection: Option<solana_program::pubkey::Pubkey>,
+    pub core_collection: Option<trezoa_program::pubkey::Pubkey>,
 
-    pub log_wrapper: solana_program::pubkey::Pubkey,
+    pub log_wrapper: trezoa_program::pubkey::Pubkey,
 
-    pub compression_program: solana_program::pubkey::Pubkey,
+    pub compression_program: trezoa_program::pubkey::Pubkey,
 
-    pub system_program: solana_program::pubkey::Pubkey,
+    pub system_program: trezoa_program::pubkey::Pubkey,
 }
 
-impl ThawV2 {
+itpl ThawV2 {
     pub fn instruction(
         &self,
         args: ThawV2InstructionArgs,
-    ) -> solana_program::instruction::Instruction {
+    ) -> trezoa_program::instruction::Instruction {
         self.instruction_with_remaining_accounts(args, &[])
     }
     #[allow(clippy::vec_init_then_push)]
     pub fn instruction_with_remaining_accounts(
         &self,
         args: ThawV2InstructionArgs,
-        remaining_accounts: &[solana_program::instruction::AccountMeta],
-    ) -> solana_program::instruction::Instruction {
+        remaining_accounts: &[trezoa_program::instruction::AccountMeta],
+    ) -> trezoa_program::instruction::Instruction {
         let mut accounts = Vec::with_capacity(10 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.tree_config,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.payer, true,
         ));
         if let Some(authority) = self.authority {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
                 authority, true,
             ));
         } else {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
-                crate::MPL_BUBBLEGUM_ID,
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
+                crate::TPL_BUBBLEGUM_ID,
                 false,
             ));
         }
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.leaf_owner,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.leaf_delegate,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.merkle_tree,
             false,
         ));
         if let Some(core_collection) = self.core_collection {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
                 core_collection,
                 false,
             ));
         } else {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
-                crate::MPL_BUBBLEGUM_ID,
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
+                crate::TPL_BUBBLEGUM_ID,
                 false,
             ));
         }
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.log_wrapper,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.compression_program,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.system_program,
             false,
         ));
@@ -103,8 +103,8 @@ impl ThawV2 {
         let mut args = args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        solana_program::instruction::Instruction {
-            program_id: crate::MPL_BUBBLEGUM_ID,
+        trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_BUBBLEGUM_ID,
             accounts,
             data,
         }
@@ -116,7 +116,7 @@ struct ThawV2InstructionData {
     discriminator: [u8; 8],
 }
 
-impl ThawV2InstructionData {
+itpl ThawV2InstructionData {
     fn new() -> Self {
         Self {
             discriminator: [96, 133, 101, 93, 82, 220, 146, 191],
@@ -139,16 +139,16 @@ pub struct ThawV2InstructionArgs {
 /// Instruction builder.
 #[derive(Default)]
 pub struct ThawV2Builder {
-    tree_config: Option<solana_program::pubkey::Pubkey>,
-    payer: Option<solana_program::pubkey::Pubkey>,
-    authority: Option<solana_program::pubkey::Pubkey>,
-    leaf_owner: Option<solana_program::pubkey::Pubkey>,
-    leaf_delegate: Option<solana_program::pubkey::Pubkey>,
-    merkle_tree: Option<solana_program::pubkey::Pubkey>,
-    core_collection: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
-    compression_program: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
+    tree_config: Option<trezoa_program::pubkey::Pubkey>,
+    payer: Option<trezoa_program::pubkey::Pubkey>,
+    authority: Option<trezoa_program::pubkey::Pubkey>,
+    leaf_owner: Option<trezoa_program::pubkey::Pubkey>,
+    leaf_delegate: Option<trezoa_program::pubkey::Pubkey>,
+    merkle_tree: Option<trezoa_program::pubkey::Pubkey>,
+    core_collection: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
+    compression_program: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
     root: Option<[u8; 32]>,
     data_hash: Option<[u8; 32]>,
     creator_hash: Option<[u8; 32]>,
@@ -156,20 +156,20 @@ pub struct ThawV2Builder {
     flags: Option<u8>,
     nonce: Option<u64>,
     index: Option<u32>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
-impl ThawV2Builder {
+itpl ThawV2Builder {
     pub fn new() -> Self {
         Self::default()
     }
     #[inline(always)]
-    pub fn tree_config(&mut self, tree_config: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn tree_config(&mut self, tree_config: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.tree_config = Some(tree_config);
         self
     }
     #[inline(always)]
-    pub fn payer(&mut self, payer: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn payer(&mut self, payer: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.payer = Some(payer);
         self
     }
@@ -177,22 +177,22 @@ impl ThawV2Builder {
     /// Optional authority, defaults to `payer`.  Must be either
     /// the leaf delegate or collection permanent freeze delegate.
     #[inline(always)]
-    pub fn authority(&mut self, authority: Option<solana_program::pubkey::Pubkey>) -> &mut Self {
+    pub fn authority(&mut self, authority: Option<trezoa_program::pubkey::Pubkey>) -> &mut Self {
         self.authority = authority;
         self
     }
     #[inline(always)]
-    pub fn leaf_owner(&mut self, leaf_owner: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn leaf_owner(&mut self, leaf_owner: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.leaf_owner = Some(leaf_owner);
         self
     }
     #[inline(always)]
-    pub fn leaf_delegate(&mut self, leaf_delegate: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn leaf_delegate(&mut self, leaf_delegate: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.leaf_delegate = Some(leaf_delegate);
         self
     }
     #[inline(always)]
-    pub fn merkle_tree(&mut self, merkle_tree: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn merkle_tree(&mut self, merkle_tree: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.merkle_tree = Some(merkle_tree);
         self
     }
@@ -200,14 +200,14 @@ impl ThawV2Builder {
     #[inline(always)]
     pub fn core_collection(
         &mut self,
-        core_collection: Option<solana_program::pubkey::Pubkey>,
+        core_collection: Option<trezoa_program::pubkey::Pubkey>,
     ) -> &mut Self {
         self.core_collection = core_collection;
         self
     }
     /// `[optional account, default to 'mnoopTCrg4p8ry25e4bcWA9XZjbNjMTfgYVGGEdRsf3']`
     #[inline(always)]
-    pub fn log_wrapper(&mut self, log_wrapper: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn log_wrapper(&mut self, log_wrapper: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.log_wrapper = Some(log_wrapper);
         self
     }
@@ -215,14 +215,14 @@ impl ThawV2Builder {
     #[inline(always)]
     pub fn compression_program(
         &mut self,
-        compression_program: solana_program::pubkey::Pubkey,
+        compression_program: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.compression_program = Some(compression_program);
         self
     }
     /// `[optional account, default to '11111111111111111111111111111111']`
     #[inline(always)]
-    pub fn system_program(&mut self, system_program: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn system_program(&mut self, system_program: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.system_program = Some(system_program);
         self
     }
@@ -267,7 +267,7 @@ impl ThawV2Builder {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: solana_program::instruction::AccountMeta,
+        account: trezoa_program::instruction::AccountMeta,
     ) -> &mut Self {
         self.__remaining_accounts.push(account);
         self
@@ -276,13 +276,13 @@ impl ThawV2Builder {
     #[inline(always)]
     pub fn add_remaining_accounts(
         &mut self,
-        accounts: &[solana_program::instruction::AccountMeta],
+        accounts: &[trezoa_program::instruction::AccountMeta],
     ) -> &mut Self {
         self.__remaining_accounts.extend_from_slice(accounts);
         self
     }
     #[allow(clippy::clone_on_copy)]
-    pub fn instruction(&self) -> solana_program::instruction::Instruction {
+    pub fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts = ThawV2 {
             tree_config: self.tree_config.expect("tree_config is not set"),
             payer: self.payer.expect("payer is not set"),
@@ -291,15 +291,15 @@ impl ThawV2Builder {
             leaf_delegate: self.leaf_delegate.expect("leaf_delegate is not set"),
             merkle_tree: self.merkle_tree.expect("merkle_tree is not set"),
             core_collection: self.core_collection,
-            log_wrapper: self.log_wrapper.unwrap_or(solana_program::pubkey!(
+            log_wrapper: self.log_wrapper.unwrap_or(trezoa_program::pubkey!(
                 "mnoopTCrg4p8ry25e4bcWA9XZjbNjMTfgYVGGEdRsf3"
             )),
-            compression_program: self.compression_program.unwrap_or(solana_program::pubkey!(
+            compression_program: self.compression_program.unwrap_or(trezoa_program::pubkey!(
                 "mcmt6YrQEMKw8Mw43FmpRLmf7BqRnFMKmAcbxE3xkAW"
             )),
             system_program: self
                 .system_program
-                .unwrap_or(solana_program::pubkey!("11111111111111111111111111111111")),
+                .unwrap_or(trezoa_program::pubkey!("11111111111111111111111111111111")),
         };
         let args = ThawV2InstructionArgs {
             root: self.root.clone().expect("root is not set"),
@@ -317,60 +317,60 @@ impl ThawV2Builder {
 
 /// `thaw_v2` CPI accounts.
 pub struct ThawV2CpiAccounts<'a, 'b> {
-    pub tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub payer: &'b solana_program::account_info::AccountInfo<'a>,
+    pub payer: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// Optional authority, defaults to `payer`.  Must be either
     /// the leaf delegate or collection permanent freeze delegate.
-    pub authority: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    pub authority: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+    pub merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub core_collection: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    pub core_collection: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 }
 
 /// `thaw_v2` CPI instruction.
 pub struct ThawV2Cpi<'a, 'b> {
     /// The program to invoke.
-    pub __program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub __program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub payer: &'b solana_program::account_info::AccountInfo<'a>,
+    pub payer: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// Optional authority, defaults to `payer`.  Must be either
     /// the leaf delegate or collection permanent freeze delegate.
-    pub authority: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    pub authority: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+    pub merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub core_collection: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    pub core_collection: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The arguments for the instruction.
     pub __args: ThawV2InstructionArgs,
 }
 
-impl<'a, 'b> ThawV2Cpi<'a, 'b> {
+itpl<'a, 'b> ThawV2Cpi<'a, 'b> {
     pub fn new(
-        program: &'b solana_program::account_info::AccountInfo<'a>,
+        program: &'b trezoa_program::account_info::AccountInfo<'a>,
         accounts: ThawV2CpiAccounts<'a, 'b>,
         args: ThawV2InstructionArgs,
     ) -> Self {
@@ -390,25 +390,25 @@ impl<'a, 'b> ThawV2Cpi<'a, 'b> {
         }
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], &[])
     }
     #[inline(always)]
     pub fn invoke_with_remaining_accounts(
         &self,
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], remaining_accounts)
     }
     #[inline(always)]
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(signers_seeds, &[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -417,68 +417,68 @@ impl<'a, 'b> ThawV2Cpi<'a, 'b> {
         &self,
         signers_seeds: &[&[&[u8]]],
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let mut accounts = Vec::with_capacity(10 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.tree_config.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.payer.key,
             true,
         ));
         if let Some(authority) = self.authority {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
                 *authority.key,
                 true,
             ));
         } else {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
-                crate::MPL_BUBBLEGUM_ID,
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
+                crate::TPL_BUBBLEGUM_ID,
                 false,
             ));
         }
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.leaf_owner.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.leaf_delegate.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.merkle_tree.key,
             false,
         ));
         if let Some(core_collection) = self.core_collection {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
                 *core_collection.key,
                 false,
             ));
         } else {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
-                crate::MPL_BUBBLEGUM_ID,
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
+                crate::TPL_BUBBLEGUM_ID,
                 false,
             ));
         }
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.log_wrapper.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.compression_program.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.system_program.key,
             false,
         ));
         remaining_accounts.iter().for_each(|remaining_account| {
-            accounts.push(solana_program::instruction::AccountMeta {
+            accounts.push(trezoa_program::instruction::AccountMeta {
                 pubkey: *remaining_account.0.key,
                 is_signer: remaining_account.1,
                 is_writable: remaining_account.2,
@@ -488,8 +488,8 @@ impl<'a, 'b> ThawV2Cpi<'a, 'b> {
         let mut args = self.__args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        let instruction = solana_program::instruction::Instruction {
-            program_id: crate::MPL_BUBBLEGUM_ID,
+        let instruction = trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_BUBBLEGUM_ID,
             accounts,
             data,
         };
@@ -514,9 +514,9 @@ impl<'a, 'b> ThawV2Cpi<'a, 'b> {
             .for_each(|remaining_account| account_infos.push(remaining_account.0.clone()));
 
         if signers_seeds.is_empty() {
-            solana_program::program::invoke(&instruction, &account_infos)
+            trezoa_program::program::invoke(&instruction, &account_infos)
         } else {
-            solana_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
+            trezoa_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
         }
     }
 }
@@ -526,8 +526,8 @@ pub struct ThawV2CpiBuilder<'a, 'b> {
     instruction: Box<ThawV2CpiBuilderInstruction<'a, 'b>>,
 }
 
-impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
-    pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+itpl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
+    pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(ThawV2CpiBuilderInstruction {
             __program: program,
             tree_config: None,
@@ -554,13 +554,13 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn tree_config(
         &mut self,
-        tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+        tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.tree_config = Some(tree_config);
         self
     }
     #[inline(always)]
-    pub fn payer(&mut self, payer: &'b solana_program::account_info::AccountInfo<'a>) -> &mut Self {
+    pub fn payer(&mut self, payer: &'b trezoa_program::account_info::AccountInfo<'a>) -> &mut Self {
         self.instruction.payer = Some(payer);
         self
     }
@@ -570,7 +570,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn authority(
         &mut self,
-        authority: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+        authority: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     ) -> &mut Self {
         self.instruction.authority = authority;
         self
@@ -578,7 +578,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn leaf_owner(
         &mut self,
-        leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+        leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.leaf_owner = Some(leaf_owner);
         self
@@ -586,7 +586,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn leaf_delegate(
         &mut self,
-        leaf_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+        leaf_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.leaf_delegate = Some(leaf_delegate);
         self
@@ -594,7 +594,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn merkle_tree(
         &mut self,
-        merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+        merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.merkle_tree = Some(merkle_tree);
         self
@@ -603,7 +603,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn core_collection(
         &mut self,
-        core_collection: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+        core_collection: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     ) -> &mut Self {
         self.instruction.core_collection = core_collection;
         self
@@ -611,7 +611,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn log_wrapper(
         &mut self,
-        log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+        log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.log_wrapper = Some(log_wrapper);
         self
@@ -619,7 +619,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn compression_program(
         &mut self,
-        compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+        compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.compression_program = Some(compression_program);
         self
@@ -627,7 +627,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn system_program(
         &mut self,
-        system_program: &'b solana_program::account_info::AccountInfo<'a>,
+        system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.system_program = Some(system_program);
         self
@@ -673,7 +673,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: &'b solana_program::account_info::AccountInfo<'a>,
+        account: &'b trezoa_program::account_info::AccountInfo<'a>,
         is_writable: bool,
         is_signer: bool,
     ) -> &mut Self {
@@ -690,7 +690,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     pub fn add_remaining_accounts(
         &mut self,
         accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
@@ -701,7 +701,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
         self
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed(&[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -709,7 +709,7 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let args = ThawV2InstructionArgs {
             root: self.instruction.root.clone().expect("root is not set"),
             data_hash: self
@@ -777,17 +777,17 @@ impl<'a, 'b> ThawV2CpiBuilder<'a, 'b> {
 }
 
 struct ThawV2CpiBuilderInstruction<'a, 'b> {
-    __program: &'b solana_program::account_info::AccountInfo<'a>,
-    tree_config: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    payer: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    authority: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    leaf_owner: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    leaf_delegate: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    merkle_tree: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    core_collection: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    log_wrapper: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    compression_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    system_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    __program: &'b trezoa_program::account_info::AccountInfo<'a>,
+    tree_config: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    payer: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    authority: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    leaf_owner: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    leaf_delegate: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    merkle_tree: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    core_collection: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    log_wrapper: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    compression_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    system_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     root: Option<[u8; 32]>,
     data_hash: Option<[u8; 32]>,
     creator_hash: Option<[u8; 32]>,
@@ -797,7 +797,7 @@ struct ThawV2CpiBuilderInstruction<'a, 'b> {
     index: Option<u32>,
     /// Additional instruction accounts `(AccountInfo, is_writable, is_signer)`.
     __remaining_accounts: Vec<(
-        &'b solana_program::account_info::AccountInfo<'a>,
+        &'b trezoa_program::account_info::AccountInfo<'a>,
         bool,
         bool,
     )>,

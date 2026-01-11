@@ -1,19 +1,19 @@
 mod tree_manager;
 pub use tree_manager::*;
 
-use solana_program::pubkey::Pubkey;
-use solana_program_test::{ProgramTest, ProgramTestContext};
-use solana_sdk::account::Account;
+use trezoa_program::pubkey::Pubkey;
+use trezoa_program_test::{ProgramTest, ProgramTestContext};
+use trezoa_sdk::account::Account;
 
 /// Asserts that a given error is a custom instruction error.
 #[macro_export]
 macro_rules! assert_custom_instruction_error {
     ($ix:expr, $error:expr, $matcher:pat) => {
         match $error {
-            solana_program_test::BanksClientError::TransactionError(
-                solana_sdk::transaction::TransactionError::InstructionError(
+            trezoa_program_test::BanksClientError::TransactionError(
+                trezoa_sdk::transaction::TransactionError::InstructionError(
                     $ix,
-                    solana_sdk::instruction::InstructionError::Custom(x),
+                    trezoa_sdk::instruction::InstructionError::Custom(x),
                 ),
             ) => match num_traits::FromPrimitive::from_i32(x as i32) {
                 Some($matcher) => assert!(true),
@@ -37,15 +37,15 @@ macro_rules! assert_custom_instruction_error {
 
 /// Setup a program test with the required programs.
 pub fn create_program_test() -> ProgramTest {
-    let mut program_test = ProgramTest::new("bubblegum", mpl_bubblegum::ID, None);
-    // V1: SPL-based programs
+    let mut program_test = ProgramTest::new("bubblegum", tpl_bubblegum::ID, None);
+    // V1: TPL-based programs
     program_test.add_program("spl_account_compression", spl_account_compression::ID, None);
     program_test.add_program("spl_noop", spl_noop::ID, None);
 
-    // V2: MPL-based programs
-    program_test.add_program("mpl_account_compression", mpl_account_compression::ID, None);
-    program_test.add_program("mpl_noop", mpl_noop::ID, None);
-    program_test.add_program("mpl_core_program", mpl_core::ID, None);
+    // V2: TPL-based programs
+    program_test.add_program("tpl_account_compression", tpl_account_compression::ID, None);
+    program_test.add_program("tpl_noop", tpl_noop::ID, None);
+    program_test.add_program("tpl_core_program", tpl_core::ID, None);
     program_test
 }
 

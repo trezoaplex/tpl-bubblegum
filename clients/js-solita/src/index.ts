@@ -1,3 +1,3 @@
 export * from './generated';
 export * from './errors';
-export * from './mpl-bubblegum';
+export * from './tpl-bubblegum';

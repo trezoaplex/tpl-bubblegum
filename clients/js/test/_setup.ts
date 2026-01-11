@@ -1,6 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import { fetchMerkleTree as fetchMerkleTreeV2 } from '@metaplex-foundation/mpl-account-compression';
-import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata';
+import { fetchMerkleTree as fetchMerkleTreeV2 } from '@trezoaplex-foundation/tpl-account-compression';
+import { tplTokenMetadata } from '@trezoaplex-foundation/tpl-token-metadata';
 import {
   Context,
   Pda,
@@ -10,9 +10,9 @@ import {
   generateSigner,
   none,
   publicKey,
-} from '@metaplex-foundation/umi';
-import { createUmi as baseCreateUmi } from '@metaplex-foundation/umi-bundle-tests';
-import { fetchMerkleTree as fetchMerkleTreeV1 } from '@metaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/umi';
+import { createUmi as baseCreateUmi } from '@trezoaplex-foundation/umi-bundle-tests';
+import { fetchMerkleTree as fetchMerkleTreeV1 } from '@trezoaplex-foundation/spl-account-compression';
 import {
   DecompressibleState,
   MetadataArgsArgs,
@@ -25,14 +25,14 @@ import {
   findTreeConfigPda,
   hashLeaf,
   hashLeafV2,
-  mplBubblegum,
+  tplBubblegum,
   setDecompressibleState,
 } from '../src';
 
 export const createUmi = async (endpoint?: string, airdropAmount?: SolAmount) =>
   (await baseCreateUmi(endpoint, undefined, airdropAmount))
-    .use(mplTokenMetadata())
-    .use(mplBubblegum());
+    .use(tplTokenMetadata())
+    .use(tplBubblegum());
 
 export const createTree = async (
   context: Context,
@@ -95,7 +95,7 @@ export const mint = async (
   );
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -149,7 +149,7 @@ export const mintV2 = async (
   );
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -179,7 +179,7 @@ export const mintV2 = async (
 };
 
 // TransactionWithMeta doesn't have ReturnData field that is described in
-// https://solana.com/docs/rpc/http/gettransaction#result
+// https://trezoa.com/docs/rpc/http/gettransaction#result
 // so ugly log parsing is provided
 export function getReturnLog(
   transaction: TransactionWithMeta | null

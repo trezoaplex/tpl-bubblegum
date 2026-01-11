@@ -6,13 +6,13 @@ import {
   publicKeyBytes,
   some,
   wrapNullable,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   DasApiAsset,
   DasApiInterface,
   GetAssetProofRpcResponse,
-} from '@metaplex-foundation/digital-asset-standard-api';
-import { fetchMerkleTree } from '@metaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/digital-asset-standard-api';
+import { fetchMerkleTree } from '@trezoaplex-foundation/spl-account-compression';
 import { LeafSchemaV2Flags, isValidLeafSchemaV2Flags } from './flags';
 import { MetadataArgs, TokenProgramVersion, TokenStandard } from './generated';
 

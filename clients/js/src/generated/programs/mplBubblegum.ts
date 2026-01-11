@@ -11,19 +11,19 @@ import {
   Context,
   Program,
   PublicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   getMplBubblegumErrorFromCode,
   getMplBubblegumErrorFromName,
 } from '../errors';
 
-export const MPL_BUBBLEGUM_PROGRAM_ID =
+export const TPL_BUBBLEGUM_PROGRAM_ID =
   'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY' as PublicKey<'BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY'>;
 
 export function createMplBubblegumProgram(): Program {
   return {
-    name: 'mplBubblegum',
-    publicKey: MPL_BUBBLEGUM_PROGRAM_ID,
+    name: 'tplBubblegum',
+    publicKey: TPL_BUBBLEGUM_PROGRAM_ID,
     getErrorFromCode(code: number, cause?: Error) {
       return getMplBubblegumErrorFromCode(code, this, cause);
     },
@@ -40,7 +40,7 @@ export function getMplBubblegumProgram<T extends Program = Program>(
   context: Pick<Context, 'programs'>,
   clusterFilter?: ClusterFilter
 ): T {
-  return context.programs.get<T>('mplBubblegum', clusterFilter);
+  return context.programs.get<T>('tplBubblegum', clusterFilter);
 }
 
 export function getMplBubblegumProgramId(
@@ -48,8 +48,8 @@ export function getMplBubblegumProgramId(
   clusterFilter?: ClusterFilter
 ): PublicKey {
   return context.programs.getPublicKey(
-    'mplBubblegum',
-    MPL_BUBBLEGUM_PROGRAM_ID,
+    'tplBubblegum',
+    TPL_BUBBLEGUM_PROGRAM_ID,
     clusterFilter
   );
 }

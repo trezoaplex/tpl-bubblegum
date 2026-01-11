@@ -1,22 +1,22 @@
 use anchor_lang::prelude::*;
 use anchor_spl::{associated_token::AssociatedToken, token::Token};
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     instructions::{CreateMasterEditionV3CpiBuilder, CreateMetadataAccountV3CpiBuilder},
     types::DataV2,
 };
-use solana_program::{
+use trezoa_program::{
     program::{invoke, invoke_signed},
     program_pack::Pack,
     system_instruction,
 };
 use spl_account_compression::Noop as SplNoop;
-use spl_token::state::Mint;
+use tpl_token::state::Mint;
 
 use crate::{
     error::BubblegumError,
     state::{
-        metaplex_adapter::{MetadataArgs, TokenProgramVersion},
-        metaplex_anchor::MplTokenMetadata,
+        trezoaplex_adapter::{MetadataArgs, TokenProgramVersion},
+        trezoaplex_anchor::MplTokenMetadata,
         Voucher, ASSET_PREFIX, VOUCHER_PREFIX,
     },
     utils::{cmp_bytes, cmp_pubkeys, hash_metadata},
@@ -100,7 +100,7 @@ pub(crate) fn decompress_v1(ctx: Context<DecompressV1>, metadata: MetadataArgs) 
                         &ctx.accounts.mint.key(),
                         Rent::get()?.minimum_balance(Mint::LEN),
                         Mint::LEN as u64,
-                        &spl_token::id(),
+                        &tpl_token::id(),
                     ),
                     &[
                         ctx.accounts.leaf_owner.to_account_info(),
@@ -115,8 +115,8 @@ pub(crate) fn decompress_v1(ctx: Context<DecompressV1>, metadata: MetadataArgs) 
                     ]],
                 )?;
                 invoke(
-                    &spl_token::instruction::initialize_mint2(
-                        &spl_token::id(),
+                    &tpl_token::instruction::initialize_mint2(
+                        &tpl_token::id(),
                         &ctx.accounts.mint.key(),
                         &ctx.accounts.mint_authority.key(),
                         Some(&ctx.accounts.mint_authority.key()),
@@ -134,7 +134,7 @@ pub(crate) fn decompress_v1(ctx: Context<DecompressV1>, metadata: MetadataArgs) 
                         &ctx.accounts.leaf_owner.key(),
                         &ctx.accounts.leaf_owner.key(),
                         &ctx.accounts.mint.key(),
-                        &spl_token::ID,
+                        &tpl_token::ID,
                     ),
                     &[
                         ctx.accounts.leaf_owner.to_account_info(),
@@ -147,13 +147,13 @@ pub(crate) fn decompress_v1(ctx: Context<DecompressV1>, metadata: MetadataArgs) 
                     ],
                 )?;
             }
-            // SPL token will check that the associated token account is initialized, that it
+            // TPL token will check that the associated token account is initialized, that it
             // has the correct owner, and that the mint (which is a PDA of this program)
             // matches.
 
             invoke_signed(
-                &spl_token::instruction::mint_to(
-                    &spl_token::id(),
+                &tpl_token::instruction::mint_to(
+                    &tpl_token::id(),
                     &ctx.accounts.mint.key(),
                     &ctx.accounts.token_account.key(),
                     &ctx.accounts.mint_authority.key(),

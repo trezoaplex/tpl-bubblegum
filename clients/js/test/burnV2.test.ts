@@ -1,17 +1,17 @@
-import { createCollection } from '@metaplex-foundation/mpl-core';
+import { createCollection } from '@trezoaplex-foundation/tpl-core';
 import {
   defaultPublicKey,
   generateSigner,
   publicKey,
   some,
   publicKeyBytes,
-} from '@metaplex-foundation/umi';
-import { generateSignerWithSol } from '@metaplex-foundation/umi-bundle-tests';
+} from '@trezoaplex-foundation/umi';
+import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   burnV2,
   delegateV2,
@@ -197,7 +197,7 @@ test('item set to non-transferrable can be burnt by owner', async (t) => {
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -216,7 +216,7 @@ test('item set to non-transferrable can be burnt by owner', async (t) => {
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],

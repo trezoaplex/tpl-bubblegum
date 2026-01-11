@@ -9,16 +9,16 @@
     "clients:js:test": "./configs/scripts/client/test-js.sh",
     "generate": "pnpm generate:idls && pnpm generate:clients",
     "generate:idls": "node ./configs/shank.cjs",
-    "generate:clients": "node ./configs/kinobi.cjs && node ./configs/spl-ac-kinobi.cjs && node ./configs/mpl-ac-kinobi.cjs",
+    "generate:clients": "node ./configs/kinobi.cjs && node ./configs/spl-ac-kinobi.cjs && node ./configs/tpl-ac-kinobi.cjs",
     "validator": "CI=1 amman start --config ./configs/validator.cjs",
     "validator:debug": "amman start --config ./configs/validator.cjs",
     "validator:logs": "CI=1 amman logs",
     "validator:stop": "amman stop"
   },
   "devDependencies": {
-    "@metaplex-foundation/amman": "^0.12.1",
-    "@metaplex-foundation/kinobi": "^0.16.0",
-    "@metaplex-foundation/shank-js": "^0.1.5",
+    "@trezoaplex-foundation/amman": "^0.12.1",
+    "@trezoaplex-foundation/kinobi": "^0.16.0",
+    "@trezoaplex-foundation/shank-js": "^0.1.5",
     "typescript": "^4.9.4"
   },
   "packageManager": "pnpm@8.15.9"

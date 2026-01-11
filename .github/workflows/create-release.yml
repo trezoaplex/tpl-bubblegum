@@ -11,7 +11,7 @@ on:
       type:
         description: Type of release
         required: true
-        default: solana
+        default: trezoa
         type: string
       bump:
         description: Version bump (patch, minor, major)
@@ -73,7 +73,7 @@ jobs:
       run: |
         git fetch --tags --all
         
-        if [ "${{ inputs.type }}" == "solana" ]; then
+        if [ "${{ inputs.type }}" == "trezoa" ]; then
           TAG_NAME="release/${{ inputs.program }}"
         elif [ "${{ inputs.type }}" == "svm" ]; then  
           TAG_NAME="release/${{ inputs.program }}-svm"

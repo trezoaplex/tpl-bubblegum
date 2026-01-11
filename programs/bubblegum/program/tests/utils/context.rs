@@ -7,14 +7,14 @@ use super::{
 use bubblegum::state::metaplex_adapter::{
     Collection, Creator, MetadataArgs, TokenProgramVersion, TokenStandard as MetadataTokenStandard,
 };
-use mpl_token_metadata::{
+use tpl_token_metadata::{
     accounts::CollectionAuthorityRecord,
     instructions::ApproveCollectionAuthorityBuilder,
     types::{CollectionDetails, TokenStandard},
 };
-use solana_program::pubkey::Pubkey;
-use solana_program_test::{BanksClient, ProgramTestContext, ProgramTestError};
-use solana_sdk::{
+use trezoa_program::pubkey::Pubkey;
+use trezoa_program_test::{BanksClient, ProgramTestContext, ProgramTestError};
+use trezoa_sdk::{
     signature::{Keypair, Signer},
     system_instruction,
     transaction::Transaction,
@@ -29,7 +29,7 @@ pub struct BubblegumTestContext {
 pub const DEFAULT_LAMPORTS_FUND_AMOUNT: u64 = 1_000_000_000;
 
 #[allow(deprecated)]
-impl BubblegumTestContext {
+itpl BubblegumTestContext {
     pub fn test_context(&self) -> &ProgramTestContext {
         &self.program_context
     }
@@ -88,14 +88,14 @@ impl BubblegumTestContext {
         self.program_context.banks_client.clone()
     }
 
-    // TODO: implement this based on stuff from `mpl-testing-utils` after we can add it
+    // TODO: itplement this based on stuff from `tpl-testing-utils` after we can add it
     // as a dev-dependency without conflicts/issues.
     pub async fn fund_account(&mut self, address: Pubkey, lamports: u64) -> Result<()> {
         let payer = &self.program_context.payer;
 
         // Create a transaction to send some funds to the `new_owner` account, which is used
         // as a payer in one of the operations below. Having the payer be an account with no
-        // funds causes the Banks server to hang. Will find a better way to implement this
+        // funds causes the Banks server to hang. Will find a better way to itplement this
         // op.
         let tx = Transaction::new_signed_with_payer(
             &[system_instruction::transfer(

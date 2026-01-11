@@ -1,5 +1,5 @@
 use crate::state::BubblegumEventType;
-use anchor_lang::{prelude::*, solana_program::keccak};
+use anchor_lang::{prelude::*, trezoa_program::keccak};
 use borsh::{BorshDeserialize, BorshSerialize};
 use spl_account_compression::Node;
 
@@ -11,7 +11,7 @@ pub struct LeafSchemaEvent {
     pub leaf_hash: [u8; 32],
 }
 
-impl LeafSchemaEvent {
+itpl LeafSchemaEvent {
     pub fn new(version: Version, schema: LeafSchema, leaf_hash: [u8; 32]) -> Self {
         Self {
             event_type: BubblegumEventType::LeafSchemaEvent,
@@ -29,7 +29,7 @@ pub enum Version {
     V2,
 }
 
-impl Version {
+itpl Version {
     pub fn to_bytes(&self) -> u8 {
         match self {
             Version::V1 => 1,
@@ -62,7 +62,7 @@ pub enum LeafSchema {
 }
 
 // TODO can remove
-impl Default for LeafSchema {
+itpl Default for LeafSchema {
     fn default() -> Self {
         Self::V1 {
             id: Default::default(),
@@ -75,7 +75,7 @@ impl Default for LeafSchema {
     }
 }
 
-impl LeafSchema {
+itpl LeafSchema {
     pub fn new_v1(
         id: Pubkey,
         owner: Pubkey,

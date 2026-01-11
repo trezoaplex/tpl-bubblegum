@@ -2,11 +2,11 @@
 seeds = false
 
 [registry]
-url = "https://anchor.projectserum.com"
+url = "https://trezoa.projectserum.com"
 
 [provider]
 cluster = "localnet"
-wallet = "~/.config/solana/id.json"
+wallet = "~/.config/trezoa/id.json"
 
 [workspace]
 members = [

@@ -7,7 +7,7 @@ pub mod hash;
 mod traits;
 pub mod utils;
 
-pub use generated::programs::MPL_BUBBLEGUM_ID as ID;
+pub use generated::programs::TPL_BUBBLEGUM_ID as ID;
 pub use generated::*;
 
 pub enum InstructionName {
@@ -103,7 +103,7 @@ pub struct LeafSchemaEvent {
     pub leaf_hash: [u8; 32],
 }
 
-impl LeafSchemaEvent {
+itpl LeafSchemaEvent {
     pub fn new(version: Version, schema: LeafSchema, leaf_hash: [u8; 32]) -> Self {
         Self {
             event_type: BubblegumEventType::LeafSchemaEvent,
@@ -120,7 +120,7 @@ impl LeafSchemaEvent {
 pub struct Flags {
     /// Frozen at the asset level by the leaf delegate.
     pub asset_lvl_frozen: bool,
-    /// Frozen by the mpl-core collection permanent freeze delegate.
+    /// Frozen by the tpl-core collection permanent freeze delegate.
     pub permanent_lvl_frozen: bool,
     /// Set to permanently non-transferable (soulbound).
     pub non_transferable: bool,

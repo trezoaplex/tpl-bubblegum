@@ -1,4 +1,4 @@
-use mpl_bubblegum::{
+use tpl_bubblegum::{
     accounts::TreeConfig,
     hash::{hash_creators, hash_metadata, DEFAULT_ASSET_DATA_HASH, DEFAULT_COLLECTION_HASH},
     instructions::{
@@ -9,9 +9,9 @@ use mpl_bubblegum::{
     utils::get_asset_id,
     DEFAULT_FLAGS,
 };
-use solana_program::{instruction::AccountMeta, pubkey::Pubkey, system_instruction};
-use solana_program_test::{BanksClientError, ProgramTestContext};
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_program::{instruction::AccountMeta, pubkey::Pubkey, system_instruction};
+use trezoa_program_test::{BanksClientError, ProgramTestContext};
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::Transaction};
 use spl_account_compression::{state::CONCURRENT_MERKLE_TREE_HEADER_SIZE_V1, ConcurrentMerkleTree};
 use spl_merkle_tree_reference::{MerkleTree, Node};
 
@@ -29,7 +29,7 @@ pub struct TreeManager<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> {
     minted: u64,
 }
 
-impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Default
+itpl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Default
     for TreeManager<MAX_DEPTH, MAX_BUFFER_SIZE>
 {
     fn default() -> Self {
@@ -43,7 +43,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> Default
     }
 }
 
-impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> TreeManager<MAX_DEPTH, MAX_BUFFER_SIZE> {
+itpl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> TreeManager<MAX_DEPTH, MAX_BUFFER_SIZE> {
     pub fn minted(&self) -> u64 {
         self.minted
     }
@@ -105,7 +105,7 @@ impl<const MAX_DEPTH: usize, const MAX_BUFFER_SIZE: usize> TreeManager<MAX_DEPTH
             &self.tree.pubkey(),
             rent.minimum_balance(size),
             size as u64,
-            &mpl_account_compression::ID,
+            &tpl_account_compression::ID,
         );
 
         // create tree config account

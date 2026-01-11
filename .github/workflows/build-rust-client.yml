@@ -23,12 +23,12 @@ jobs:
         run: cat .github/.env >> $GITHUB_ENV
 
       - name: Install Rust
-        uses: metaplex-foundation/actions/install-rust@v1
+        uses: trezoaplex-foundation/actions/install-rust@v1
         with:
           toolchain: ${{ env.RUST_CLIENT_RUST_VERSION }}
 
-      - name: Install Solana
-        uses: metaplex-foundation/actions/install-solana@v1
+      - name: Install Trezoa
+        uses: trezoaplex-foundation/actions/install-trezoa@v1
         with:
           version: ${{ env.RUST_CLIENT_SOLANA_VERSION }}
           cache: ${{ env.CACHE }}
@@ -49,5 +49,5 @@ jobs:
         with:
           name: rust-client-builds
           # First wildcard ensures exported paths are consistently under the clients folder.
-          path: ./client*/rust/target/release/*mpl_bubblegum*
+          path: ./client*/rust/target/release/*tpl_bubblegum*
           if-no-files-found: error

@@ -10,60 +10,60 @@ use borsh::BorshSerialize;
 
 /// Accounts.
 pub struct CancelRedeem {
-    pub tree_config: solana_program::pubkey::Pubkey,
+    pub tree_config: trezoa_program::pubkey::Pubkey,
 
-    pub leaf_owner: solana_program::pubkey::Pubkey,
+    pub leaf_owner: trezoa_program::pubkey::Pubkey,
 
-    pub merkle_tree: solana_program::pubkey::Pubkey,
+    pub merkle_tree: trezoa_program::pubkey::Pubkey,
 
-    pub voucher: solana_program::pubkey::Pubkey,
+    pub voucher: trezoa_program::pubkey::Pubkey,
 
-    pub log_wrapper: solana_program::pubkey::Pubkey,
+    pub log_wrapper: trezoa_program::pubkey::Pubkey,
 
-    pub compression_program: solana_program::pubkey::Pubkey,
+    pub compression_program: trezoa_program::pubkey::Pubkey,
 
-    pub system_program: solana_program::pubkey::Pubkey,
+    pub system_program: trezoa_program::pubkey::Pubkey,
 }
 
-impl CancelRedeem {
+itpl CancelRedeem {
     pub fn instruction(
         &self,
         args: CancelRedeemInstructionArgs,
-    ) -> solana_program::instruction::Instruction {
+    ) -> trezoa_program::instruction::Instruction {
         self.instruction_with_remaining_accounts(args, &[])
     }
     #[allow(clippy::vec_init_then_push)]
     pub fn instruction_with_remaining_accounts(
         &self,
         args: CancelRedeemInstructionArgs,
-        remaining_accounts: &[solana_program::instruction::AccountMeta],
-    ) -> solana_program::instruction::Instruction {
+        remaining_accounts: &[trezoa_program::instruction::AccountMeta],
+    ) -> trezoa_program::instruction::Instruction {
         let mut accounts = Vec::with_capacity(7 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.tree_config,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.leaf_owner,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.merkle_tree,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.voucher,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.log_wrapper,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.compression_program,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.system_program,
             false,
         ));
@@ -72,8 +72,8 @@ impl CancelRedeem {
         let mut args = args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        solana_program::instruction::Instruction {
-            program_id: crate::MPL_BUBBLEGUM_ID,
+        trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_BUBBLEGUM_ID,
             accounts,
             data,
         }
@@ -85,7 +85,7 @@ struct CancelRedeemInstructionData {
     discriminator: [u8; 8],
 }
 
-impl CancelRedeemInstructionData {
+itpl CancelRedeemInstructionData {
     fn new() -> Self {
         Self {
             discriminator: [111, 76, 232, 50, 39, 175, 48, 242],
@@ -102,44 +102,44 @@ pub struct CancelRedeemInstructionArgs {
 /// Instruction builder.
 #[derive(Default)]
 pub struct CancelRedeemBuilder {
-    tree_config: Option<solana_program::pubkey::Pubkey>,
-    leaf_owner: Option<solana_program::pubkey::Pubkey>,
-    merkle_tree: Option<solana_program::pubkey::Pubkey>,
-    voucher: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
-    compression_program: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
+    tree_config: Option<trezoa_program::pubkey::Pubkey>,
+    leaf_owner: Option<trezoa_program::pubkey::Pubkey>,
+    merkle_tree: Option<trezoa_program::pubkey::Pubkey>,
+    voucher: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
+    compression_program: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
     root: Option<[u8; 32]>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
-impl CancelRedeemBuilder {
+itpl CancelRedeemBuilder {
     pub fn new() -> Self {
         Self::default()
     }
     #[inline(always)]
-    pub fn tree_config(&mut self, tree_config: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn tree_config(&mut self, tree_config: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.tree_config = Some(tree_config);
         self
     }
     #[inline(always)]
-    pub fn leaf_owner(&mut self, leaf_owner: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn leaf_owner(&mut self, leaf_owner: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.leaf_owner = Some(leaf_owner);
         self
     }
     #[inline(always)]
-    pub fn merkle_tree(&mut self, merkle_tree: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn merkle_tree(&mut self, merkle_tree: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.merkle_tree = Some(merkle_tree);
         self
     }
     #[inline(always)]
-    pub fn voucher(&mut self, voucher: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn voucher(&mut self, voucher: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.voucher = Some(voucher);
         self
     }
     /// `[optional account, default to 'noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV']`
     #[inline(always)]
-    pub fn log_wrapper(&mut self, log_wrapper: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn log_wrapper(&mut self, log_wrapper: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.log_wrapper = Some(log_wrapper);
         self
     }
@@ -147,14 +147,14 @@ impl CancelRedeemBuilder {
     #[inline(always)]
     pub fn compression_program(
         &mut self,
-        compression_program: solana_program::pubkey::Pubkey,
+        compression_program: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.compression_program = Some(compression_program);
         self
     }
     /// `[optional account, default to '11111111111111111111111111111111']`
     #[inline(always)]
-    pub fn system_program(&mut self, system_program: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn system_program(&mut self, system_program: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.system_program = Some(system_program);
         self
     }
@@ -167,7 +167,7 @@ impl CancelRedeemBuilder {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: solana_program::instruction::AccountMeta,
+        account: trezoa_program::instruction::AccountMeta,
     ) -> &mut Self {
         self.__remaining_accounts.push(account);
         self
@@ -176,27 +176,27 @@ impl CancelRedeemBuilder {
     #[inline(always)]
     pub fn add_remaining_accounts(
         &mut self,
-        accounts: &[solana_program::instruction::AccountMeta],
+        accounts: &[trezoa_program::instruction::AccountMeta],
     ) -> &mut Self {
         self.__remaining_accounts.extend_from_slice(accounts);
         self
     }
     #[allow(clippy::clone_on_copy)]
-    pub fn instruction(&self) -> solana_program::instruction::Instruction {
+    pub fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts = CancelRedeem {
             tree_config: self.tree_config.expect("tree_config is not set"),
             leaf_owner: self.leaf_owner.expect("leaf_owner is not set"),
             merkle_tree: self.merkle_tree.expect("merkle_tree is not set"),
             voucher: self.voucher.expect("voucher is not set"),
-            log_wrapper: self.log_wrapper.unwrap_or(solana_program::pubkey!(
+            log_wrapper: self.log_wrapper.unwrap_or(trezoa_program::pubkey!(
                 "noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV"
             )),
-            compression_program: self.compression_program.unwrap_or(solana_program::pubkey!(
+            compression_program: self.compression_program.unwrap_or(trezoa_program::pubkey!(
                 "cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK"
             )),
             system_program: self
                 .system_program
-                .unwrap_or(solana_program::pubkey!("11111111111111111111111111111111")),
+                .unwrap_or(trezoa_program::pubkey!("11111111111111111111111111111111")),
         };
         let args = CancelRedeemInstructionArgs {
             root: self.root.clone().expect("root is not set"),
@@ -208,46 +208,46 @@ impl CancelRedeemBuilder {
 
 /// `cancel_redeem` CPI accounts.
 pub struct CancelRedeemCpiAccounts<'a, 'b> {
-    pub tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+    pub merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub voucher: &'b solana_program::account_info::AccountInfo<'a>,
+    pub voucher: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 }
 
 /// `cancel_redeem` CPI instruction.
 pub struct CancelRedeemCpi<'a, 'b> {
     /// The program to invoke.
-    pub __program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub __program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+    pub merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub voucher: &'b solana_program::account_info::AccountInfo<'a>,
+    pub voucher: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The arguments for the instruction.
     pub __args: CancelRedeemInstructionArgs,
 }
 
-impl<'a, 'b> CancelRedeemCpi<'a, 'b> {
+itpl<'a, 'b> CancelRedeemCpi<'a, 'b> {
     pub fn new(
-        program: &'b solana_program::account_info::AccountInfo<'a>,
+        program: &'b trezoa_program::account_info::AccountInfo<'a>,
         accounts: CancelRedeemCpiAccounts<'a, 'b>,
         args: CancelRedeemInstructionArgs,
     ) -> Self {
@@ -264,25 +264,25 @@ impl<'a, 'b> CancelRedeemCpi<'a, 'b> {
         }
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], &[])
     }
     #[inline(always)]
     pub fn invoke_with_remaining_accounts(
         &self,
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], remaining_accounts)
     }
     #[inline(always)]
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(signers_seeds, &[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -291,42 +291,42 @@ impl<'a, 'b> CancelRedeemCpi<'a, 'b> {
         &self,
         signers_seeds: &[&[&[u8]]],
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let mut accounts = Vec::with_capacity(7 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.tree_config.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.leaf_owner.key,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.merkle_tree.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.voucher.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.log_wrapper.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.compression_program.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.system_program.key,
             false,
         ));
         remaining_accounts.iter().for_each(|remaining_account| {
-            accounts.push(solana_program::instruction::AccountMeta {
+            accounts.push(trezoa_program::instruction::AccountMeta {
                 pubkey: *remaining_account.0.key,
                 is_signer: remaining_account.1,
                 is_writable: remaining_account.2,
@@ -336,8 +336,8 @@ impl<'a, 'b> CancelRedeemCpi<'a, 'b> {
         let mut args = self.__args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        let instruction = solana_program::instruction::Instruction {
-            program_id: crate::MPL_BUBBLEGUM_ID,
+        let instruction = trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_BUBBLEGUM_ID,
             accounts,
             data,
         };
@@ -355,9 +355,9 @@ impl<'a, 'b> CancelRedeemCpi<'a, 'b> {
             .for_each(|remaining_account| account_infos.push(remaining_account.0.clone()));
 
         if signers_seeds.is_empty() {
-            solana_program::program::invoke(&instruction, &account_infos)
+            trezoa_program::program::invoke(&instruction, &account_infos)
         } else {
-            solana_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
+            trezoa_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
         }
     }
 }
@@ -367,8 +367,8 @@ pub struct CancelRedeemCpiBuilder<'a, 'b> {
     instruction: Box<CancelRedeemCpiBuilderInstruction<'a, 'b>>,
 }
 
-impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
-    pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+itpl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
+    pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(CancelRedeemCpiBuilderInstruction {
             __program: program,
             tree_config: None,
@@ -386,7 +386,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn tree_config(
         &mut self,
-        tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+        tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.tree_config = Some(tree_config);
         self
@@ -394,7 +394,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn leaf_owner(
         &mut self,
-        leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+        leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.leaf_owner = Some(leaf_owner);
         self
@@ -402,7 +402,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn merkle_tree(
         &mut self,
-        merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+        merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.merkle_tree = Some(merkle_tree);
         self
@@ -410,7 +410,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn voucher(
         &mut self,
-        voucher: &'b solana_program::account_info::AccountInfo<'a>,
+        voucher: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.voucher = Some(voucher);
         self
@@ -418,7 +418,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn log_wrapper(
         &mut self,
-        log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+        log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.log_wrapper = Some(log_wrapper);
         self
@@ -426,7 +426,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn compression_program(
         &mut self,
-        compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+        compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.compression_program = Some(compression_program);
         self
@@ -434,7 +434,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn system_program(
         &mut self,
-        system_program: &'b solana_program::account_info::AccountInfo<'a>,
+        system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.system_program = Some(system_program);
         self
@@ -448,7 +448,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: &'b solana_program::account_info::AccountInfo<'a>,
+        account: &'b trezoa_program::account_info::AccountInfo<'a>,
         is_writable: bool,
         is_signer: bool,
     ) -> &mut Self {
@@ -465,7 +465,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     pub fn add_remaining_accounts(
         &mut self,
         accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
@@ -476,7 +476,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
         self
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed(&[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -484,7 +484,7 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let args = CancelRedeemInstructionArgs {
             root: self.instruction.root.clone().expect("root is not set"),
         };
@@ -529,18 +529,18 @@ impl<'a, 'b> CancelRedeemCpiBuilder<'a, 'b> {
 }
 
 struct CancelRedeemCpiBuilderInstruction<'a, 'b> {
-    __program: &'b solana_program::account_info::AccountInfo<'a>,
-    tree_config: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    leaf_owner: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    merkle_tree: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    voucher: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    log_wrapper: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    compression_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    system_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    __program: &'b trezoa_program::account_info::AccountInfo<'a>,
+    tree_config: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    leaf_owner: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    merkle_tree: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    voucher: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    log_wrapper: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    compression_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    system_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     root: Option<[u8; 32]>,
     /// Additional instruction accounts `(AccountInfo, is_writable, is_signer)`.
     __remaining_accounts: Vec<(
-        &'b solana_program::account_info::AccountInfo<'a>,
+        &'b trezoa_program::account_info::AccountInfo<'a>,
         bool,
         bool,
     )>,

@@ -3,13 +3,13 @@ import {
   publicKey,
   sol,
   addAmounts,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import { collectV2, findTreeConfigPda } from '../src';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   hashLeafV2,
   transferV2,

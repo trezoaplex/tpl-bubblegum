@@ -1,10 +1,10 @@
 use anchor_lang::prelude::*;
-use mpl_core::{
+use tpl_core::{
     instructions::UpdateCollectionInfoV1CpiBuilder, types::UpdateType,
     Collection as MplCoreCollection,
 };
-use mpl_token_metadata::types::MetadataDelegateRole;
-use solana_program::{account_info::AccountInfo, pubkey::Pubkey};
+use tpl_token_metadata::types::MetadataDelegateRole;
+use trezoa_program::{account_info::AccountInfo, pubkey::Pubkey};
 
 use crate::{
     asserts::{assert_collection_membership, assert_has_collection_authority},
@@ -12,11 +12,11 @@ use crate::{
     state::{
         leaf_schema::{LeafSchema, Version},
         metaplex_adapter::{
-            self, Collection as MetaplexAdapterCollection, Creator, MetadataArgs,
+            self, Collection as TrezoaplexAdapterCollection, Creator, MetadataArgs,
             MetadataArgsCommon, MetadataArgsV2,
         },
         metaplex_anchor::TokenMetadata,
-        MPL_CORE_CPI_SIGNER_PREFIX,
+        TPL_CORE_CPI_SIGNER_PREFIX,
     },
     traits::{MplCorePluginValidation, ValidationResult},
     utils::{
@@ -200,13 +200,13 @@ fn process_creator_verification<T: MetadataArgsCommon>(
 }
 
 #[allow(deprecated)]
-fn process_collection_verification_mpl_only<'info>(
+fn process_collection_verification_tpl_only<'info>(
     collection_metadata: &Account<'info, TokenMetadata>,
     collection_mint: &AccountInfo<'info>,
     collection_authority: &AccountInfo<'info>,
     collection_authority_record_pda: &AccountInfo<'info>,
     edition_account: &AccountInfo<'info>,
-    asset_collection: &MetaplexAdapterCollection,
+    asset_collection: &TrezoaplexAdapterCollection,
 ) -> Result<()> {
     // See if a collection authority record PDA was provided.
     let collection_authority_record = if collection_authority_record_pda.key() == crate::id() {
@@ -217,15 +217,15 @@ fn process_collection_verification_mpl_only<'info>(
 
     // Verify correct account ownerships.
     require!(
-        *collection_metadata.to_account_info().owner == mpl_token_metadata::ID,
+        *collection_metadata.to_account_info().owner == tpl_token_metadata::ID,
         BubblegumError::IncorrectOwner
     );
     require!(
-        *collection_mint.owner == spl_token::id(),
+        *collection_mint.owner == tpl_token::id(),
         BubblegumError::IncorrectOwner
     );
     require!(
-        *edition_account.owner == mpl_token_metadata::ID,
+        *edition_account.owner == tpl_token_metadata::ID,
         BubblegumError::IncorrectOwner
     );
 
@@ -312,7 +312,7 @@ fn process_collection_verification<'info>(
     collection.verified = verify;
 
     // Note this call mutates message.
-    process_collection_verification_mpl_only(
+    process_collection_verification_tpl_only(
         collection_metadata,
         &collection_mint,
         &collection_authority,
@@ -367,13 +367,13 @@ fn process_collection_verification<'info>(
 }
 
 #[allow(deprecated)]
-fn process_collection_verification_mpl_core_only<'info>(
+fn process_collection_verification_tpl_core_only<'info>(
     update_type: UpdateType,
     core_collection_account: &AccountInfo<'info>,
     collection_authority: &Pubkey,
     bubblegum_signer: &AccountInfo<'info>,
     bubblegum_signer_bump: u8,
-    mpl_core_program: &AccountInfo<'info>,
+    tpl_core_program: &AccountInfo<'info>,
     message: &MetadataArgsV2,
 ) -> Result<()> {
     // Create a new scope so that the reference to `core_collection_account` is dropped prior
@@ -383,7 +383,7 @@ fn process_collection_verification_mpl_core_only<'info>(
         MplCoreCollection::from_bytes(core_collection_data)?
     };
 
-    // See if the mpl-core collection plugins approve or reject the mint.
+    // See if the tpl-core collection plugins approve or reject the mint.
     let validation_result = if collection.base.update_authority == collection_authority.key() {
         ValidationResult::Approved
     } else if let Some(plugin) = &collection.plugin_list.update_delegate {
@@ -410,20 +410,20 @@ fn process_collection_verification_mpl_core_only<'info>(
     }
 
     // Update collection info.
-    UpdateCollectionInfoV1CpiBuilder::new(mpl_core_program)
+    UpdateCollectionInfoV1CpiBuilder::new(tpl_core_program)
         .collection(core_collection_account)
         .bubblegum_signer(bubblegum_signer)
         .update_type(update_type)
         .amount(1)
         .invoke_signed(&[&[
-            MPL_CORE_CPI_SIGNER_PREFIX.as_bytes(),
+            TPL_CORE_CPI_SIGNER_PREFIX.as_bytes(),
             &[bubblegum_signer_bump],
         ]])?;
 
     Ok(())
 }
 
-fn mpl_core_collection_validate_update(
+fn tpl_core_collection_validate_update(
     collection: &MplCoreCollection,
     authority: Pubkey,
 ) -> Result<ValidationResult> {

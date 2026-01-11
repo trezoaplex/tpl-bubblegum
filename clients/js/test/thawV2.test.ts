@@ -3,12 +3,12 @@ import {
   publicKey,
   PublicKey,
   defaultPublicKey,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   delegateV2,
   hashLeafV2,
@@ -28,7 +28,7 @@ import { createTreeV2, createUmi, mintV2 } from './_setup';
 import {
   DasApiAsset,
   GetAssetProofRpcResponse,
-} from '@metaplex-foundation/digital-asset-standard-api';
+} from '@trezoaplex-foundation/digital-asset-standard-api';
 
 test('delegate can thaw a compressed NFT using V2 instructions', async (t) => {
   // Given a tree with a minted NFT.

@@ -4,9 +4,9 @@ import {
   none,
   publicKey,
   some,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
-import { fetchMerkleTree } from '@metaplex-foundation/spl-account-compression';
+import { fetchMerkleTree } from '@trezoaplex-foundation/spl-account-compression';
 import {
   TokenStandard,
   MetadataArgsArgs,
@@ -32,7 +32,7 @@ test('it can mint an NFT from a Bubblegum tree', async (t) => {
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -65,7 +65,7 @@ test('it cannot mint an NFT from a Bubblegum tree because token standard is empt
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -89,7 +89,7 @@ test('it cannot mint an NFT from a Bubblegum tree because token standard is wron
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -114,7 +114,7 @@ test('it can get LeafSchema from mint without CPI', async (t) => {
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsArgs = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],

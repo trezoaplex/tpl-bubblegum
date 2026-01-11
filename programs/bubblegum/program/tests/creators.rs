@@ -1,16 +1,16 @@
 #![cfg(feature = "test-sbf")]
 pub mod utils;
 use crate::utils::{Error::BanksClient, LeafArgs};
-use anchor_lang::solana_program::instruction::InstructionError;
+use anchor_lang::trezoa_program::instruction::InstructionError;
 use bubblegum::{error::BubblegumError, state::metaplex_adapter::Creator};
-use solana_program_test::{tokio, BanksClientError};
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::TransactionError};
+use trezoa_program_test::{tokio, BanksClientError};
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::TransactionError};
 use utils::context::BubblegumTestContext;
 
 const MAX_DEPTH: usize = 14;
 const MAX_BUF_SIZE: usize = 64;
 
-// See simple.rs for basic verify/unverify creator test.
+// See sitple.rs for basic verify/unverify creator test.
 
 #[tokio::test]
 async fn mint_with_verified_creator() {

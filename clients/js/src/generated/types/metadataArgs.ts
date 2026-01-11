@@ -6,7 +6,7 @@
  * @see https://github.com/metaplex-foundation/kinobi
  */
 
-import { Option, OptionOrNullable, none, some } from '@metaplex-foundation/umi';
+import { Option, OptionOrNullable, none, some } from '@trezoaplex-foundation/umi';
 import {
   Serializer,
   array,
@@ -17,7 +17,7 @@ import {
   struct,
   u16,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import {
   Collection,
   CollectionArgs,

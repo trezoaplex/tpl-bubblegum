@@ -6,7 +6,7 @@
  * @see https://github.com/metaplex-foundation/kinobi
  */
 
-import { Program, ProgramError } from '@metaplex-foundation/umi';
+import { Program, ProgramError } from '@trezoaplex-foundation/umi';
 
 type ProgramErrorConstructor = new (
   program: Program,
@@ -784,14 +784,14 @@ export class AlreadyNotInCollectionError extends ProgramError {
 codeToErrorMap.set(0x17a6, AlreadyNotInCollectionError);
 nameToErrorMap.set('AlreadyNotInCollection', AlreadyNotInCollectionError);
 
-/** MissingMplCoreCpiSignerAccount: Missing mpl-core CPI signer account */
+/** MissingMplCoreCpiSignerAccount: Missing tpl-core CPI signer account */
 export class MissingMplCoreCpiSignerAccountError extends ProgramError {
   readonly name: string = 'MissingMplCoreCpiSignerAccount';
 
   readonly code: number = 0x17a7; // 6055
 
   constructor(program: Program, cause?: Error) {
-    super('Missing mpl-core CPI signer account', program, cause);
+    super('Missing tpl-core CPI signer account', program, cause);
   }
 }
 codeToErrorMap.set(0x17a7, MissingMplCoreCpiSignerAccountError);

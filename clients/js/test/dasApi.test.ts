@@ -5,8 +5,8 @@ import {
   publicKey,
   publicKeyBytes,
   some,
-} from '@metaplex-foundation/umi';
-import { testPlugins } from '@metaplex-foundation/umi-bundle-tests';
+} from '@trezoaplex-foundation/umi';
+import { testPlugins } from '@trezoaplex-foundation/umi-bundle-tests';
 import anyTest, { TestFn } from 'ava';
 import {
   DasApiAsset,
@@ -14,11 +14,11 @@ import {
   DasApiAssetGrouping,
   GetAssetProofRpcResponse,
   dasApi,
-} from '@metaplex-foundation/digital-asset-standard-api';
+} from '@trezoaplex-foundation/digital-asset-standard-api';
 import {
   AssetWithProof,
   getAssetWithProof,
-  mplBubblegum,
+  tplBubblegum,
   TokenProgramVersion,
   TokenStandard,
 } from '../src';
@@ -29,7 +29,7 @@ const endpoint = process.env.READ_API_RPC_DEVNET;
 test.before(async (t) => {
   t.context.umi = createUmi()
     .use(testPlugins(endpoint))
-    .use(mplBubblegum())
+    .use(tplBubblegum())
     .use(dasApi());
 });
 
@@ -46,7 +46,7 @@ test('it can fetch a compressed asset by ID', async (t) => {
     interface: 'V1_NFT',
     id: assetId,
     content: {
-      json_uri: 'https://example.com/my-nft.json',
+      json_uri: 'https://exatple.com/my-nft.json',
       metadata: { name: 'My NFT', symbol: '' },
     },
     authorities: [
@@ -162,7 +162,7 @@ test('it can fetch the proof of a compressed asset', async (t) => {
     metadata: {
       name: 'My NFT',
       symbol: '',
-      uri: 'https://example.com/my-nft.json',
+      uri: 'https://exatple.com/my-nft.json',
       sellerFeeBasisPoints: 500,
       primarySaleHappened: false,
       isMutable: true,
@@ -177,7 +177,7 @@ test('it can fetch the proof of a compressed asset', async (t) => {
       interface: 'V1_NFT',
       id: assetId,
       content: {
-        json_uri: 'https://example.com/my-nft.json',
+        json_uri: 'https://exatple.com/my-nft.json',
         metadata: { name: 'My NFT', symbol: '' },
       },
       authorities: [
@@ -285,7 +285,7 @@ test('it can fetch the truncated proof of a compressed asset with canopy depth 0
     metadata: {
       name: 'My NFT',
       symbol: '',
-      uri: 'https://example.com/my-nft.json',
+      uri: 'https://exatple.com/my-nft.json',
       sellerFeeBasisPoints: 500,
       primarySaleHappened: false,
       isMutable: true,
@@ -300,7 +300,7 @@ test('it can fetch the truncated proof of a compressed asset with canopy depth 0
       interface: 'V1_NFT',
       id: assetId,
       content: {
-        json_uri: 'https://example.com/my-nft.json',
+        json_uri: 'https://exatple.com/my-nft.json',
         metadata: { name: 'My NFT', symbol: '' },
       },
       authorities: [

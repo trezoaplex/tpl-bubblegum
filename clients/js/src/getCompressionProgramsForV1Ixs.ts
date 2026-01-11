@@ -1,14 +1,14 @@
-import { Context, PublicKey } from '@metaplex-foundation/umi';
+import { Context, PublicKey } from '@trezoaplex-foundation/umi';
 import {
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   SPL_NOOP_PROGRAM_ID,
-} from '@metaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/spl-account-compression';
 import {
-  MPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
-  MPL_NOOP_PROGRAM_ID,
-} from '@metaplex-foundation/mpl-account-compression';
+  TPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
+  TPL_NOOP_PROGRAM_ID,
+} from '@trezoaplex-foundation/tpl-account-compression';
 
-// Constants for known genesis blockhashes on Solana.
+// Constants for known genesis blockhashes on Trezoa.
 const SOLANA_MAINNET_GENESIS_HASH =
   '5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d';
 const SOLANA_DEVNET_GENESIS_HASH =
@@ -27,21 +27,21 @@ export async function getCompressionProgramsForV1Ixs(
   const genesisHash = await context.rpc.call<string>('getGenesisHash');
 
   // Determine if the genesis hash matches known clusters.
-  const isSolanaCluster = [
+  const isTrezoaCluster = [
     SOLANA_MAINNET_GENESIS_HASH,
     SOLANA_DEVNET_GENESIS_HASH,
     SOLANA_TESTNET_GENESIS_HASH,
   ].includes(genesisHash);
 
   // Return appropriate program IDs based on the cluster.
-  if (isSolanaCluster) {
+  if (isTrezoaCluster) {
     return {
       logWrapper: SPL_NOOP_PROGRAM_ID,
       compressionProgram: SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
     };
   }
   return {
-    logWrapper: MPL_NOOP_PROGRAM_ID,
-    compressionProgram: MPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
+    logWrapper: TPL_NOOP_PROGRAM_ID,
+    compressionProgram: TPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   };
 }

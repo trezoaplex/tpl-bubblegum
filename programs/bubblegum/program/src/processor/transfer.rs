@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
-use mpl_core::Collection;
-use solana_program::{program::invoke, system_instruction};
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_core::Collection;
+use trezoa_program::{program::invoke, system_instruction};
 use spl_account_compression::{program::SplAccountCompression, Noop as SplNoop};
 
 use crate::{
@@ -159,16 +159,16 @@ pub(crate) fn transfer_v2<'info>(
         .map(|account| account.key())
         .unwrap_or(ctx.accounts.payer.key());
 
-    // See if the mpl-core collection plugins approve or reject the transfer.
+    // See if the tpl-core collection plugins approve or reject the transfer.
     let validation_result = if let Some(core_collection) = &ctx.accounts.core_collection {
         require!(
-            *core_collection.owner == mpl_core::ID,
+            *core_collection.owner == tpl_core::ID,
             BubblegumError::IncorrectOwner
         );
 
         let core_collection_data = &core_collection.data.borrow()[..];
         let collection = Collection::from_bytes(core_collection_data)?;
-        mpl_core_collection_validate_transfer(
+        tpl_core_collection_validate_transfer(
             &collection,
             authority,
             &ctx.accounts.leaf_owner,
@@ -277,7 +277,7 @@ pub(crate) fn transfer_v2<'info>(
     )
 }
 
-fn mpl_core_collection_validate_transfer<'info>(
+fn tpl_core_collection_validate_transfer<'info>(
     collection: &Collection,
     authority: Pubkey,
     leaf_owner: &AccountInfo<'info>,

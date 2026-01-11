@@ -101,5 +101,5 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v4
         if: github.event.inputs.dry_run == 'false'
         with:
-          commit_message: "chore: Release mpl-bubblegum version ${{ env.PROGRAM_VERSION }}"
-          tagging_message: mpl-bubblegum@v${{ env.PROGRAM_VERSION }}
+          commit_message: "chore: Release tpl-bubblegum version ${{ env.PROGRAM_VERSION }}"
+          tagging_message: tpl-bubblegum@v${{ env.PROGRAM_VERSION }}

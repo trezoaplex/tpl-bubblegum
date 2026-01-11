@@ -1,12 +1,12 @@
 #![cfg(feature = "test-sbf")]
 pub mod utils;
 
-use anchor_lang::solana_program::instruction::InstructionError;
+use anchor_lang::trezoa_program::instruction::InstructionError;
 use bubblegum::error::BubblegumError;
-use solana_program::native_token::LAMPORTS_PER_SOL;
-use solana_program_test::{tokio, BanksClientError};
+use trezoa_program::native_token::LAMPORTS_PER_TRZ;
+use trezoa_program_test::{tokio, BanksClientError};
 
-use solana_sdk::{signature::Keypair, signer::Signer, transaction::TransactionError};
+use trezoa_sdk::{signature::Keypair, signer::Signer, transaction::TransactionError};
 use utils::context::BubblegumTestContext;
 
 use crate::utils::{Airdrop, DirtyClone, Error::BanksClient};
@@ -55,7 +55,7 @@ async fn verify_collection_with_old_delegate() {
     // Set up our old delegate record: collection_authority_record.
     let delegate = Keypair::new();
     delegate
-        .airdrop(context.mut_test_context(), LAMPORTS_PER_SOL)
+        .airdrop(context.mut_test_context(), LAMPORTS_PER_TRZ)
         .await
         .unwrap();
 
@@ -97,14 +97,14 @@ async fn verify_collection_with_new_collection_delegate() {
     // Set up our old delegate record: collection_authority_record.
     let delegate = Keypair::new();
     delegate
-        .airdrop(context.mut_test_context(), LAMPORTS_PER_SOL)
+        .airdrop(context.mut_test_context(), LAMPORTS_PER_TRZ)
         .await
         .unwrap();
 
     let mut collection_asset = context.default_collection.dirty_clone();
     let mut program_context = context.owned_test_context();
 
-    let args = mpl_token_metadata::types::DelegateArgs::CollectionV1 {
+    let args = tpl_token_metadata::types::DelegateArgs::CollectionV1 {
         authorization_data: None,
     };
 
@@ -150,14 +150,14 @@ async fn cannot_verify_collection_with_new_data_delegate() {
     // Set up our old delegate record: collection_authority_record.
     let delegate = Keypair::new();
     delegate
-        .airdrop(context.mut_test_context(), LAMPORTS_PER_SOL)
+        .airdrop(context.mut_test_context(), LAMPORTS_PER_TRZ)
         .await
         .unwrap();
 
     let mut collection_asset = context.default_collection.dirty_clone();
     let mut program_context = context.owned_test_context();
 
-    let args = mpl_token_metadata::types::DelegateArgs::DataV1 {
+    let args = tpl_token_metadata::types::DelegateArgs::DataV1 {
         authorization_data: None,
     };
 

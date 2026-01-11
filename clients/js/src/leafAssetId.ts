@@ -3,11 +3,11 @@ import {
   Pda,
   PublicKey,
   TransactionSignature,
-} from '@metaplex-foundation/umi';
-import { publicKey, string, u64 } from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi';
+import { publicKey, string, u64 } from '@trezoaplex-foundation/umi/serializers';
 import {
   LeafSchema,
-  MPL_BUBBLEGUM_PROGRAM_ID,
+  TPL_BUBBLEGUM_PROGRAM_ID,
   getLeafSchemaSerializer,
 } from './generated';
 
@@ -19,8 +19,8 @@ export function findLeafAssetIdPda(
   }
 ): Pda {
   const programId = context.programs.getPublicKey(
-    'mplBubblegum',
-    MPL_BUBBLEGUM_PROGRAM_ID
+    'tplBubblegum',
+    TPL_BUBBLEGUM_PROGRAM_ID
   );
   return context.eddsa.findPda(programId, [
     string({ size: 'variable' }).serialize('asset'),
@@ -56,8 +56,8 @@ export async function parseLeafFromMintToCollectionV1Transaction(
   }
 
   const bubblegumProgramId = context.programs.getPublicKey(
-    'mplBubblegum',
-    MPL_BUBBLEGUM_PROGRAM_ID
+    'tplBubblegum',
+    TPL_BUBBLEGUM_PROGRAM_ID
   );
 
   // Find the outer instruction that invokes the Bubblegum program.
@@ -66,7 +66,7 @@ export async function parseLeafFromMintToCollectionV1Transaction(
   );
 
   if (instructionIndex === -1) {
-    throw new Error('Could not find mplBubblegum instruction');
+    throw new Error('Could not find tplBubblegum instruction');
   }
 
   // Find the corresponding inner instruction group for that instruction index.
@@ -99,8 +99,8 @@ export async function parseLeafFromMintV2Transaction(
   }
 
   const bubblegumProgramId = context.programs.getPublicKey(
-    'mplBubblegum',
-    MPL_BUBBLEGUM_PROGRAM_ID
+    'tplBubblegum',
+    TPL_BUBBLEGUM_PROGRAM_ID
   );
 
   // Find the outer instruction that invokes the Bubblegum program.
@@ -109,7 +109,7 @@ export async function parseLeafFromMintV2Transaction(
   );
 
   if (instructionIndex === -1) {
-    throw new Error('Could not find mplBubblegum instruction');
+    throw new Error('Could not find tplBubblegum instruction');
   }
 
   const instruction = transaction.message.instructions[instructionIndex];

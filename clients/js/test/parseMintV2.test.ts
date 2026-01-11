@@ -1,13 +1,13 @@
 /* eslint-disable no-await-in-loop */
-import { createCollection } from '@metaplex-foundation/mpl-core';
+import { createCollection } from '@trezoaplex-foundation/tpl-core';
 import {
   defaultPublicKey,
   generateSigner,
   some,
   none,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
-import { fetchMerkleTree } from '@metaplex-foundation/spl-account-compression';
+import { fetchMerkleTree } from '@trezoaplex-foundation/spl-account-compression';
 import {
   MetadataArgsV2Args,
   findLeafAssetIdPda,
@@ -15,7 +15,7 @@ import {
   parseLeafFromMintV2Transaction,
 } from '../src';
 import { createTreeV2, createUmi } from './_setup';
-import { setComputeUnitLimit } from '@metaplex-foundation/mpl-toolbox';
+import { setComputeUnitLimit } from '@trezoaplex-foundation/tpl-toolbox';
 
 test('it can parse the leaf from mintV2 instructions', async (t) => {
   // Given an empty Bubblegum tree.
@@ -32,7 +32,7 @@ test('it can parse the leaf from mintV2 instructions', async (t) => {
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 500, // 5%
     collection: none(),
     creators: [],
@@ -73,7 +73,7 @@ test('it can parse the leaf from mintV2 to collection instructions', async (t) =
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -84,7 +84,7 @@ test('it can parse the leaf from mintV2 to collection instructions', async (t) =
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -120,7 +120,7 @@ test('it can parse the leaf schema from mintV2 when Bubblegum instruction is not
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -130,7 +130,7 @@ test('it can parse the leaf schema from mintV2 when Bubblegum instruction is not
 
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],

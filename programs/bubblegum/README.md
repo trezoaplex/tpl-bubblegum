@@ -1,6 +1,6 @@
-# Bubblegum - Compressed Metaplex NFTs
+# Bubblegum - Compressed Trezoaplex NFTs
 
-In case you missed it, you can access [the official Bubblegum documentation on the Developer Hub](https://developers.metaplex.com/bubblegum).
+In case you missed it, you can access [the official Bubblegum documentation on the Developer Hub](https://developers.trezoaplex.com/bubblegum).
 
 ## Testing
 
@@ -13,21 +13,21 @@ pnpm programs:test
 ```
 
 ### JS client testing
-See [CONTRIBUTING.md](https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/clients/js/CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/trezoaplex-foundation/tpl-bubblegum/blob/main/clients/js/CONTRIBUTING.md).
 
 ### Legacy Solita JS client testing
-See [README.md](https://github.com/metaplex-foundation/mpl-bubblegum/blob/main/clients/js-solita/README.md).
+See [README.md](https://github.com/trezoaplex-foundation/tpl-bubblegum/blob/main/clients/js-solita/README.md).
 
 ## Overview
 
-`Bubblegum` is the Metaplex Protocol program for creating and interacting with Metaplex compressed NFTs (cNFTs).  Compressed NFTs are secured on-chain using Merkle trees.
+`Bubblegum` is the Trezoaplex Protocol program for creating and interacting with Trezoaplex compressed NFTs (cNFTs).  Compressed NFTs are secured on-chain using Merkle trees.
 
 With Bubblegum you can:
 * Create a tree
 * Delegate authority for a tree.
 * Mint a cNFT to a tree.
 * Verify/unverify creators
-* Verify/unverify membership of a cNFT to a Metaplex Verified Collection.
+* Verify/unverify membership of a cNFT to a Trezoaplex Verified Collection.
 * Transfer ownership of a cNFT.
 * Delegate authority for a cNFT.
 * Burn a cNFT.
@@ -41,7 +41,7 @@ Compressed NFTs are secured on-chain by the hashing of the state data when it is
 
 In the unlikely scenario that all RPC providers were to lose their data stores, the off-chain state of compressed NFTs could be recovered by replaying transactions (provided that the given tree was started from the beginning).
 
-Compressed NFTs can also be losslessly decompressed into uncompressed Metaplex NFTs.  Decompression will cost rent for the Metadata and Master Edition `token-metadata` program accounts that need to be created.
+Compressed NFTs can also be losslessly decompressed into uncompressed Trezoaplex NFTs.  Decompression will cost rent for the Metadata and Master Edition `token-metadata` program accounts that need to be created.
 
 ## Basic operation
 
@@ -51,7 +51,7 @@ Anyone can create a tree using `create_tree` and then they are the tree owner.  
 
 ### Merkle proofs
 
-After a cNFT is minted, for any operations that modify the cNFT, Merkle proofs must be provided with the instruction to validate the Merkle tree changes.  Bubblegum is an Anchor program and makes use of the remaining accounts feature for this purpose.  Merkle proofs are added as remaining account `Pubkey`s that are 32-byte Keccak256 hash values that represent the nodes from the Merkle tree that are required to calculate a new Merkle root.
+After a cNFT is minted, for any operations that modify the cNFT, Merkle proofs must be provided with the instruction to validate the Merkle tree changes.  Bubblegum is an Trezoa program and makes use of the remaining accounts feature for this purpose.  Merkle proofs are added as remaining account `Pubkey`s that are 32-byte Keccak256 hash values that represent the nodes from the Merkle tree that are required to calculate a new Merkle root.
 
 ### Creator verification
 
@@ -61,8 +61,8 @@ Beyond verifying creators at the time of mint, there are `verify_creator` and `u
 
 ### Collection verification
 
-Note that there is no such thing as compressed Verified Collections.  Collections are still NFTs created in the realm of Metadata and Master Edition `token-metadata` accounts. There are instructions to `verify_collection` and `unverify_collection`, as well as a `set_and_verify_collection` instruction for the case where the collection was set during the mint. `mint_to_collection_v1` is an instruction can be used to mint and verify a collection at the same time. Currently `decompress_v1` will fail for verified collection compressed assets, and will only be successful for unverified / no collection compressed assets. The complete flow for decompressing a verified asset would be to unverify its collection, decompress, and reverify collection through traditional means.
-All of these require either the true Collection Authority to be a a signer, or a delegated Collection Authority to be a signer along with providing a Collection Authority Record PDA.  See the Metaplex documentation on [`Certified Collections`](https://docs.metaplex.com/programs/token-metadata/certified-collections) for more information on verifying collections.
+Note that there is no such thing as compressed Verified Collections.  Collections are still NFTs created in the realm of Metadata and Master Edition `token-metadata` accounts. There are instructions to `verify_collection` and `unverify_collection`, as well as a `set_and_verify_collection` instruction for the case where the collection was set during the mint. `mint_to_collection_v1` is an instruction can be used to mint and verify a collection at the same time. Currently `decompress_v1` will fail for verified collection compressed assets, and will only be successful for unverified / no collection compressed assets. The cotplete flow for decompressing a verified asset would be to unverify its collection, decompress, and reverify collection through traditional means.
+All of these require either the true Collection Authority to be a a signer, or a delegated Collection Authority to be a signer along with providing a Collection Authority Record PDA.  See the Trezoaplex documentation on [`Certified Collections`](https://docs.trezoaplex.com/programs/token-metadata/certified-collections) for more information on verifying collections.
 
 ### Transfer ownership, delegate authority, and burn a cNFT
 
@@ -81,7 +81,7 @@ The account data is represented by the [`TreeConfig`](program/src/state/mod.rs#L
 
 | Field                              | Offset | Size | Description
 | ---------------------------------- | ------ | ---- | --
-| &mdash;                            | 0      | 8    | Anchor account discriminator.
+| &mdash;                            | 0      | 8    | Trezoa account discriminator.
 | `tree_creator`                     | 8      | 32   | `PubKey` of the creator/owner of the Merkle tree.
 | `tree_delegate`                    | 40     | 32   | `PubKey` of the delegate authority of the tree.  Initially it is set to the `tree_creator`.
 | `num_minted`                       | 72     | 8    | `u64` that keeps track of the number of NFTs minted into the tree.  This value is very important as it is used as a nonce ("number used once") value for leaf operations to ensure the Merkle tree leaves are unique.  The nonce is basically the tree-scoped unique ID of the asset.  In practice for each asset it is retrieved from off-chain data store.
@@ -92,7 +92,7 @@ The `voucher` PDA account is used when a cNFT is redeemed and decompressed.  It 
 
 | Field                             | Offset | Size | Description
 | --------------------------------- | ------ | ---- | --
-| &mdash;                           | 0      | 8    | Anchor account discriminator.
+| &mdash;                           | 0      | 8    | Trezoa account discriminator.
 | `leaf_schema`                     | 8      | 32   | `PubKey` of the creator/owner of the Merkle tree.
 | `index`                           | 40     | 32   | `PubKey` of the delegate authority of the tree.  Initially it is set to the `tree_creator`.
 | `merkle_tree`                     | 72     | 32   | `PubKey` of the Merkle tree to which the leaf belonged before it was redeemed.
@@ -112,9 +112,9 @@ This instruction creates a Merkle Tree.
 | `merkle_tree`                     |    ✅    |        |          | The account that will contain the Merkle tree.
 | `payer`                           |          |   ✅   |          | Payer.
 | `tree_creator`                    |          |   ✅   |          | The creator/owner of the Merkle tree.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 
 </details>
 
@@ -124,7 +124,7 @@ This instruction creates a Merkle Tree.
 | Argument                          | Offset | Size | Description
 | --------------------------------- | ------ | ---- | --
 | `max_depth`                       | 0      | 4    | The maximum depth of the Merkle tree.  The capacity of the Merkle tree is 2 ^ max_depth.
-| `max_buffer_size`                 | 4      | 4    | The minimum concurrency limit of the Merkle tree.  See [Solana Program Library documentation](https://docs.rs/spl-account-compression/0.1.3/spl_account_compression/spl_account_compression/fn.init_empty_merkle_tree.html) on this for more details.
+| `max_buffer_size`                 | 4      | 4    | The minimum concurrency limit of the Merkle tree.  See [Trezoa Program Library documentation](https://docs.rs/tpl-account-compression/0.1.3/spl_account_compression/spl_account_compression/fn.init_empty_merkle_tree.html) on this for more details.
 
 </details>
 
@@ -141,7 +141,7 @@ This instruction delegates authority for a previously created Merkle tree.
 | `tree_creator`                    |          |   ✅   |          |  The creator/owner of the Merkle tree.
 | `new_tree_delegate`               |          |        |          |  The wallet to which to delegate tree authority.
 | `merkle_tree`                     |    ✅    |        |          |  The account that contains the Merkle tree, initialized by `create_tree`.
-| `system_program`                  |          |        |          |  The Solana System Program ID.
+| `system_program`                  |          |        |          |  The Trezoa System Program ID.
 
 </details>
 
@@ -167,9 +167,9 @@ This instruction mints a cNFT.  Note that Merkle proofs are *not* required for m
 | `merkle_tree`                     |    ✅    |        |          | The account that contains the Merkle tree, initialized by `create_tree`.
 | `payer`                           |          |   ✅   |          | Payer.
 | `tree_delegate`                   |          |   ✅   |          | The owner or delegate authority of the Merkle tree.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 
 </details>
 
@@ -178,7 +178,7 @@ This instruction mints a cNFT.  Note that Merkle proofs are *not* required for m
 
 | Argument                          | Offset | Size | Description
 | --------------------------------- | ------ | ---- | --
-| `message`                         | 0      | ~    | [`MetadataArgs`](program/src/state/metaplex_adapter.rs#L83) struct.
+| `message`                         | 0      | ~    | [`MetadataArgs`](program/src/state/trezoaplex_adapter.rs#L83) struct.
 
 </details>
 
@@ -203,10 +203,10 @@ This instruction mints a cNFT as a verified member of a collection.  Note that M
 | `collection_metadata`             |   ❓✅   |        |          | Metadata account of the collection.  Modified in the case of a sized collection.
 | `edition_account`                 |          |        |          | Master Edition account of the collection.
 | `bubblegum_signer`                |          |        |          | Signing PDA used when doing a CPI into token-metadata to update the collection information.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `token_metadata_program`          |          |        |          | Metaplex `TokenMetadata` program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `token_metadata_program`          |          |        |          | Trezoaplex `TokenMetadata` program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 
 </details>
 
@@ -215,7 +215,7 @@ This instruction mints a cNFT as a verified member of a collection.  Note that M
 
 | Argument                          | Offset | Size | Description
 | --------------------------------- | ------ | ---- | --
-| `metadata_args`                   | 0      | ~    | [`MetadataArgs`](program/src/state/metaplex_adapter.rs#L83) struct.
+| `metadata_args`                   | 0      | ~    | [`MetadataArgs`](program/src/state/trezoaplex_adapter.rs#L83) struct.
 
 </details>
 
@@ -237,10 +237,10 @@ This instruction updates the metadata for a cNFT.
 | `leaf_delegate`                   |          |        |          | The cNFT delegate.
 | `payer`                           |          |   ✅   |          | Payer.
 | `merkle_tree`                     |    ✅    |        |          | The account that contains the Merkle tree, initialized by `create_tree`.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `token_metadata_program`          |          |        |          | Metaplex `TokenMetadata` program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `token_metadata_program`          |          |        |          | Trezoaplex `TokenMetadata` program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | _remaining accounts_              |          |        |    ✅    | `Pubkeys`(s) that are 32-byte Keccak256 hash values that represent the nodes for this cNFT's Merkle proof.
 
 </details>
@@ -253,8 +253,8 @@ This instruction updates the metadata for a cNFT.
 | `root`                            | 0      | 32   | The Merkle root for the tree.  Can be retrieved from off-chain data store.
 | `nonce`                           | 32     | 8    | A nonce ("number used once") value used to make the Merkle tree leaves unique.  This is the value of `num_minted` for the tree stored in the [`TreeConfig`](program/src/state/mod.rs#L17) account at the time the cNFT was minted.  The unique value for each asset can be retrieved from off-chain data store.
 | `index`                           | 40     | 4    | The index of the leaf node in the Merkle tree.  Can be retrieved from off-chain data store.
-| `current_metadata_args`           | 44     | ~    | [`MetadataArgs`](program/src/state/metaplex_adapter.rs#L83) struct.
-| `update_args`                     | ~      | ~    | [`UpdateArgs`](program/src/state/metaplex_adapter.rs#L109) object.
+| `current_metadata_args`           | 44     | ~    | [`MetadataArgs`](program/src/state/trezoaplex_adapter.rs#L83) struct.
+| `update_args`                     | ~      | ~    | [`UpdateArgs`](program/src/state/trezoaplex_adapter.rs#L109) object.
 
 
 </details>
@@ -275,9 +275,9 @@ Verify or unverify a creator that exists in the cNFT's creators array.
 | `merkle_tree`                     |    ✅    |        |          | The account that contains the Merkle tree, initialized by `create_tree`.
 | `payer`                           |          |   ✅   |          | Payer.
 | `creator`                         |          |   ✅   |          | The cNFT creator that is signing so that the creator is set to `verified` for the cNFT.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | _remaining accounts_              |          |        |          | `Pubkeys`(s) that are 32-byte Keccak256 hash values that represent the nodes for this cNFT's Merkle proof.
 
 
@@ -293,13 +293,13 @@ Verify or unverify a creator that exists in the cNFT's creators array.
 | `creator_hash`                    | 64     | 32   | The Keccak256 hash of the NFTs existing creators array (**without** the `verified` flag for the creator changed).  The creators array is retrieved from off-chain data store.
 | `nonce`                           | 96     | 8    | A nonce ("number used once") value used to make the Merkle tree leaves unique.  This is the value of `num_minted` for the tree stored in the [`TreeConfig`](program/src/state/mod.rs#L17) account at the time the cNFT was minted.  The unique value for each asset can be retrieved from off-chain data store.
 | `index`                           | 104    | 4    | The index of the leaf node in the Merkle tree.  Can be retrieved from off-chain data store.
-| `data`                            | 108    | ~    | Existing [`MetadataArgs`](program/src/state/metaplex_adapter.rs#L83) struct (**without** the `verified` flag for the creator changed).  Can be retrieved from off-chain data store.
+| `data`                            | 108    | ~    | Existing [`MetadataArgs`](program/src/state/trezoaplex_adapter.rs#L83) struct (**without** the `verified` flag for the creator changed).  Can be retrieved from off-chain data store.
 
 </details>
 
 ### 📄 `verify_collection`, `unverify_collection`, and `set_and_verify_collection`
 
-Verify or unverify a cNFT as a member of a Metaplex [`Certified Collection`](https://docs.metaplex.com/programs/token-metadata/certified-collections) when the collection is already set in the Metadata.  Or set a new collection in the metadata and verify the cNFT as a member of the new collection.
+Verify or unverify a cNFT as a member of a Trezoaplex [`Certified Collection`](https://docs.trezoaplex.com/programs/token-metadata/certified-collections) when the collection is already set in the Metadata.  Or set a new collection in the metadata and verify the cNFT as a member of the new collection.
 
 <details>
   <summary>Accounts</summary>
@@ -318,10 +318,10 @@ Verify or unverify a cNFT as a member of a Metaplex [`Certified Collection`](htt
 | `collection_metadata`             |   ❓✅   |        |          | Metadata account of the collection.  Modified in the case of a sized collection.
 | `edition_account`                 |          |        |          | Master Edition account of the collection.
 | `bubblegum_signer`                |          |        |          | Signing PDA used when doing a CPI into token-metadata to update the collection information.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `token_metadata_program`          |          |        |          | Metaplex `TokenMetadata` program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `token_metadata_program`          |          |        |          | Trezoaplex `TokenMetadata` program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | _remaining accounts_              |          |        |    ✅    | `Pubkeys`(s) that are 32-byte Keccak256 hash values that represent the nodes for this cNFT's Merkle proof.
 
 </details>
@@ -336,7 +336,7 @@ Verify or unverify a cNFT as a member of a Metaplex [`Certified Collection`](htt
 | `creator_hash`                    | 64     | 32   | The Keccak256 hash of the NFTs existing creators array (**without** the `verified` flag for the creator changed).  The creators array is retrieved from off-chain data store.
 | `nonce`                           | 96     | 8    | A nonce ("number used once") value used to make the Merkle tree leaves unique.  This is the value of `num_minted` for the tree stored in the [`TreeConfig`](program/src/state/mod.rs#L17) account at the time the cNFT was minted.  The unique value for each asset can be retrieved from off-chain data store.
 | `index`                           | 104    | 4    | The index of the leaf node in the Merkle tree.  Can be retrieved from off-chain data store.
-| `data`                            | 108    | ~    | Existing [`MetadataArgs`](program/src/state/metaplex_adapter.rs#L83) struct (**without** the `verified` flag for the collection changed).  Can be retrieved from off-chain data store.
+| `data`                            | 108    | ~    | Existing [`MetadataArgs`](program/src/state/trezoaplex_adapter.rs#L83) struct (**without** the `verified` flag for the collection changed).  Can be retrieved from off-chain data store.
 | _collection_                      | ~      | 32   | Mint address of a new Collection cNFT.  **Note this is only an argument for `set_and_verify_collection`**
 
 </details>
@@ -355,9 +355,9 @@ Transfer a cNFT to a different owner.  When NFTs are transferred there is no lon
 | `leaf_delegate`                   |          |  ❓✅  |          | The cNFT delegate.  Transfers must be signed by either the cNFT owner or cNFT delegate.
 | `new_leaf_owner`                  |          |        |          | The wallet that will be the new cNFT owner.
 | `merkle_tree`                     |    ✅    |        |          | The account that contains the Merkle tree, initialized by `create_tree`.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | _remaining accounts_              |          |        |    ✅    | `Pubkeys`(s) that are 32-byte Keccak256 hash values that represent the nodes for this cNFT's Merkle proof.
 
 </details>
@@ -389,9 +389,9 @@ Delegate authority of a cNFT to a different wallet.
 | `previous_leaf_delegate`          |          |        |          | The previous cNFT delegate.
 | `new_leaf_delegate`               |          |        |          | The wallet that will be the new cNFT delegate.
 | `merkle_tree`                     |    ✅    |        |          | The account that contains the Merkle tree, initialized by `create_tree`.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | _remaining accounts_              |          |        |    ✅    | `Pubkeys`(s) that are 32-byte Keccak256 hash values that represent the nodes for this cNFT's Merkle proof.
 
 </details>
@@ -422,9 +422,9 @@ Burn a cNFT.
 | `leaf_owner`                      |          |  ❓✅  |          | The cNFT owner.  Burn must be signed by either the cNFT owner or cNFT delegate.
 | `leaf_delegate`                   |          |  ❓✅  |          | The cNFT delegate.  Burn must be signed by either the cNFT owner or cNFT delegate.
 | `merkle_tree`                     |    ✅    |        |          | The account that contains the Merkle tree, initialized by `create_tree`.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | _remaining accounts_              |          |        |    ✅    | `Pubkeys`(s) that are 32-byte Keccak256 hash values that represent the nodes for this cNFT's Merkle proof.
 
 </details>
@@ -456,9 +456,9 @@ Redeem a cNFT (remove from tree and store in a voucher PDA).
 | `leaf_delegate`                   |          |        |          | The cNFT delegate.
 | `merkle_tree`                     |    ✅    |        |          | The account that contains the Merkle tree, initialized by `create_tree`.
 | `voucher`                         |    ✅    |        |          | [`Voucher`](program/src/state/mod.rs#L39) PDA account that is initialized by this instruction.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | _remaining accounts_              |          |        |    ✅    | `Pubkeys`(s) that are 32-byte Keccak256 hash values that represent the nodes for this cNFT's Merkle proof.
 
 </details>
@@ -489,9 +489,9 @@ Cancel the redemption of a cNFT (Put the cNFT back into the Merkle tree).
 | `leaf_owner`                      |          |  ✅    |          | The cNFT owner.
 | `merkle_tree`                     |    ✅    |        |          | The account that contains the Merkle tree, initialized by `create_tree`.
 | `voucher`                         |    ✅    |        |          | [`Voucher`](program/src/state/mod.rs#L39) PDA account previously initialized by `redeem`.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
-| `compression_program`             |          |        |          | The Solana Program Library spl-account-compression program ID.
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
+| `compression_program`             |          |        |          | The Trezoa Program Library tpl-account-compression program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | _remaining accounts_              |          |        |    ✅    | `Pubkeys`(s) that are 32-byte Keccak256 hash values that represent the nodes for this cNFT's Merkle proof.
 
 </details>
@@ -521,12 +521,12 @@ Decompress a cNFT into an uncompressed Token Metadata NFT.  This will cost rent 
 | `mint_authority`                  |          |        |          | PDA account for mint authority.
 | `metadata`                        |    ✅    |        |          | New token-metadata Metadata account for the cNFT.  Initialized in Token Metadata Program.
 | `master_edition`                  |    ✅    |        |          | New Master Edition account for the cNFT.  Initialized in Token Metadata Program
-| `system_program`                  |          |        |          | The Solana System Program ID.
+| `system_program`                  |          |        |          | The Trezoa System Program ID.
 | `sysvar_rent`                     |          |        |          | `Rent` account.
-| `token_metadata_program`          |          |        |          | Metaplex `TokenMetadata` program ID.
-| `token_program`                   |          |        |          | Solana Program Library spl-token program ID.
-| `associated_token_program`        |          |        |          | Solana Program Library spl-associated-token-account program ID.
-| `log_wrapper`                     |          |        |          | The Solana Program Library Wrapper (spl-noop) program ID.
+| `token_metadata_program`          |          |        |          | Trezoaplex `TokenMetadata` program ID.
+| `token_program`                   |          |        |          | Trezoa Program Library tpl-token program ID.
+| `associated_token_program`        |          |        |          | Trezoa Program Library tpl-associated-token-account program ID.
+| `log_wrapper`                     |          |        |          | The Trezoa Program Library Wrapper (tpl-noop) program ID.
 
 </details>
 
@@ -535,6 +535,6 @@ Decompress a cNFT into an uncompressed Token Metadata NFT.  This will cost rent 
 
 | Argument                          | Offset | Size | Description
 | --------------------------------- | ------ | ---- | --
-| `data`                            | 0      | ~    | [`MetadataArgs`](program/src/state/metaplex_adapter.rs#L83) struct.
+| `data`                            | 0      | ~    | [`MetadataArgs`](program/src/state/trezoaplex_adapter.rs#L83) struct.
 
 </details>

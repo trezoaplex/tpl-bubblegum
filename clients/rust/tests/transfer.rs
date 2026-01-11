@@ -2,12 +2,12 @@
 pub mod setup;
 pub use setup::*;
 
-use mpl_bubblegum::types::{
+use tpl_bubblegum::types::{
     Creator, MetadataArgs, MetadataArgsV2, TokenProgramVersion, TokenStandard,
 };
-use solana_program_test::tokio;
-use solana_sdk::signature::Keypair;
-use solana_sdk::signature::Signer;
+use trezoa_program_test::tokio;
+use trezoa_sdk::signature::Keypair;
+use trezoa_sdk::signature::Signer;
 
 mod transfer {
 

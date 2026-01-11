@@ -1,10 +1,10 @@
 use anchor_lang::prelude::*;
-use mpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
-use mpl_core::Collection as MplCoreCollection;
+use tpl_account_compression::{program::MplAccountCompression, Noop as MplNoop};
+use tpl_core::Collection as MplCoreCollection;
 
 use crate::{
     error::BubblegumError,
-    processor::mpl_core_collection_validate_update,
+    processor::tpl_core_collection_validate_update,
     state::{
         leaf_schema::{LeafSchema, Version},
         AssetDataSchema, TreeConfig,
@@ -78,7 +78,7 @@ pub fn update_asset_data_v2<'info>(
 
     if let Some(core_collection) = &ctx.accounts.core_collection {
         require!(
-            *core_collection.owner == mpl_core::ID,
+            *core_collection.owner == tpl_core::ID,
             BubblegumError::IncorrectOwner
         );
 
@@ -88,7 +88,7 @@ pub fn update_asset_data_v2<'info>(
 
         // If there's a collection, the update authority or update delegate must be the
         // authority.
-        if mpl_core_collection_validate_update(&collection, authority)?
+        if tpl_core_collection_validate_update(&collection, authority)?
             != ValidationResult::Approved
         {
             return Err(BubblegumError::InvalidCollectionAuthority.into());

@@ -11,123 +11,123 @@ use borsh::BorshSerialize;
 
 /// Accounts.
 pub struct VerifyCollection {
-    pub tree_config: solana_program::pubkey::Pubkey,
+    pub tree_config: trezoa_program::pubkey::Pubkey,
 
-    pub leaf_owner: solana_program::pubkey::Pubkey,
+    pub leaf_owner: trezoa_program::pubkey::Pubkey,
 
-    pub leaf_delegate: solana_program::pubkey::Pubkey,
+    pub leaf_delegate: trezoa_program::pubkey::Pubkey,
 
-    pub merkle_tree: solana_program::pubkey::Pubkey,
+    pub merkle_tree: trezoa_program::pubkey::Pubkey,
 
-    pub payer: solana_program::pubkey::Pubkey,
+    pub payer: trezoa_program::pubkey::Pubkey,
     /// This account is checked to be a signer in
     /// the case of `set_and_verify_collection` where
     /// we are actually changing the NFT metadata.
-    pub tree_creator_or_delegate: solana_program::pubkey::Pubkey,
+    pub tree_creator_or_delegate: trezoa_program::pubkey::Pubkey,
 
-    pub collection_authority: solana_program::pubkey::Pubkey,
+    pub collection_authority: trezoa_program::pubkey::Pubkey,
     /// If there is no collecton authority record PDA then
     /// this must be the Bubblegum program address.
-    pub collection_authority_record_pda: Option<solana_program::pubkey::Pubkey>,
+    pub collection_authority_record_pda: Option<trezoa_program::pubkey::Pubkey>,
 
-    pub collection_mint: solana_program::pubkey::Pubkey,
+    pub collection_mint: trezoa_program::pubkey::Pubkey,
 
-    pub collection_metadata: solana_program::pubkey::Pubkey,
+    pub collection_metadata: trezoa_program::pubkey::Pubkey,
 
-    pub collection_edition: solana_program::pubkey::Pubkey,
+    pub collection_edition: trezoa_program::pubkey::Pubkey,
 
-    pub bubblegum_signer: solana_program::pubkey::Pubkey,
+    pub bubblegum_signer: trezoa_program::pubkey::Pubkey,
 
-    pub log_wrapper: solana_program::pubkey::Pubkey,
+    pub log_wrapper: trezoa_program::pubkey::Pubkey,
 
-    pub compression_program: solana_program::pubkey::Pubkey,
+    pub compression_program: trezoa_program::pubkey::Pubkey,
 
-    pub token_metadata_program: solana_program::pubkey::Pubkey,
+    pub token_metadata_program: trezoa_program::pubkey::Pubkey,
 
-    pub system_program: solana_program::pubkey::Pubkey,
+    pub system_program: trezoa_program::pubkey::Pubkey,
 }
 
-impl VerifyCollection {
+itpl VerifyCollection {
     pub fn instruction(
         &self,
         args: VerifyCollectionInstructionArgs,
-    ) -> solana_program::instruction::Instruction {
+    ) -> trezoa_program::instruction::Instruction {
         self.instruction_with_remaining_accounts(args, &[])
     }
     #[allow(clippy::vec_init_then_push)]
     pub fn instruction_with_remaining_accounts(
         &self,
         args: VerifyCollectionInstructionArgs,
-        remaining_accounts: &[solana_program::instruction::AccountMeta],
-    ) -> solana_program::instruction::Instruction {
+        remaining_accounts: &[trezoa_program::instruction::AccountMeta],
+    ) -> trezoa_program::instruction::Instruction {
         let mut accounts = Vec::with_capacity(16 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.tree_config,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.leaf_owner,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.leaf_delegate,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.merkle_tree,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.payer, true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.tree_creator_or_delegate,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.collection_authority,
             true,
         ));
         if let Some(collection_authority_record_pda) = self.collection_authority_record_pda {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
                 collection_authority_record_pda,
                 false,
             ));
         } else {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
-                crate::MPL_BUBBLEGUM_ID,
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
+                crate::TPL_BUBBLEGUM_ID,
                 false,
             ));
         }
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.collection_mint,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             self.collection_metadata,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.collection_edition,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.bubblegum_signer,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.log_wrapper,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.compression_program,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.token_metadata_program,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             self.system_program,
             false,
         ));
@@ -136,8 +136,8 @@ impl VerifyCollection {
         let mut args = args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        solana_program::instruction::Instruction {
-            program_id: crate::MPL_BUBBLEGUM_ID,
+        trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_BUBBLEGUM_ID,
             accounts,
             data,
         }
@@ -149,7 +149,7 @@ struct VerifyCollectionInstructionData {
     discriminator: [u8; 8],
 }
 
-impl VerifyCollectionInstructionData {
+itpl VerifyCollectionInstructionData {
     fn new() -> Self {
         Self {
             discriminator: [56, 113, 101, 253, 79, 55, 122, 169],
@@ -171,57 +171,57 @@ pub struct VerifyCollectionInstructionArgs {
 /// Instruction builder.
 #[derive(Default)]
 pub struct VerifyCollectionBuilder {
-    tree_config: Option<solana_program::pubkey::Pubkey>,
-    leaf_owner: Option<solana_program::pubkey::Pubkey>,
-    leaf_delegate: Option<solana_program::pubkey::Pubkey>,
-    merkle_tree: Option<solana_program::pubkey::Pubkey>,
-    payer: Option<solana_program::pubkey::Pubkey>,
-    tree_creator_or_delegate: Option<solana_program::pubkey::Pubkey>,
-    collection_authority: Option<solana_program::pubkey::Pubkey>,
-    collection_authority_record_pda: Option<solana_program::pubkey::Pubkey>,
-    collection_mint: Option<solana_program::pubkey::Pubkey>,
-    collection_metadata: Option<solana_program::pubkey::Pubkey>,
-    collection_edition: Option<solana_program::pubkey::Pubkey>,
-    bubblegum_signer: Option<solana_program::pubkey::Pubkey>,
-    log_wrapper: Option<solana_program::pubkey::Pubkey>,
-    compression_program: Option<solana_program::pubkey::Pubkey>,
-    token_metadata_program: Option<solana_program::pubkey::Pubkey>,
-    system_program: Option<solana_program::pubkey::Pubkey>,
+    tree_config: Option<trezoa_program::pubkey::Pubkey>,
+    leaf_owner: Option<trezoa_program::pubkey::Pubkey>,
+    leaf_delegate: Option<trezoa_program::pubkey::Pubkey>,
+    merkle_tree: Option<trezoa_program::pubkey::Pubkey>,
+    payer: Option<trezoa_program::pubkey::Pubkey>,
+    tree_creator_or_delegate: Option<trezoa_program::pubkey::Pubkey>,
+    collection_authority: Option<trezoa_program::pubkey::Pubkey>,
+    collection_authority_record_pda: Option<trezoa_program::pubkey::Pubkey>,
+    collection_mint: Option<trezoa_program::pubkey::Pubkey>,
+    collection_metadata: Option<trezoa_program::pubkey::Pubkey>,
+    collection_edition: Option<trezoa_program::pubkey::Pubkey>,
+    bubblegum_signer: Option<trezoa_program::pubkey::Pubkey>,
+    log_wrapper: Option<trezoa_program::pubkey::Pubkey>,
+    compression_program: Option<trezoa_program::pubkey::Pubkey>,
+    token_metadata_program: Option<trezoa_program::pubkey::Pubkey>,
+    system_program: Option<trezoa_program::pubkey::Pubkey>,
     root: Option<[u8; 32]>,
     data_hash: Option<[u8; 32]>,
     creator_hash: Option<[u8; 32]>,
     nonce: Option<u64>,
     index: Option<u32>,
     metadata: Option<MetadataArgs>,
-    __remaining_accounts: Vec<solana_program::instruction::AccountMeta>,
+    __remaining_accounts: Vec<trezoa_program::instruction::AccountMeta>,
 }
 
-impl VerifyCollectionBuilder {
+itpl VerifyCollectionBuilder {
     pub fn new() -> Self {
         Self::default()
     }
     #[inline(always)]
-    pub fn tree_config(&mut self, tree_config: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn tree_config(&mut self, tree_config: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.tree_config = Some(tree_config);
         self
     }
     #[inline(always)]
-    pub fn leaf_owner(&mut self, leaf_owner: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn leaf_owner(&mut self, leaf_owner: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.leaf_owner = Some(leaf_owner);
         self
     }
     #[inline(always)]
-    pub fn leaf_delegate(&mut self, leaf_delegate: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn leaf_delegate(&mut self, leaf_delegate: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.leaf_delegate = Some(leaf_delegate);
         self
     }
     #[inline(always)]
-    pub fn merkle_tree(&mut self, merkle_tree: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn merkle_tree(&mut self, merkle_tree: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.merkle_tree = Some(merkle_tree);
         self
     }
     #[inline(always)]
-    pub fn payer(&mut self, payer: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn payer(&mut self, payer: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.payer = Some(payer);
         self
     }
@@ -231,7 +231,7 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn tree_creator_or_delegate(
         &mut self,
-        tree_creator_or_delegate: solana_program::pubkey::Pubkey,
+        tree_creator_or_delegate: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.tree_creator_or_delegate = Some(tree_creator_or_delegate);
         self
@@ -239,7 +239,7 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn collection_authority(
         &mut self,
-        collection_authority: solana_program::pubkey::Pubkey,
+        collection_authority: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.collection_authority = Some(collection_authority);
         self
@@ -250,7 +250,7 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn collection_authority_record_pda(
         &mut self,
-        collection_authority_record_pda: Option<solana_program::pubkey::Pubkey>,
+        collection_authority_record_pda: Option<trezoa_program::pubkey::Pubkey>,
     ) -> &mut Self {
         self.collection_authority_record_pda = collection_authority_record_pda;
         self
@@ -258,7 +258,7 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn collection_mint(
         &mut self,
-        collection_mint: solana_program::pubkey::Pubkey,
+        collection_mint: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.collection_mint = Some(collection_mint);
         self
@@ -266,7 +266,7 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn collection_metadata(
         &mut self,
-        collection_metadata: solana_program::pubkey::Pubkey,
+        collection_metadata: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.collection_metadata = Some(collection_metadata);
         self
@@ -274,7 +274,7 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn collection_edition(
         &mut self,
-        collection_edition: solana_program::pubkey::Pubkey,
+        collection_edition: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.collection_edition = Some(collection_edition);
         self
@@ -283,14 +283,14 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn bubblegum_signer(
         &mut self,
-        bubblegum_signer: solana_program::pubkey::Pubkey,
+        bubblegum_signer: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.bubblegum_signer = Some(bubblegum_signer);
         self
     }
     /// `[optional account, default to 'noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV']`
     #[inline(always)]
-    pub fn log_wrapper(&mut self, log_wrapper: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn log_wrapper(&mut self, log_wrapper: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.log_wrapper = Some(log_wrapper);
         self
     }
@@ -298,7 +298,7 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn compression_program(
         &mut self,
-        compression_program: solana_program::pubkey::Pubkey,
+        compression_program: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.compression_program = Some(compression_program);
         self
@@ -307,14 +307,14 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn token_metadata_program(
         &mut self,
-        token_metadata_program: solana_program::pubkey::Pubkey,
+        token_metadata_program: trezoa_program::pubkey::Pubkey,
     ) -> &mut Self {
         self.token_metadata_program = Some(token_metadata_program);
         self
     }
     /// `[optional account, default to '11111111111111111111111111111111']`
     #[inline(always)]
-    pub fn system_program(&mut self, system_program: solana_program::pubkey::Pubkey) -> &mut Self {
+    pub fn system_program(&mut self, system_program: trezoa_program::pubkey::Pubkey) -> &mut Self {
         self.system_program = Some(system_program);
         self
     }
@@ -352,7 +352,7 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: solana_program::instruction::AccountMeta,
+        account: trezoa_program::instruction::AccountMeta,
     ) -> &mut Self {
         self.__remaining_accounts.push(account);
         self
@@ -361,13 +361,13 @@ impl VerifyCollectionBuilder {
     #[inline(always)]
     pub fn add_remaining_accounts(
         &mut self,
-        accounts: &[solana_program::instruction::AccountMeta],
+        accounts: &[trezoa_program::instruction::AccountMeta],
     ) -> &mut Self {
         self.__remaining_accounts.extend_from_slice(accounts);
         self
     }
     #[allow(clippy::clone_on_copy)]
-    pub fn instruction(&self) -> solana_program::instruction::Instruction {
+    pub fn instruction(&self) -> trezoa_program::instruction::Instruction {
         let accounts =
             VerifyCollection {
                 tree_config: self.tree_config.expect("tree_config is not set"),
@@ -389,21 +389,21 @@ impl VerifyCollectionBuilder {
                 collection_edition: self
                     .collection_edition
                     .expect("collection_edition is not set"),
-                bubblegum_signer: self.bubblegum_signer.unwrap_or(solana_program::pubkey!(
+                bubblegum_signer: self.bubblegum_signer.unwrap_or(trezoa_program::pubkey!(
                     "BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY"
                 )),
-                log_wrapper: self.log_wrapper.unwrap_or(solana_program::pubkey!(
+                log_wrapper: self.log_wrapper.unwrap_or(trezoa_program::pubkey!(
                     "noopb9bkMVfRPU8AsbpTUg8AQkHtKwMYZiFUjNRtMmV"
                 )),
-                compression_program: self.compression_program.unwrap_or(solana_program::pubkey!(
+                compression_program: self.compression_program.unwrap_or(trezoa_program::pubkey!(
                     "cmtDvXumGCrqC1Age74AVPhSRVXJMd8PJS91L8KbNCK"
                 )),
                 token_metadata_program: self.token_metadata_program.unwrap_or(
-                    solana_program::pubkey!("BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY"),
+                    trezoa_program::pubkey!("BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY"),
                 ),
                 system_program: self
                     .system_program
-                    .unwrap_or(solana_program::pubkey!("11111111111111111111111111111111")),
+                    .unwrap_or(trezoa_program::pubkey!("11111111111111111111111111111111")),
             };
         let args = VerifyCollectionInstructionArgs {
             root: self.root.clone().expect("root is not set"),
@@ -420,88 +420,88 @@ impl VerifyCollectionBuilder {
 
 /// `verify_collection` CPI accounts.
 pub struct VerifyCollectionCpiAccounts<'a, 'b> {
-    pub tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+    pub merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub payer: &'b solana_program::account_info::AccountInfo<'a>,
+    pub payer: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// This account is checked to be a signer in
     /// the case of `set_and_verify_collection` where
     /// we are actually changing the NFT metadata.
-    pub tree_creator_or_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_creator_or_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub collection_authority: &'b solana_program::account_info::AccountInfo<'a>,
+    pub collection_authority: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// If there is no collecton authority record PDA then
     /// this must be the Bubblegum program address.
-    pub collection_authority_record_pda: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    pub collection_authority_record_pda: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
 
-    pub collection_mint: &'b solana_program::account_info::AccountInfo<'a>,
+    pub collection_mint: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub collection_metadata: &'b solana_program::account_info::AccountInfo<'a>,
+    pub collection_metadata: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub collection_edition: &'b solana_program::account_info::AccountInfo<'a>,
+    pub collection_edition: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub bubblegum_signer: &'b solana_program::account_info::AccountInfo<'a>,
+    pub bubblegum_signer: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub token_metadata_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub token_metadata_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 }
 
 /// `verify_collection` CPI instruction.
 pub struct VerifyCollectionCpi<'a, 'b> {
     /// The program to invoke.
-    pub __program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub __program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+    pub merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub payer: &'b solana_program::account_info::AccountInfo<'a>,
+    pub payer: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// This account is checked to be a signer in
     /// the case of `set_and_verify_collection` where
     /// we are actually changing the NFT metadata.
-    pub tree_creator_or_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_creator_or_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub collection_authority: &'b solana_program::account_info::AccountInfo<'a>,
+    pub collection_authority: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// If there is no collecton authority record PDA then
     /// this must be the Bubblegum program address.
-    pub collection_authority_record_pda: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    pub collection_authority_record_pda: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
 
-    pub collection_mint: &'b solana_program::account_info::AccountInfo<'a>,
+    pub collection_mint: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub collection_metadata: &'b solana_program::account_info::AccountInfo<'a>,
+    pub collection_metadata: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub collection_edition: &'b solana_program::account_info::AccountInfo<'a>,
+    pub collection_edition: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub bubblegum_signer: &'b solana_program::account_info::AccountInfo<'a>,
+    pub bubblegum_signer: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub token_metadata_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub token_metadata_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The arguments for the instruction.
     pub __args: VerifyCollectionInstructionArgs,
 }
 
-impl<'a, 'b> VerifyCollectionCpi<'a, 'b> {
+itpl<'a, 'b> VerifyCollectionCpi<'a, 'b> {
     pub fn new(
-        program: &'b solana_program::account_info::AccountInfo<'a>,
+        program: &'b trezoa_program::account_info::AccountInfo<'a>,
         accounts: VerifyCollectionCpiAccounts<'a, 'b>,
         args: VerifyCollectionInstructionArgs,
     ) -> Self {
@@ -527,25 +527,25 @@ impl<'a, 'b> VerifyCollectionCpi<'a, 'b> {
         }
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], &[])
     }
     #[inline(always)]
     pub fn invoke_with_remaining_accounts(
         &self,
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(&[], remaining_accounts)
     }
     #[inline(always)]
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed_with_remaining_accounts(signers_seeds, &[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -554,85 +554,85 @@ impl<'a, 'b> VerifyCollectionCpi<'a, 'b> {
         &self,
         signers_seeds: &[&[&[u8]]],
         remaining_accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let mut accounts = Vec::with_capacity(16 + remaining_accounts.len());
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.tree_config.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.leaf_owner.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.leaf_delegate.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.merkle_tree.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.payer.key,
             true,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.tree_creator_or_delegate.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.collection_authority.key,
             true,
         ));
         if let Some(collection_authority_record_pda) = self.collection_authority_record_pda {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
                 *collection_authority_record_pda.key,
                 false,
             ));
         } else {
-            accounts.push(solana_program::instruction::AccountMeta::new_readonly(
-                crate::MPL_BUBBLEGUM_ID,
+            accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
+                crate::TPL_BUBBLEGUM_ID,
                 false,
             ));
         }
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.collection_mint.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new(
+        accounts.push(trezoa_program::instruction::AccountMeta::new(
             *self.collection_metadata.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.collection_edition.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.bubblegum_signer.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.log_wrapper.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.compression_program.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.token_metadata_program.key,
             false,
         ));
-        accounts.push(solana_program::instruction::AccountMeta::new_readonly(
+        accounts.push(trezoa_program::instruction::AccountMeta::new_readonly(
             *self.system_program.key,
             false,
         ));
         remaining_accounts.iter().for_each(|remaining_account| {
-            accounts.push(solana_program::instruction::AccountMeta {
+            accounts.push(trezoa_program::instruction::AccountMeta {
                 pubkey: *remaining_account.0.key,
                 is_signer: remaining_account.1,
                 is_writable: remaining_account.2,
@@ -642,8 +642,8 @@ impl<'a, 'b> VerifyCollectionCpi<'a, 'b> {
         let mut args = self.__args.try_to_vec().unwrap();
         data.append(&mut args);
 
-        let instruction = solana_program::instruction::Instruction {
-            program_id: crate::MPL_BUBBLEGUM_ID,
+        let instruction = trezoa_program::instruction::Instruction {
+            program_id: crate::TPL_BUBBLEGUM_ID,
             accounts,
             data,
         };
@@ -672,9 +672,9 @@ impl<'a, 'b> VerifyCollectionCpi<'a, 'b> {
             .for_each(|remaining_account| account_infos.push(remaining_account.0.clone()));
 
         if signers_seeds.is_empty() {
-            solana_program::program::invoke(&instruction, &account_infos)
+            trezoa_program::program::invoke(&instruction, &account_infos)
         } else {
-            solana_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
+            trezoa_program::program::invoke_signed(&instruction, &account_infos, signers_seeds)
         }
     }
 }
@@ -684,8 +684,8 @@ pub struct VerifyCollectionCpiBuilder<'a, 'b> {
     instruction: Box<VerifyCollectionCpiBuilderInstruction<'a, 'b>>,
 }
 
-impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
-    pub fn new(program: &'b solana_program::account_info::AccountInfo<'a>) -> Self {
+itpl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
+    pub fn new(program: &'b trezoa_program::account_info::AccountInfo<'a>) -> Self {
         let instruction = Box::new(VerifyCollectionCpiBuilderInstruction {
             __program: program,
             tree_config: None,
@@ -717,7 +717,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn tree_config(
         &mut self,
-        tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+        tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.tree_config = Some(tree_config);
         self
@@ -725,7 +725,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn leaf_owner(
         &mut self,
-        leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+        leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.leaf_owner = Some(leaf_owner);
         self
@@ -733,7 +733,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn leaf_delegate(
         &mut self,
-        leaf_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+        leaf_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.leaf_delegate = Some(leaf_delegate);
         self
@@ -741,13 +741,13 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn merkle_tree(
         &mut self,
-        merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+        merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.merkle_tree = Some(merkle_tree);
         self
     }
     #[inline(always)]
-    pub fn payer(&mut self, payer: &'b solana_program::account_info::AccountInfo<'a>) -> &mut Self {
+    pub fn payer(&mut self, payer: &'b trezoa_program::account_info::AccountInfo<'a>) -> &mut Self {
         self.instruction.payer = Some(payer);
         self
     }
@@ -757,7 +757,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn tree_creator_or_delegate(
         &mut self,
-        tree_creator_or_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+        tree_creator_or_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.tree_creator_or_delegate = Some(tree_creator_or_delegate);
         self
@@ -765,7 +765,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn collection_authority(
         &mut self,
-        collection_authority: &'b solana_program::account_info::AccountInfo<'a>,
+        collection_authority: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.collection_authority = Some(collection_authority);
         self
@@ -776,7 +776,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn collection_authority_record_pda(
         &mut self,
-        collection_authority_record_pda: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+        collection_authority_record_pda: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     ) -> &mut Self {
         self.instruction.collection_authority_record_pda = collection_authority_record_pda;
         self
@@ -784,7 +784,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn collection_mint(
         &mut self,
-        collection_mint: &'b solana_program::account_info::AccountInfo<'a>,
+        collection_mint: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.collection_mint = Some(collection_mint);
         self
@@ -792,7 +792,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn collection_metadata(
         &mut self,
-        collection_metadata: &'b solana_program::account_info::AccountInfo<'a>,
+        collection_metadata: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.collection_metadata = Some(collection_metadata);
         self
@@ -800,7 +800,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn collection_edition(
         &mut self,
-        collection_edition: &'b solana_program::account_info::AccountInfo<'a>,
+        collection_edition: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.collection_edition = Some(collection_edition);
         self
@@ -808,7 +808,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn bubblegum_signer(
         &mut self,
-        bubblegum_signer: &'b solana_program::account_info::AccountInfo<'a>,
+        bubblegum_signer: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.bubblegum_signer = Some(bubblegum_signer);
         self
@@ -816,7 +816,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn log_wrapper(
         &mut self,
-        log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+        log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.log_wrapper = Some(log_wrapper);
         self
@@ -824,7 +824,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn compression_program(
         &mut self,
-        compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+        compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.compression_program = Some(compression_program);
         self
@@ -832,7 +832,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn token_metadata_program(
         &mut self,
-        token_metadata_program: &'b solana_program::account_info::AccountInfo<'a>,
+        token_metadata_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.token_metadata_program = Some(token_metadata_program);
         self
@@ -840,7 +840,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn system_program(
         &mut self,
-        system_program: &'b solana_program::account_info::AccountInfo<'a>,
+        system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     ) -> &mut Self {
         self.instruction.system_program = Some(system_program);
         self
@@ -879,7 +879,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     #[inline(always)]
     pub fn add_remaining_account(
         &mut self,
-        account: &'b solana_program::account_info::AccountInfo<'a>,
+        account: &'b trezoa_program::account_info::AccountInfo<'a>,
         is_writable: bool,
         is_signer: bool,
     ) -> &mut Self {
@@ -896,7 +896,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     pub fn add_remaining_accounts(
         &mut self,
         accounts: &[(
-            &'b solana_program::account_info::AccountInfo<'a>,
+            &'b trezoa_program::account_info::AccountInfo<'a>,
             bool,
             bool,
         )],
@@ -907,7 +907,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
         self
     }
     #[inline(always)]
-    pub fn invoke(&self) -> solana_program::entrypoint::ProgramResult {
+    pub fn invoke(&self) -> trezoa_program::entrypoint::ProgramResult {
         self.invoke_signed(&[])
     }
     #[allow(clippy::clone_on_copy)]
@@ -915,7 +915,7 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
     pub fn invoke_signed(
         &self,
         signers_seeds: &[&[&[u8]]],
-    ) -> solana_program::entrypoint::ProgramResult {
+    ) -> trezoa_program::entrypoint::ProgramResult {
         let args = VerifyCollectionInstructionArgs {
             root: self.instruction.root.clone().expect("root is not set"),
             data_hash: self
@@ -1019,23 +1019,23 @@ impl<'a, 'b> VerifyCollectionCpiBuilder<'a, 'b> {
 }
 
 struct VerifyCollectionCpiBuilderInstruction<'a, 'b> {
-    __program: &'b solana_program::account_info::AccountInfo<'a>,
-    tree_config: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    leaf_owner: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    leaf_delegate: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    merkle_tree: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    payer: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    tree_creator_or_delegate: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    collection_authority: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    collection_authority_record_pda: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    collection_mint: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    collection_metadata: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    collection_edition: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    bubblegum_signer: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    log_wrapper: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    compression_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    token_metadata_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
-    system_program: Option<&'b solana_program::account_info::AccountInfo<'a>>,
+    __program: &'b trezoa_program::account_info::AccountInfo<'a>,
+    tree_config: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    leaf_owner: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    leaf_delegate: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    merkle_tree: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    payer: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    tree_creator_or_delegate: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    collection_authority: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    collection_authority_record_pda: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    collection_mint: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    collection_metadata: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    collection_edition: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    bubblegum_signer: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    log_wrapper: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    compression_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    token_metadata_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
+    system_program: Option<&'b trezoa_program::account_info::AccountInfo<'a>>,
     root: Option<[u8; 32]>,
     data_hash: Option<[u8; 32]>,
     creator_hash: Option<[u8; 32]>,
@@ -1044,7 +1044,7 @@ struct VerifyCollectionCpiBuilderInstruction<'a, 'b> {
     metadata: Option<MetadataArgs>,
     /// Additional instruction accounts `(AccountInfo, is_writable, is_signer)`.
     __remaining_accounts: Vec<(
-        &'b solana_program::account_info::AccountInfo<'a>,
+        &'b trezoa_program::account_info::AccountInfo<'a>,
         bool,
         bool,
     )>,

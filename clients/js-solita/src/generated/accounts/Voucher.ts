@@ -5,9 +5,9 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as web3 from '@solana/web3.js';
-import * as beet from '@metaplex-foundation/beet';
-import * as beetSolana from '@metaplex-foundation/beet-solana';
+import * as web3 from '@trezoa/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa';
 import { LeafSchema, leafSchemaBeet } from '../types/LeafSchema';
 
 /**
@@ -29,7 +29,7 @@ export const voucherDiscriminator = [191, 204, 149, 234, 213, 165, 13, 65];
  * @category Accounts
  * @category generated
  */
-export class Voucher implements VoucherArgs {
+export class Voucher itplements VoucherArgs {
   private constructor(
     readonly leafSchema: LeafSchema,
     readonly index: number,
@@ -78,7 +78,7 @@ export class Voucher implements VoucherArgs {
   static gpaBuilder(
     programId: web3.PublicKey = new web3.PublicKey('BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY'),
   ) {
-    return beetSolana.GpaBuilder.fromStruct(programId, voucherBeet);
+    return beetTrezoa.GpaBuilder.fromStruct(programId, voucherBeet);
   }
 
   /**
@@ -158,7 +158,7 @@ export const voucherBeet = new beet.FixableBeetStruct<
     ['accountDiscriminator', beet.uniformFixedSizeArray(beet.u8, 8)],
     ['leafSchema', leafSchemaBeet],
     ['index', beet.u32],
-    ['merkleTree', beetSolana.publicKey],
+    ['merkleTree', beetTrezoa.publicKey],
   ],
   Voucher.fromArgs,
   'Voucher',

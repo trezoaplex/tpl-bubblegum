@@ -1,5 +1,5 @@
 use anchor_lang::prelude::*;
-use mpl_core::{types::RuleSet, AuthorityType, Collection};
+use tpl_core::{types::RuleSet, AuthorityType, Collection};
 
 #[derive(Eq, PartialEq, Debug, Clone, Copy)]
 pub(crate) enum ValidationResult {
@@ -54,7 +54,7 @@ pub(crate) trait MplCorePluginValidation<'info> {
     }
 }
 
-impl<'info> MplCorePluginValidation<'info> for mpl_core::UpdateDelegatePlugin {
+itpl<'info> MplCorePluginValidation<'info> for tpl_core::UpdateDelegatePlugin {
     fn validate_add_to_collection(
         &self,
         collection: &Collection,
@@ -120,7 +120,7 @@ impl<'info> MplCorePluginValidation<'info> for mpl_core::UpdateDelegatePlugin {
     }
 }
 
-impl<'info> MplCorePluginValidation<'info> for mpl_core::PermanentTransferDelegatePlugin {
+itpl<'info> MplCorePluginValidation<'info> for tpl_core::PermanentTransferDelegatePlugin {
     fn validate_transfer(
         &self,
         collection: &Collection,
@@ -148,7 +148,7 @@ impl<'info> MplCorePluginValidation<'info> for mpl_core::PermanentTransferDelega
     }
 }
 
-impl<'info> MplCorePluginValidation<'info> for mpl_core::RoyaltiesPlugin {
+itpl<'info> MplCorePluginValidation<'info> for tpl_core::RoyaltiesPlugin {
     fn validate_transfer(
         &self,
         _collection: &Collection,
@@ -177,7 +177,7 @@ impl<'info> MplCorePluginValidation<'info> for mpl_core::RoyaltiesPlugin {
     }
 }
 
-impl<'info> MplCorePluginValidation<'info> for mpl_core::PermanentFreezeDelegatePlugin {
+itpl<'info> MplCorePluginValidation<'info> for tpl_core::PermanentFreezeDelegatePlugin {
     fn validate_transfer(
         &self,
         _collection: &Collection,
@@ -230,7 +230,7 @@ impl<'info> MplCorePluginValidation<'info> for mpl_core::PermanentFreezeDelegate
     }
 }
 
-impl<'info> MplCorePluginValidation<'info> for mpl_core::PermanentBurnDelegatePlugin {
+itpl<'info> MplCorePluginValidation<'info> for tpl_core::PermanentBurnDelegatePlugin {
     fn validate_burn(
         &self,
         collection: &Collection,

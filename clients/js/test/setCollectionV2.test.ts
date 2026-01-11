@@ -1,15 +1,15 @@
-import { createCollection } from '@metaplex-foundation/mpl-core';
+import { createCollection } from '@trezoaplex-foundation/tpl-core';
 import {
   generateSigner,
   publicKey,
   some,
   none,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@metaplex-foundation/mpl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   MetadataArgsV2Args,
   hashLeafV2,
@@ -34,7 +34,7 @@ test('it can mint an NFT to a collection and then remove it from collection usin
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -45,7 +45,7 @@ test('it can mint an NFT to a collection and then remove it from collection usin
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(coreCollection.publicKey),
     creators: [],
@@ -110,7 +110,7 @@ test('it can mint an NFT not in a collection then add it to collection using V2 
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: none(),
     creators: [],
@@ -141,7 +141,7 @@ test('it can mint an NFT not in a collection then add it to collection using V2 
     collection: coreCollection,
     updateAuthority: collectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -192,7 +192,7 @@ test('it can mint an NFT to a collection and move it to a new collection using V
     collection: originalCoreCollection,
     updateAuthority: originalCollectionUpdateAuthority.publicKey,
     name: 'Test Collection',
-    uri: 'https://example.com/collection.json',
+    uri: 'https://exatple.com/collection.json',
     plugins: [
       {
         type: 'BubblegumV2',
@@ -203,7 +203,7 @@ test('it can mint an NFT to a collection and move it to a new collection using V
   // When we mint a new NFT from the tree using the following metadata.
   const metadata: MetadataArgsV2Args = {
     name: 'My NFT',
-    uri: 'https://example.com/my-nft.json',
+    uri: 'https://exatple.com/my-nft.json',
     sellerFeeBasisPoints: 550, // 5.5%
     collection: some(originalCoreCollection.publicKey),
     creators: [],
@@ -236,7 +236,7 @@ test('it can mint an NFT to a collection and move it to a new collection using V
     collection: newCoreCollection,
     updateAuthority: newCollectionUpdateAuthority.publicKey,
     name: 'Test Collection 2',
-    uri: 'https://example.com/collection2.json',
+    uri: 'https://exatple.com/collection2.json',
     plugins: [
       {
         type: 'BubblegumV2',

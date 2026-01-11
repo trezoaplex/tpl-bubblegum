@@ -5,9 +5,9 @@
  * See: https://github.com/metaplex-foundation/solita
  */
 
-import * as web3 from '@solana/web3.js';
-import * as beet from '@metaplex-foundation/beet';
-import * as beetSolana from '@metaplex-foundation/beet-solana';
+import * as web3 from '@trezoa/web3.js';
+import * as beet from '@trezoaplex-foundation/beet';
+import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa';
 import { DecompressibleState, decompressibleStateBeet } from '../types/DecompressibleState';
 
 /**
@@ -32,7 +32,7 @@ export const treeConfigDiscriminator = [122, 245, 175, 248, 171, 34, 0, 207];
  * @category Accounts
  * @category generated
  */
-export class TreeConfig implements TreeConfigArgs {
+export class TreeConfig itplements TreeConfigArgs {
   private constructor(
     readonly treeCreator: web3.PublicKey,
     readonly treeDelegate: web3.PublicKey,
@@ -91,7 +91,7 @@ export class TreeConfig implements TreeConfigArgs {
   static gpaBuilder(
     programId: web3.PublicKey = new web3.PublicKey('BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY'),
   ) {
-    return beetSolana.GpaBuilder.fromStruct(programId, treeConfigBeet);
+    return beetTrezoa.GpaBuilder.fromStruct(programId, treeConfigBeet);
   }
 
   /**
@@ -190,8 +190,8 @@ export const treeConfigBeet = new beet.BeetStruct<
 >(
   [
     ['accountDiscriminator', beet.uniformFixedSizeArray(beet.u8, 8)],
-    ['treeCreator', beetSolana.publicKey],
-    ['treeDelegate', beetSolana.publicKey],
+    ['treeCreator', beetTrezoa.publicKey],
+    ['treeDelegate', beetTrezoa.publicKey],
     ['totalMintCapacity', beet.u64],
     ['numMinted', beet.u64],
     ['isPublic', beet.bool],

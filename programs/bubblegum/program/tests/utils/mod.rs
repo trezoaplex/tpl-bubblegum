@@ -6,13 +6,13 @@ pub mod tx_builder;
 use anchor_lang::{self, InstructionData, ToAccountMetas};
 use async_trait::async_trait;
 use bubblegum::{
-    state::metaplex_adapter::MetadataArgs,
+    state::trezoaplex_adapter::MetadataArgs,
     utils::{hash_creators, hash_metadata},
 };
 use bytemuck::PodCastError;
-use solana_program::{instruction::Instruction, pubkey::Pubkey, system_instruction};
-use solana_program_test::{BanksClientError, ProgramTest, ProgramTestContext};
-use solana_sdk::{
+use trezoa_program::{instruction::Instruction, pubkey::Pubkey, system_instruction};
+use trezoa_program_test::{BanksClientError, ProgramTest, ProgramTestContext};
+use trezoa_sdk::{
     signature::{Keypair, SignerError},
     signer::Signer,
     transaction::Transaction,
@@ -22,7 +22,7 @@ use std::result;
 #[derive(Debug)]
 pub enum Error {
     AccountNotFound(Pubkey),
-    Anchor(anchor_lang::error::Error),
+    Trezoa(anchor_lang::error::Error),
     BanksClient(BanksClientError),
     BytemuckPod(PodCastError),
     // The on-chain (via banks) and locally computed roots for a tree do not match.
@@ -41,7 +41,7 @@ pub fn program_test() -> ProgramTest {
         spl_account_compression::id(),
         None,
     );
-    test.add_program("mpl_token_metadata", mpl_token_metadata::ID, None);
+    test.add_program("tpl_token_metadata", tpl_token_metadata::ID, None);
     test.set_compute_max_units(1_400_000);
     test
 }
@@ -58,7 +58,7 @@ where
     }
 }
 
-// Helper method to copy keypairs for testing, since they don't implement
+// Helper method to copy keypairs for testing, since they don't itplement
 // `Copy/Clone` themselves (for some good reasons).
 pub fn clone_keypair(k: &Keypair) -> Keypair {
     Keypair::from_bytes(k.to_bytes().as_slice()).unwrap()
@@ -67,8 +67,8 @@ pub fn clone_keypair(k: &Keypair) -> Keypair {
 // Computes the `data_hash` and `creator_hash`. Taken from the contract code where something
 // similar is computed. Needs subsequent cleanup/refactoring.
 fn compute_metadata_hashes(metadata_args: &MetadataArgs) -> Result<([u8; 32], [u8; 32])> {
-    let data_hash = hash_metadata(metadata_args).map_err(Error::Anchor)?;
-    let creator_hash = hash_creators(metadata_args.creators.as_slice()).map_err(Error::Anchor)?;
+    let data_hash = hash_metadata(metadata_args).map_err(Error::Trezoa)?;
+    let creator_hash = hash_creators(metadata_args.creators.as_slice()).map_err(Error::Trezoa)?;
     Ok((data_hash, creator_hash))
 }
 
@@ -81,7 +81,7 @@ pub struct LeafArgs {
     pub index: u32,
 }
 
-impl Clone for LeafArgs {
+itpl Clone for LeafArgs {
     fn clone(&self) -> Self {
         LeafArgs {
             owner: clone_keypair(&self.owner),
@@ -93,7 +93,7 @@ impl Clone for LeafArgs {
     }
 }
 
-impl LeafArgs {
+itpl LeafArgs {
     // Creates a new object with some default values.
     pub fn new(owner: &Keypair, metadata: MetadataArgs) -> Self {
         LeafArgs {
@@ -110,7 +110,7 @@ pub trait DirtyClone {
     fn dirty_clone(&self) -> Self;
 }
 
-impl DirtyClone for Keypair {
+itpl DirtyClone for Keypair {
     fn dirty_clone(&self) -> Self {
         Keypair::from_bytes(&self.to_bytes()).unwrap()
     }
@@ -122,7 +122,7 @@ pub trait Airdrop {
 }
 
 #[async_trait]
-impl Airdrop for Keypair {
+itpl Airdrop for Keypair {
     async fn airdrop(&self, context: &mut ProgramTestContext, lamports: u64) -> BanksResult<()> {
         let tx = Transaction::new_signed_with_payer(
             &[system_instruction::transfer(

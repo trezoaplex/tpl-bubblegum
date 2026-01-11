@@ -1,8 +1,8 @@
 <h1>
-  Metaplex Bubblegum SDK
+  Trezoaplex Bubblegum SDK
 </h1>
 <p>
-  Rust library for interacting with <a href="https://github.com/metaplex-foundation/mpl-bubblegum">Metaplex Bublegum</a> program.
+  Rust library for interacting with <a href="https://github.com/metaplex-foundation/tpl-bubblegum">Trezoaplex Bublegum</a> program.
 </p>
 
 ## Getting started
@@ -10,11 +10,11 @@
 From your project folder:
 
 ```bash
-cargo add mpl-bubblegum
+cargo add tpl-bubblegum
 ```
 
 > **Note**
-> If you are using a `solana-program` version prior to `1.16`, first add the `solana-program` dependency to your project and then add `mpl-bubblegum`. This will make sure you only have a single copy of the `borsh` crate.
+> If you are using a `trezoa-program` version prior to `1.16`, first add the `trezoa-program` dependency to your project and then add `tpl-bubblegum`. This will make sure you only have a single copy of the `borsh` crate.
 
 ## Structure
 
@@ -35,27 +35,27 @@ This are intended to be used by off-chain client code. Each instruction is repre
 
 ```rust
 pub struct MintV1 {
-    pub tree_config: solana_program::pubkey::Pubkey,
+    pub tree_config: trezoa_program::pubkey::Pubkey,
 
-    pub leaf_owner: solana_program::pubkey::Pubkey,
+    pub leaf_owner: trezoa_program::pubkey::Pubkey,
 
-    pub leaf_delegate: solana_program::pubkey::Pubkey,
+    pub leaf_delegate: trezoa_program::pubkey::Pubkey,
 
-    pub merkle_tree: solana_program::pubkey::Pubkey,
+    pub merkle_tree: trezoa_program::pubkey::Pubkey,
 
-    pub payer: solana_program::pubkey::Pubkey,
+    pub payer: trezoa_program::pubkey::Pubkey,
 
-    pub tree_creator_or_delegate: solana_program::pubkey::Pubkey,
+    pub tree_creator_or_delegate: trezoa_program::pubkey::Pubkey,
 
-    pub log_wrapper: solana_program::pubkey::Pubkey,
+    pub log_wrapper: trezoa_program::pubkey::Pubkey,
 
-    pub compression_program: solana_program::pubkey::Pubkey,
+    pub compression_program: trezoa_program::pubkey::Pubkey,
 
-    pub system_program: solana_program::pubkey::Pubkey,
+    pub system_program: trezoa_program::pubkey::Pubkey,
 }
 ```
 
-After filling in the instruction account fields, you can use the `instruction(...)` method to generate the corresponding `solana_program::instruction::Instruction`:
+After filling in the instruction account fields, you can use the `instruction(...)` method to generate the corresponding `trezoa_program::instruction::Instruction`:
 
 ```rust
 // instruction args
@@ -107,25 +107,25 @@ These are builders to be used by on-chain code, which will CPI into Bubblegum. S
 ```rust
 pub struct MintV1Cpi<'a, 'b> {
     /// The program to invoke.
-    pub __program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub __program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub tree_config: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_config: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_owner: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_owner: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub leaf_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+    pub leaf_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub merkle_tree: &'b solana_program::account_info::AccountInfo<'a>,
+    pub merkle_tree: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub payer: &'b solana_program::account_info::AccountInfo<'a>,
+    pub payer: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub tree_creator_or_delegate: &'b solana_program::account_info::AccountInfo<'a>,
+    pub tree_creator_or_delegate: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub log_wrapper: &'b solana_program::account_info::AccountInfo<'a>,
+    pub log_wrapper: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub compression_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub compression_program: &'b trezoa_program::account_info::AccountInfo<'a>,
 
-    pub system_program: &'b solana_program::account_info::AccountInfo<'a>,
+    pub system_program: &'b trezoa_program::account_info::AccountInfo<'a>,
     /// The arguments for the instruction.
     pub __args: MintV1InstructionArgs,
 }
@@ -163,7 +163,7 @@ let cpi_mint = MintV1Cpi::new(
 cpi_mint.invoke_signed(&[&signer_seeds])
 ```
 
-You can also use the `MintV1CpiBuilder` to simplify the process:
+You can also use the `MintV1CpiBuilder` to sitplify the process:
 
 ```rust
 let cpi_mint = MintV1CpiBuilder::new(ctx.accounts.bubblegum)
@@ -181,28 +181,28 @@ let cpi_mint = MintV1CpiBuilder::new(ctx.accounts.bubblegum)
 cpi_mint.invoke_signed(&[&signer_seeds])
 ```
 
-> **Note** > `*Builder` provide a simplified way to create the required structs, since they take advantage of any default value set on the Kinobi config and do not require to set a `None` value to optional fields.
+> **Note** > `*Builder` provide a sitplified way to create the required structs, since they take advantage of any default value set on the Kinobi config and do not require to set a `None` value to optional fields.
 
 ## PDA helpers
 
 Account types (e.g., `TreeConfig`) have associated functions to find PDA or to create PDA `TreeConfig`s:
 
 ```rust
-impl TreeConfig {
+itpl TreeConfig {
     pub fn create_pda(
         merkle_tree: Pubkey,
         bump: u8,
-    ) -> Result<solana_program::pubkey::Pubkey, solana_program::pubkey::PubkeyError> {
-        solana_program::pubkey::Pubkey::create_program_address(
+    ) -> Result<trezoa_program::pubkey::Pubkey, trezoa_program::pubkey::PubkeyError> {
+        trezoa_program::pubkey::Pubkey::create_program_address(
             &[merkle_tree.as_ref(), &[bump]],
-            &crate::MPL_BUBBLEGUM_ID,
+            &crate::TPL_BUBBLEGUM_ID,
         )
     }
 
-    pub fn find_pda(merkle_tree: &Pubkey) -> (solana_program::pubkey::Pubkey, u8) {
-        solana_program::pubkey::Pubkey::find_program_address(
+    pub fn find_pda(merkle_tree: &Pubkey) -> (trezoa_program::pubkey::Pubkey, u8) {
+        trezoa_program::pubkey::Pubkey::find_program_address(
             &[merkle_tree.as_ref()],
-            &crate::MPL_BUBBLEGUM_ID,
+            &crate::TPL_BUBBLEGUM_ID,
         )
     }
 }
@@ -226,4 +226,4 @@ pnpm clients:rust:test
 
 ## Documentation
 
-The crate documentation can be found [here](https://docs.rs/mpl-bubblegum/latest/mpl_bubblegum/).
+The crate documentation can be found [here](https://docs.rs/tpl-bubblegum/latest/tpl_bubblegum/).

@@ -2,14 +2,14 @@
 pub mod setup;
 pub use setup::*;
 
-use mpl_bubblegum::{
+use tpl_bubblegum::{
     hash::{hash_creators, hash_metadata},
     types::{Creator, MetadataArgs, MetadataArgsV2, TokenProgramVersion, TokenStandard},
     utils::get_asset_id,
 };
-use solana_program_test::tokio;
-use solana_sdk::signature::Keypair;
-use solana_sdk::signature::Signer;
+use trezoa_program_test::tokio;
+use trezoa_sdk::signature::Keypair;
+use trezoa_sdk::signature::Signer;
 
 mod mint {
 

@@ -1,6 +1,6 @@
-#![allow(clippy::derivable_impls)]
+#![allow(clippy::derivable_itpls)]
 use borsh::{BorshDeserialize, BorshSerialize};
-use solana_program::{keccak, pubkey::Pubkey};
+use trezoa_program::{keccak, pubkey::Pubkey};
 
 use crate::types::{
     Collection, Creator, LeafSchema, MetadataArgs, MetadataArgsV2, TokenProgramVersion,
@@ -9,7 +9,7 @@ use crate::types::{
 
 // LeafSchema
 
-impl LeafSchema {
+itpl LeafSchema {
     pub fn hash(&self) -> [u8; 32] {
         match self {
             LeafSchema::V1 {
@@ -131,7 +131,7 @@ impl LeafSchema {
 }
 
 // TODO where is this used
-impl Default for LeafSchema {
+itpl Default for LeafSchema {
     fn default() -> Self {
         Self::V1 {
             id: Default::default(),
@@ -146,7 +146,7 @@ impl Default for LeafSchema {
 
 // Version
 
-impl Version {
+itpl Version {
     pub fn to_bytes(&self) -> u8 {
         match self {
             Version::V1 => 1,
@@ -155,8 +155,8 @@ impl Version {
     }
 }
 
-#[allow(clippy::derivable_impls)]
-impl Default for Version {
+#[allow(clippy::derivable_itpls)]
+itpl Default for Version {
     fn default() -> Self {
         Version::V1
     }
@@ -168,7 +168,7 @@ impl Default for Version {
 /// `collection` is always considered verified in V2
 /// `uses` not present in V2, default to `None`
 /// `token_program_version` not present in V2, default to `TokenProgramVersion::Original`
-impl From<MetadataArgsV2> for MetadataArgs {
+itpl From<MetadataArgsV2> for MetadataArgs {
     fn from(v2: MetadataArgsV2) -> Self {
         MetadataArgs {
             name: v2.name,
@@ -192,7 +192,7 @@ impl From<MetadataArgsV2> for MetadataArgs {
 
 // UpdateArgs
 
-impl Default for UpdateArgs {
+itpl Default for UpdateArgs {
     fn default() -> Self {
         Self {
             creators: None,
@@ -237,7 +237,7 @@ pub trait MetadataArgsCommon: BorshSerialize + BorshDeserialize {
     fn collection_verified(&self) -> bool;
 }
 
-impl MetadataArgsCommon for MetadataArgs {
+itpl MetadataArgsCommon for MetadataArgs {
     fn version(&self) -> Version {
         Version::V1
     }
@@ -308,7 +308,7 @@ impl MetadataArgsCommon for MetadataArgs {
     }
 }
 
-impl MetadataArgsCommon for MetadataArgsV2 {
+itpl MetadataArgsCommon for MetadataArgsV2 {
     fn version(&self) -> Version {
         Version::V2
     }

@@ -18,9 +18,9 @@ pub struct Creator {
     pub share: u8,
 }
 
-impl Creator {
-    pub fn adapt(&self) -> mpl_token_metadata::types::Creator {
-        mpl_token_metadata::types::Creator {
+itpl Creator {
+    pub fn adapt(&self) -> tpl_token_metadata::types::Creator {
+        tpl_token_metadata::types::Creator {
             address: self.address,
             verified: self.verified,
             share: self.share,
@@ -32,7 +32,7 @@ impl Creator {
 pub enum TokenStandard {
     NonFungible,        // This is a master edition
     FungibleAsset,      // A token with metadata that can also have attributes
-    Fungible,           // A token with simple metadata
+    Fungible,           // A token with sitple metadata
     NonFungibleEdition, // This is a limited edition
 }
 
@@ -51,13 +51,13 @@ pub struct Uses {
     pub total: u64,            //8
 }
 
-impl Uses {
-    pub fn adapt(&self) -> mpl_token_metadata::types::Uses {
-        mpl_token_metadata::types::Uses {
+itpl Uses {
+    pub fn adapt(&self) -> tpl_token_metadata::types::Uses {
+        tpl_token_metadata::types::Uses {
             use_method: match self.use_method {
-                UseMethod::Burn => mpl_token_metadata::types::UseMethod::Burn,
-                UseMethod::Multiple => mpl_token_metadata::types::UseMethod::Multiple,
-                UseMethod::Single => mpl_token_metadata::types::UseMethod::Single,
+                UseMethod::Burn => tpl_token_metadata::types::UseMethod::Burn,
+                UseMethod::Multiple => tpl_token_metadata::types::UseMethod::Multiple,
+                UseMethod::Single => tpl_token_metadata::types::UseMethod::Single,
             },
             remaining: self.remaining,
             total: self.total,
@@ -72,9 +72,9 @@ pub struct Collection {
     pub key: Pubkey,
 }
 
-impl Collection {
-    pub fn adapt(&self) -> mpl_token_metadata::types::Collection {
-        mpl_token_metadata::types::Collection {
+itpl Collection {
+    pub fn adapt(&self) -> tpl_token_metadata::types::Collection {
+        tpl_token_metadata::types::Collection {
             verified: self.verified,
             key: self.key,
         }
@@ -160,7 +160,7 @@ pub trait MetadataArgsCommon: AnchorSerialize + AnchorDeserialize {
     fn collection_verified(&self) -> bool;
 }
 
-impl MetadataArgsCommon for MetadataArgs {
+itpl MetadataArgsCommon for MetadataArgs {
     fn version(&self) -> Version {
         Version::V1
     }
@@ -231,7 +231,7 @@ impl MetadataArgsCommon for MetadataArgs {
     }
 }
 
-impl MetadataArgsCommon for MetadataArgsV2 {
+itpl MetadataArgsCommon for MetadataArgsV2 {
     fn version(&self) -> Version {
         Version::V2
     }

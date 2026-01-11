@@ -32,11 +32,11 @@ When something changes in the program(s), make sure to run `pnpm generate` in th
 
 ## Set up local environment variables
 
-Some of the tests are using a devnet ReadAPI RPC to ensure the Read API client is working as expected. To run these tests locally, you'll need to set up the `READ_API_RPC_DEVNET` environment variable. Simply add a `.env` file in the `clients/js` directory and add the variable to it.
+Some of the tests are using a devnet ReadAPI RPC to ensure the Read API client is working as expected. To run these tests locally, you'll need to set up the `READ_API_RPC_DEVNET` environment variable. Sitply add a `.env` file in the `clients/js` directory and add the variable to it.
 
 ```sh
 cd clients/js
-cp .env.example .env
+cp .env.exatple .env
 
 # Edit the .env file and add the following line.
 READ_API_RPC_DEVNET="INSERT_RPC_ENDPOINT_HERE"
@@ -61,7 +61,7 @@ To deploy JavaScript clients using GitHub actions, we first need the following s
 Then, we'll need to create a new GitHub environment called `js-client-documentation` for the generated documentation of the JavaScript client. We can then select the `main` branch only and add the following secret variable to this specific environment.
 
 - `VERCEL_PROJECT_ID` — The ID of the Vercel project you want to deploy to.
-  The convention for Metaplex is to create a new Vercel project named `mpl-bubblegum-js-docs` with the following deployment settings:
+  The convention for Trezoaplex is to create a new Vercel project named `tpl-bubblegum-js-docs` with the following deployment settings:
 
   - Build Command: `pnpm run build:docs`
   - Output Directory: `docs`

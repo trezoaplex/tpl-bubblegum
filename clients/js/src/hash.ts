@@ -5,7 +5,7 @@ import {
   PublicKey,
   unwrapOption,
   wrapNullable,
-} from '@metaplex-foundation/umi';
+} from '@trezoaplex-foundation/umi';
 import {
   array,
   mergeBytes,
@@ -13,7 +13,7 @@ import {
   u16,
   u64,
   u8,
-} from '@metaplex-foundation/umi/serializers';
+} from '@trezoaplex-foundation/umi/serializers';
 import { keccak_256 } from '@noble/hashes/sha3';
 import {
   MetadataArgsArgs,
