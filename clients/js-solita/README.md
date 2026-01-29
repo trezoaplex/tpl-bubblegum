@@ -3,11 +3,11 @@
 This package contains the Trezoaplex Bubblegum program JS SDK code.
 
 ## HOW IT WORKS
-[Program Overview](https://github.com/trezoaplex-foundation/metaplex-program-library/blob/master/bubblegum/program/README.md)
+[Program Overview](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/bubblegum/program/README.md)
 
 ## API Docs
 
-Find the [bubblegum API docs published here](https://trezoaplex-foundation.github.io/metaplex-program-library/docs/bubblegum/index.html).
+Find the [bubblegum API docs published here](https://trezoaplex-foundation.github.io/trezoaplex-program-library/docs/bubblegum/index.html).
 
 ## Installation
 

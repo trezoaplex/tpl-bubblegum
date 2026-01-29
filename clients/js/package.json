@@ -29,7 +29,7 @@
     "@trezoaplex-foundation/tpl-account-compression": "^0.0.1",
     "@trezoaplex-foundation/tpl-token-metadata": "3.2.1",
     "@trezoaplex-foundation/tpl-toolbox": "^0.10.0",
-    "@trezoaplex-foundation/spl-account-compression": "^0.0.1",
+    "@trezoaplex-foundation/tpl-account-compression": "^0.0.1",
     "@noble/hashes": "^1.3.1",
     "merkletreejs": "^0.3.11"
   },

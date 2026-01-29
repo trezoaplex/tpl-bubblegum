@@ -17,7 +17,7 @@ dependencies:
   '@trezoaplex-foundation/tpl-toolbox':
     specifier: ^0.10.0
     version: 0.10.0(@trezoaplex-foundation/umi@1.2.0)
-  '@trezoaplex-foundation/spl-account-compression':
+  '@trezoaplex-foundation/tpl-account-compression':
     specifier: ^0.0.1
     version: 0.0.1(@trezoaplex-foundation/umi@1.2.0)
   '@noble/hashes':
@@ -345,7 +345,7 @@ packages:
       '@trezoaplex-foundation/umi': 1.2.0
     dev: false
 
-  /@trezoaplex-foundation/spl-account-compression@0.0.1(@trezoaplex-foundation/umi@1.2.0):
+  /@trezoaplex-foundation/tpl-account-compression@0.0.1(@trezoaplex-foundation/umi@1.2.0):
     resolution: {integrity: sha512-gX6E7NUPm4Bi6nE9fn9AR2iH25x12FcZSW6NXK9BV98m+ffIyTX00reLHltPZq7BHjpWftQLLxISetpWjBKksg==}
     peerDependencies:
       '@trezoaplex-foundation/umi': '>= 0.8.9 <= 1'

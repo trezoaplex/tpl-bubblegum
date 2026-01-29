@@ -1,7 +1,7 @@
 import {
   generateSigner,
   publicKey,
-  sol,
+  trz,
   addAmounts,
 } from '@trezoaplex-foundation/umi';
 import test from 'ava';
@@ -27,7 +27,7 @@ test('it can mint a compressed NFT and collect', async (t) => {
   // The tree config has the rent amount.
   let treeConfigBalance = await umi.rpc.getBalance(treeConfig);
   const rentAmount = 0.00155904;
-  t.deepEqual(treeConfigBalance, sol(rentAmount));
+  t.deepEqual(treeConfigBalance, trz(rentAmount));
 
   // When we mint a new NFT from the tree.
   const leafOwnerA = generateSigner(umi);
@@ -49,7 +49,7 @@ test('it can mint a compressed NFT and collect', async (t) => {
   // And tree config has the `mintV2` fee added.
   treeConfigBalance = await umi.rpc.getBalance(treeConfig);
   let collectAmount = 0.00009;
-  t.deepEqual(treeConfigBalance, sol(rentAmount + collectAmount));
+  t.deepEqual(treeConfigBalance, trz(rentAmount + collectAmount));
 
   // When leafOwnerA transfers the NFT to leafOwnerB.
   const leafOwnerB = generateSigner(umi);
@@ -79,11 +79,11 @@ test('it can mint a compressed NFT and collect', async (t) => {
   // And tree config has the `transferV2` fee added.
   treeConfigBalance = await umi.rpc.getBalance(treeConfig);
   collectAmount = collectAmount + 0.000006;
-  t.deepEqual(treeConfigBalance, sol(rentAmount + collectAmount));
+  t.deepEqual(treeConfigBalance, trz(rentAmount + collectAmount));
 
   // When the destination account is airdropped the exact rent amount.
   const destination = publicKey('2dgJVPC5fjLTBTmMvKDRig9JJUGK2Fgwr3EHShFxckhv');
-  await umi.rpc.airdrop(destination, sol(0.1));
+  await umi.rpc.airdrop(destination, trz(0.1));
   const originalDestinationBalance = await umi.rpc.getBalance(destination);
 
   // When we collect from the merkle tree.
@@ -91,12 +91,12 @@ test('it can mint a compressed NFT and collect', async (t) => {
 
   // Then the tree config has only the rent amount.
   treeConfigBalance = await umi.rpc.getBalance(treeConfig);
-  t.deepEqual(treeConfigBalance, sol(rentAmount));
+  t.deepEqual(treeConfigBalance, trz(rentAmount));
 
   // And the destination has the fee amount.
   const destinationBalance = await umi.rpc.getBalance(destination);
   t.deepEqual(
     destinationBalance,
-    addAmounts(originalDestinationBalance, sol(collectAmount))
+    addAmounts(originalDestinationBalance, trz(collectAmount))
   );
 });

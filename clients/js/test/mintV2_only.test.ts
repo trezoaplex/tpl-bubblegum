@@ -2,7 +2,7 @@ import {
   defaultPublicKey,
   generateSigner,
   publicKey,
-  sol,
+  trz,
   none,
 } from '@trezoaplex-foundation/umi';
 import test from 'ava';
@@ -43,7 +43,7 @@ test('it can mint a compressed NFT with a separate payer', async (t) => {
   const merkleTree = await createTreeV2(umi);
   const leafOwnerA = generateSigner(umi);
   const payer = generateSigner(umi);
-  await umi.rpc.airdrop(payer.publicKey, sol(1));
+  await umi.rpc.airdrop(payer.publicKey, trz(1));
   const { metadata, leafIndex } = await mintV2(umi, {
     merkleTree,
     leafOwner: leafOwnerA.publicKey,

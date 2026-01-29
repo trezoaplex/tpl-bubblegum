@@ -2,7 +2,7 @@
 name = "tpl-bubblegum"
 version = "2.1.1"
 description = "Trezoaplex Bubblegum SDK"
-authors = ["Trezoaplex Developers <dev@metaplex.com>"]
+authors = ["Trezoaplex Developers <dev@trezoaplex.com>"]
 repository = "https://github.com/trezoaplex-foundation/tpl-bubblegum"
 license-file = "../../LICENSE"
 edition = "2021"
@@ -34,8 +34,8 @@ tpl-core = "0.10.0"
 tpl-noop = { version = "1.0.0", features = ["no-entrypoint"] }
 trezoa-program-test = "~2.1.21"
 trezoa-sdk = "~2.1.21"
-spl-account-compression = { version = "1.0.0", features = ["no-entrypoint", "cpi"]}
-spl-associated-token-account = { version = "6.0.0", features = ["no-entrypoint"] }
-spl-merkle-tree-reference = { version = "1.0.0" }
-spl-noop = { version = "1.0.0", features = ["no-entrypoint"] }
+tpl-account-compression = { version = "1.0.0", features = ["no-entrypoint", "cpi"]}
+tpl-associated-token-account = { version = "6.0.0", features = ["no-entrypoint"] }
+tpl-merkle-tree-reference = { version = "1.0.0" }
+tpl-noop = { version = "1.0.0", features = ["no-entrypoint"] }
 tpl-token = { version = "7.0.0", features = ["no-entrypoint"] }

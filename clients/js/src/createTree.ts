@@ -10,7 +10,7 @@ import {
 import {
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   getMerkleTreeSize,
-} from '@trezoaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import { TPL_ACCOUNT_COMPRESSION_PROGRAM_ID } from '@trezoaplex-foundation/tpl-account-compression';
 import { createTreeConfig, createTreeConfigV2 } from './generated';
 

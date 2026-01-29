@@ -1,5 +1,5 @@
 {
-  "name": "@trezoaplex-foundation/spl-account-compression",
+  "name": "@trezoaplex-foundation/tpl-account-compression",
   "version": "0.0.1",
   "description": "Create and interact with compressed Trezoaplex NFTs",
   "main": "dist/src/index.js",

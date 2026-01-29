@@ -2,7 +2,7 @@ import { Context, PublicKey } from '@trezoaplex-foundation/umi';
 import {
   SPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   SPL_NOOP_PROGRAM_ID,
-} from '@trezoaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   TPL_ACCOUNT_COMPRESSION_PROGRAM_ID,
   TPL_NOOP_PROGRAM_ID,

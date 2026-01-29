@@ -7,7 +7,7 @@ import {
   none,
 } from '@trezoaplex-foundation/umi';
 import test from 'ava';
-import { fetchMerkleTree } from '@trezoaplex-foundation/spl-account-compression';
+import { fetchMerkleTree } from '@trezoaplex-foundation/tpl-account-compression';
 import {
   MetadataArgsV2Args,
   findLeafAssetIdPda,

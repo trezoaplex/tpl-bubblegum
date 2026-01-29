@@ -12,7 +12,7 @@ import {
   publicKey,
 } from '@trezoaplex-foundation/umi';
 import { createUmi as baseCreateUmi } from '@trezoaplex-foundation/umi-bundle-tests';
-import { fetchMerkleTree as fetchMerkleTreeV1 } from '@trezoaplex-foundation/spl-account-compression';
+import { fetchMerkleTree as fetchMerkleTreeV1 } from '@trezoaplex-foundation/tpl-account-compression';
 import {
   DecompressibleState,
   MetadataArgsArgs,

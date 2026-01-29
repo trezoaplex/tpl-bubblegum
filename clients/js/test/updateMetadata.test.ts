@@ -26,7 +26,7 @@ import {
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@trezoaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   MetadataArgsArgs,
   UpdateArgsArgs,

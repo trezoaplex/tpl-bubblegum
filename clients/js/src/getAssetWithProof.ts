@@ -12,7 +12,7 @@ import {
   DasApiInterface,
   GetAssetProofRpcResponse,
 } from '@trezoaplex-foundation/digital-asset-standard-api';
-import { fetchMerkleTree } from '@trezoaplex-foundation/spl-account-compression';
+import { fetchMerkleTree } from '@trezoaplex-foundation/tpl-account-compression';
 import { LeafSchemaV2Flags, isValidLeafSchemaV2Flags } from './flags';
 import { MetadataArgs, TokenProgramVersion, TokenStandard } from './generated';
 

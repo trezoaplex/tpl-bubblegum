@@ -4,7 +4,7 @@ import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@trezoaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   cancelRedeem,
   findVoucherPda,

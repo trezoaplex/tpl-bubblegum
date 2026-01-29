@@ -198,7 +198,7 @@ pub struct Flags {
 }
 
 /// Wraps a custom event in the most recent version of application event data.
-/// Modified from spl-account-compression to allow `noop_program` to be an `UncheckedAccount`
+/// Modified from tpl-account-compression to allow `noop_program` to be an `UncheckedAccount`
 /// and choose the correct one based on program ID.
 pub(crate) fn wrap_application_data_v1(
     version: Version,

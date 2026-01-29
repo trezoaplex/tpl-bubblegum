@@ -8,7 +8,7 @@ import {
   fetchMerkleTree,
   getCurrentRoot,
   verifyLeaf,
-} from '@trezoaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import {
   delegate,
   findLeafAssetIdPda,

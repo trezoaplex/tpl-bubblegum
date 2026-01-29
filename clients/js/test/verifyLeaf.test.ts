@@ -4,7 +4,7 @@ import {
   fetchMerkleTree,
   getCurrentRoot,
   verifyLeaf,
-} from '@trezoaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import { createTree, createUmi, mint } from './_setup';
 
 test('it can verify a leaf on the merkle tree', async (t) => {

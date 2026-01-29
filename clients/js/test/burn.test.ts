@@ -3,7 +3,7 @@ import test from 'ava';
 import {
   fetchMerkleTree,
   getCurrentRoot,
-} from '@trezoaplex-foundation/spl-account-compression';
+} from '@trezoaplex-foundation/tpl-account-compression';
 import { burn, delegate, hashMetadataCreators, hashMetadataData } from '../src';
 import { createTree, createUmi, mint } from './_setup';
 

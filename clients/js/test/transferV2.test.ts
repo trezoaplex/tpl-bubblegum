@@ -3,7 +3,7 @@ import {
   generateSigner,
   publicKey,
   defaultPublicKey,
-  sol,
+  trz,
   publicKeyBytes,
 } from '@trezoaplex-foundation/umi';
 import { generateSignerWithSol } from '@trezoaplex-foundation/umi-bundle-tests';
@@ -82,7 +82,7 @@ test('owner can transfer a compressed NFT with a separate payer', async (t) => {
 
   // When leafOwnerA transfers the NFT to leafOwnerB.
   const payer = generateSigner(umi);
-  await umi.rpc.airdrop(payer.publicKey, sol(1));
+  await umi.rpc.airdrop(payer.publicKey, trz(1));
 
   const leafOwnerB = generateSigner(umi);
   let merkleTreeAccount = await fetchMerkleTree(umi, merkleTree);
