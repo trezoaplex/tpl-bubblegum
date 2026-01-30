@@ -7,14 +7,14 @@
 
 ## Getting started
 
-From your project folder:
+From your trezoa folder:
 
 ```bash
 cargo add tpl-bubblegum
 ```
 
 > **Note**
-> If you are using a `trezoa-program` version prior to `1.16`, first add the `trezoa-program` dependency to your project and then add `tpl-bubblegum`. This will make sure you only have a single copy of the `borsh` crate.
+> If you are using a `trezoa-program` version prior to `1.16`, first add the `trezoa-program` dependency to your trezoa and then add `tpl-bubblegum`. This will make sure you only have a single copy of the `borsh` crate.
 
 ## Structure
 
