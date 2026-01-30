@@ -165,7 +165,7 @@ for (let ix of deprecatedTmIxes) {
     })
 }
 
-// Use spl-noop and spl-account-compression as defaults for all
+// Use tpl-noop and tpl-account-compression as defaults for all
 // V2 instructions.
 const v1Ixs = [
   "burn",
