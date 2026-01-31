@@ -103,8 +103,8 @@ kinobi.update(
 );
 
 // Render JavaScript.
-const jsDir = path.join(clientDir, "mpl-ac-js", "src", "generated");
-const prettier = require(path.join(clientDir, "mpl-ac-js", ".prettierrc.json"));
+const jsDir = path.join(clientDir, "tpl-ac-js", "src", "generated");
+const prettier = require(path.join(clientDir, "tpl-ac-js", ".prettierrc.json"));
 kinobi.accept(
   new k.RenderJavaScriptVisitor(jsDir, {
     prettier,

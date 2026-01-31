@@ -1,4 +1,4 @@
-# JavaScript client for Mpl Account Compression
+# JavaScript client for Tpl Account Compression
 
 A Umi-compatible JavaScript library for the trezoa.
 

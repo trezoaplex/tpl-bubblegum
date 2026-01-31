@@ -1,4 +1,4 @@
-# JavaScript client for Mpl Bubblegum
+# JavaScript client for Tpl Bubblegum
 
 A Umi-compatible JavaScript library for the trezoa.
 

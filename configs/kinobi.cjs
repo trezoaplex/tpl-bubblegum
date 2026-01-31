@@ -209,7 +209,7 @@ for (let ix of v1Ixs) {
     })
 }
 
-// Use mpl-noop and mpl-account-compression as defaults for all
+// Use tpl-noop and tpl-account-compression as defaults for all
 // V2 instructions.
 const v2Ixs = [
   "burnV2",
@@ -340,7 +340,7 @@ kinobi.update(
         ifTrue: k.publicKeyDefault("CbNY3JiXdXNE9tPNEk1aRZVEkWdj2v7kfJLNQwZZgpXk"),
       }),
     },
-    // `setCollectionV2` always requires the MPL Core signer so it's not a conditional
+    // `setCollectionV2` always requires the TPL Core signer so it's not a conditional
     // default based on `coreCollection`.
     {
       account: "mplCoreCpiSigner",
